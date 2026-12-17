@@ -1,0 +1,415 @@
+---
+import { Picture } from 'astro:assets';
+import photo from '../assets/img/aldo-jimenez-wiehoff.png';
+
+interface Stat {
+  value: number;
+  suffix?: string;
+  label: string;
+}
+
+// Confirmed by Aldo (2026-12-17): 2+ years, 3 real cases + 3 demos, Lighthouse 100.
+const stats: Stat[] = [
+  { value: 2, suffix: '+', label: 'años de experiencia' },
+  { value: 6, label: 'casos y demos' },
+  { value: 100, label: 'en Lighthouse' },
+];
+---
+
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="hello load">Hola, soy Aldo Jiménez</p>
+      <h1 id="hero-title" class="load">
+        Convierto procesos manuales en aplicaciones simples para pymes.
+      </h1>
+      <p class="lead load">
+        Soy Ingeniero Civil Informático de la Universidad Adolfo Ibáñez. Trabajo directo con dueños
+        y equipos para dejar atrás las planillas, los WhatsApp y los correos que hoy frenan la
+        operación.
+      </p>
+      <div class="cta-row load">
+        <a class="btn btn-primary" href="#contacto">
+          Agenda una auditoría
+        </a>
+        <a class="btn btn-ghost" href="#sobre-mi">
+          Conoce mi trabajo
+        </a>
+      </div>
+      <ul class="stats load" role="list">
+        {stats.map(({ value, suffix = '', label }) => (
+          <li>
+            <strong>
+              <span aria-hidden="true" data-count={value} data-suffix={suffix}>
+                {`${value}${suffix}`}
+              </span>
+              <span class="visually-hidden">{`${value}${suffix}`}</span>
+            </strong>
+            <span class="stat-label">{label}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="portrait">
+      <span class="ring" aria-hidden="true"></span>
+      <span class="orb orb-sky" aria-hidden="true"></span>
+      <div class="photo">
+        <Picture
+          src={photo}
+          alt="Aldo Jiménez Wiehoff, Ingeniero Civil Informático"
+          formats={['avif', 'webp']}
+          fallbackFormat="jpg"
+          width={420}
+          height={420}
+          widths={[260, 320, 420, 520, 640, 800]}
+          sizes="(max-width: 640px) 252px, (max-width: 1000px) 320px, 420px"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+      <span class="orb orb-ecru" aria-hidden="true"></span>
+      <p class="avail">
+        <i aria-hidden="true"></i>Disponible para nuevos proyectos
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Counters: the real value is in the HTML (and in a visually hidden copy for screen
+  // readers). With motion allowed, count up from 0 once the stats have faded in.
+  const DURATION = 1400;
+  const START_DELAY = 450;
+
+  const counters = document.querySelectorAll<HTMLElement>('.hero [data-count]');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!reduceMotion) {
+    counters.forEach((el) => {
+      const target = Number(el.dataset.count);
+      const suffix = el.dataset.suffix ?? '';
+      el.textContent = `0${suffix}`;
+
+      window.setTimeout(() => {
+        const start = performance.now();
+        const step = (now: number) => {
+          const progress = Math.min(1, (now - start) / DURATION);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = `${Math.round(target * eased)}${suffix}`;
+          if (progress < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }, START_DELAY);
+    });
+  }
+</script>
+
+<style>
+  .hero {
+    display: flex;
+    align-items: center;
+    min-height: 100svh;
+    padding: 120px 0 72px;
+    overflow: hidden;
+    background: var(--ecru-light);
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: var(--layout-gap);
+    align-items: center;
+    width: 100%;
+  }
+
+  /* ---- Copy ---- */
+
+  .hello {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 1.05rem;
+    font-weight: var(--weight-medium);
+    color: var(--ecru-dark);
+  }
+
+  .hello::before {
+    content: '';
+    width: 28px;
+    height: 2px;
+    background: var(--ecru);
+  }
+
+  h1 {
+    margin-bottom: var(--space-5);
+  }
+
+  .lead {
+    max-width: var(--measure);
+    margin-bottom: 36px;
+    font-size: var(--text-md);
+    color: var(--muted);
+  }
+
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-bottom: 44px;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-block: 1px solid color-mix(in srgb, var(--ecru) 55%, transparent);
+  }
+
+  .stats li {
+    padding: 22px 0;
+  }
+
+  .stats li + li {
+    padding-left: var(--space-5);
+    border-left: 1px solid color-mix(in srgb, var(--ecru) 55%, transparent);
+  }
+
+  .stats strong {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 3.4vw, 2.6rem);
+    font-weight: var(--weight-semibold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+    color: var(--accent);
+  }
+
+  .stat-label {
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+
+  /* ---- Portrait with orbits ---- */
+
+  .portrait {
+    position: relative;
+    justify-self: end;
+    width: 100%;
+    max-width: 500px;
+    aspect-ratio: 1;
+  }
+
+  .ring {
+    position: absolute;
+    inset: 0;
+    border: 1px solid color-mix(in srgb, var(--petrol) 35%, transparent);
+    border-radius: var(--radius-round);
+    animation: spin 40s linear infinite;
+  }
+
+  .ring::after {
+    content: '';
+    position: absolute;
+    top: 12%;
+    left: 12%;
+    width: 18px;
+    height: 18px;
+    border-radius: var(--radius-round);
+    background: var(--ecru);
+  }
+
+  .orb {
+    position: absolute;
+    aspect-ratio: 1;
+    border-radius: var(--radius-round);
+    will-change: transform;
+  }
+
+  .orb-sky {
+    bottom: -2%;
+    left: -6%;
+    width: 42%;
+    background: var(--sky);
+    animation: drift-a 22s ease-in-out infinite;
+  }
+
+  .orb-ecru {
+    z-index: 2;
+    top: 4%;
+    right: 6%;
+    width: 13%;
+    background: var(--ecru);
+    animation: drift-b 14s ease-in-out infinite;
+  }
+
+  /* The photo is the LCP element: no opacity animation on it. */
+  .photo {
+    position: absolute;
+    z-index: 1;
+    inset: 8%;
+    overflow: hidden;
+    border-radius: var(--radius-round);
+    background: #e9ecec;
+    box-shadow: 0 30px 60px -30px rgb(4 40 56 / 55%);
+  }
+
+  .photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+
+  .avail {
+    position: absolute;
+    z-index: 3;
+    bottom: 12%;
+    left: -4%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border-radius: var(--radius-pill);
+    background: var(--card);
+    box-shadow: 0 14px 30px -14px rgb(4 40 56 / 45%);
+    font-size: 0.85rem;
+    font-weight: var(--weight-semibold);
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .avail i {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-radius: var(--radius-round);
+    background: #2e9e5b;
+    animation: ping 1.8s infinite;
+  }
+
+  /* ---- Load sequence (pure CSS, so the copy is visible without JS too) ---- */
+
+  .load {
+    animation: rise var(--duration-reveal) var(--ease) both;
+  }
+
+  .hello {
+    animation-delay: 0s;
+  }
+
+  h1 {
+    animation-delay: 0.08s;
+  }
+
+  .lead {
+    animation-delay: 0.16s;
+  }
+
+  .cta-row {
+    animation-delay: 0.24s;
+  }
+
+  .stats {
+    animation-delay: 0.32s;
+  }
+
+  .ring,
+  .orb-sky,
+  .orb-ecru {
+    scale: 1;
+    transition: scale 1s var(--ease);
+  }
+
+  @starting-style {
+    .ring,
+    .orb-sky,
+    .orb-ecru {
+      scale: 0.9;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes drift-a {
+    50% {
+      transform: translate(-10px, 12px) scale(1.015);
+    }
+  }
+
+  @keyframes drift-b {
+    50% {
+      transform: translate(-14px, 18px);
+    }
+  }
+
+  @keyframes float {
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes ping {
+    0% {
+      box-shadow: 0 0 0 0 rgb(46 158 91 / 60%);
+    }
+
+    70%,
+    100% {
+      box-shadow: 0 0 0 8px rgb(46 158 91 / 0%);
+    }
+  }
+
+  /* ---- Responsive ---- */
+
+  @media (max-width: 1000px) {
+    .hero {
+      min-height: auto;
+      padding-top: 110px;
+    }
+
+    .hero-inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .portrait {
+      order: -1;
+      justify-self: center;
+      max-width: 380px;
+    }
+
+    .avail {
+      bottom: 4%;
+      left: 0;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .portrait {
+      max-width: 300px;
+    }
+
+    .cta-row .btn {
+      flex: 1 1 100%;
+      justify-content: center;
+    }
+
+    .stats li + li {
+      padding-left: var(--space-3);
+    }
+
+    .stats strong {
+      font-size: 1.7rem;
+    }
+  }
+</style>

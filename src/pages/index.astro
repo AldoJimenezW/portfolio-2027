@@ -1,18 +1,8 @@
 ---
+import Hero from '../components/Hero.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout>
-  <section class="wrap placeholder">
-    <h1>Operación Digital — en construcción</h1>
-  </section>
+  <Hero />
 </BaseLayout>
-
-<style>
-  .placeholder {
-    display: grid;
-    align-content: center;
-    min-height: 80vh;
-    padding-block: calc(var(--section-y) + 40px) var(--section-y);
-  }
-</style>

@@ -166,6 +166,20 @@ html[data-theme='dark'] ::selection {
   box-shadow: 0 8px 24px -10px rgb(6 79 110 / 60%);
 }
 
+.btn-ghost {
+  border-color: color-mix(in srgb, var(--petrol) 30%, transparent);
+  color: var(--petrol);
+}
+
+.btn-ghost:hover {
+  background: color-mix(in srgb, var(--petrol) 8%, transparent);
+}
+
+html[data-theme='dark'] .btn-ghost {
+  border-color: color-mix(in srgb, var(--sky) 35%, transparent);
+  color: var(--sky);
+}
+
 /* ---- Utilities ---- */
 
 .skip-link {

@@ -71,10 +71,10 @@ Each section is one component in `src/components/`, based on `design/index.html`
  
 ### 2.1 Hero (quién soy)
  
-- [ ] Greeting, H1 "Convierto procesos manuales en aplicaciones simples para pymes.", lead, two CTAs, three stats with counters.
-- [ ] Photo with `astro:assets` `<Image>`: AVIF/WebP, explicit `width`/`height`, `loading="eager"`, `fetchpriority="high"`, alt "Aldo Jiménez Wiehoff, Ingeniero Civil Informático".
-- [ ] Orbit circles as CSS (`aria-hidden="true"`), "Disponible para nuevos proyectos" badge.
-- [ ] Only one `<h1>` on the page.
+- [x] Greeting, H1 "Convierto procesos manuales en aplicaciones simples para pymes.", lead, two CTAs, three stats with counters.
+- [x] Photo with `astro:assets` `<Image>`: AVIF/WebP, explicit `width`/`height`, `loading="eager"`, `fetchpriority="high"`, alt "Aldo Jiménez Wiehoff, Ingeniero Civil Informático".
+- [x] Orbit circles as CSS (`aria-hidden="true"`), "Disponible para nuevos proyectos" badge.
+- [x] Only one `<h1>` on the page.
  
 **Done when:** the hero matches the prototype at 1440, 768 and 390 px, the photo is the LCP element and loads without layout shift.
  
