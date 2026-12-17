@@ -34,9 +34,9 @@
 
 ### 1.2 Design tokens and fonts
 
-- [ ] `src/styles/tokens.css` with colors, type scale, spacing, radii and motion from CLAUDE.md, including dark mode.
-- [ ] Self-host Source Serif 4 and Inter (only the weights in use).
-- [ ] `src/styles/global.css`: reset, base typography, focus styles, `prefers-reduced-motion`.
+- [x] `src/styles/tokens.css` with colors, type scale, spacing, radii and motion from CLAUDE.md, including dark mode.
+- [x] Self-host Source Serif 4 and Inter (only the weights in use).
+- [x] `src/styles/global.css`: reset, base typography, focus styles, `prefers-reduced-motion`.
 
 **Done when:** a temporary test page shows the colors, both fonts and the type scale, in light and dark mode.
 
@@ -46,3 +46,291 @@
 - [ ] `Nav` and `Footer` components, taken from `design/index.html`.
 
 **Done when:** the placeholder page uses the layout, the nav and footer look like the prototype, and the theme toggle works and is remembered.
+
+### 1.4 Security baseline
+ 
+- [ ] `vercel.json` with security headers on every route:
+      - `Strict-Transport-Security: max-age=63072000; includeSubDomains`
+      - `X-Content-Type-Options: nosniff`
+      - `Referrer-Policy: strict-origin-when-cross-origin`
+      - `Permissions-Policy`: camera, microphone, geolocation, payment, usb and interest-cohort disabled
+      - `Cross-Origin-Opener-Policy: same-origin`
+      - `Cross-Origin-Resource-Policy: same-origin`
+      - `X-Frame-Options: DENY`
+- [ ] `Content-Security-Policy-Report-Only` with a strict policy: `default-src 'self'`, no `unsafe-inline` or `unsafe-eval` for scripts, `frame-ancestors 'none'`, `base-uri 'self'`, `form-action 'self'`, `object-src 'none'`, `upgrade-insecure-requests`. Use Astro's built-in CSP hashing if the installed version supports it; otherwise, no inline scripts at all.
+- [ ] Rule for the whole project: no inline `<script>` or `style=""` attributes, no `set:html` with untrusted content, external links use `rel="noopener noreferrer"`.
+- [ ] `public/.well-known/security.txt` (RFC 9116) with contact `mailto:aldojimenezw@gmail.com`, `Expires` one year ahead and `Preferred-Languages: es, en`.
+ 
+**Done when:** `npm run build && npm run preview` serves the page with no CSP violations in the console, and the headers config is valid JSON.
+ 
+---
+ 
+## 2. Home page sections
+ 
+Each section is one component in `src/components/`, based on `design/index.html`. All copy in Spanish (Chile), following the content rules in CLAUDE.md.
+ 
+### 2.1 Hero (quién soy)
+ 
+- [ ] Greeting, H1 "Convierto procesos manuales en aplicaciones simples para pymes.", lead, two CTAs, three stats with counters.
+- [ ] Photo with `astro:assets` `<Image>`: AVIF/WebP, explicit `width`/`height`, `loading="eager"`, `fetchpriority="high"`, alt "Aldo Jiménez Wiehoff, Ingeniero Civil Informático".
+- [ ] Orbit circles as CSS (`aria-hidden="true"`), "Disponible para nuevos proyectos" badge.
+- [ ] Only one `<h1>` on the page.
+ 
+**Done when:** the hero matches the prototype at 1440, 768 and 390 px, the photo is the LCP element and loads without layout shift.
+ 
+### 2.2 Qué hago + live demo
+ 
+- [ ] Text, tech chips, link to the PDF portfolio.
+- [ ] Before/after demo (spreadsheet → app) as a component with its own small TS module.
+- [ ] Toggle buttons with `aria-pressed`; hidden view has `aria-hidden` and `inert`; autoplay stops on interaction and never runs with reduced motion.
+- [ ] Demo has an accessible name describing what it shows.
+ 
+**Done when:** the demo loops, the toggle works with keyboard, and screen readers only read the visible state.
+ 
+### 2.3 ¿Le suena familiar? + statement band
+ 
+- [ ] Four pains as a semantic `<ul>`, icons as inline SVG with `aria-hidden="true"`.
+- [ ] Petrol band with the statement and the "1 semana" stat.
+ 
+**Done when:** matches the prototype and passes the automated accessibility test (step 6.2).
+ 
+### 2.4 Servicios
+ 
+- [ ] Three-step ladder with durations and "desde" prices, formatted with the CLP helper from `src/lib/format.ts`.
+- [ ] Prices and durations come from one data file (`src/data/servicios.ts`), not hard-coded in markup.
+ 
+**Done when:** changing a price in the data file updates the page, with a unit test for the data.
+ 
+### 2.5 Casos (grid)
+ 
+- [ ] Bento grid fed by the case collection (step 3.1): 2 large + 4 small cards.
+- [ ] Filter tabs (Todos / Casos reales / Demos) with proper `tablist`/`tab` roles and arrow-key navigation.
+- [ ] Each card links to its page with a descriptive accessible name (not just "Ver caso").
+- [ ] Mini visuals are decorative (`aria-hidden="true"`).
+ 
+**Done when:** the filter works with mouse and keyboard and every card links to an existing route.
+ 
+### 2.6 Proceso
+ 
+- [ ] Four-step timeline as an ordered list (`<ol>`), fill animation on scroll, sticky intro on desktop.
+ 
+**Done when:** the timeline reads in order with a screen reader and the animation is off with reduced motion.
+ 
+### 2.7 Contacto (static part)
+ 
+- [ ] Primary actions: "Escríbeme por WhatsApp" (`https://wa.me/56962997159` with a prefilled message) and "Agenda 20 minutos" (calendar link from `src/data/contacto.ts`).
+- [ ] Email link.
+- [ ] Short form below ("¿Prefieres escribir?") with only: nombre, correo, proceso. UI only in this step; backend in section 4.
+- [ ] Every input has a `<label>`, `autocomplete`, inline error messages linked with `aria-describedby`, and an `aria-live` status area.
+ 
+**Done when:** the section matches the prototype and the form shows validation errors without a backend.
+ 
+---
+ 
+## 3. Case study pages
+ 
+### 3.1 Content collection
+ 
+- [ ] `src/content.config.ts` with a Zod schema for `casos`:
+      `title`, `slug`, `summary` (max 155 chars, used as meta description), `kind` (`real` | `demo`),
+      `metric`, `metricLabel`, `cover` (image), `coverAlt` (required, min 15 chars), `tech` (string[]),
+      `demoUrl` (optional, URL), `order`, `draft` (boolean).
+- [ ] Build fails if `coverAlt` is missing or a `real` case contains the words "Forcast" or "Cloud And Digital" (custom check in a test).
+ 
+**Done when:** an invalid case file makes `npm run build` or `npm run test` fail with a clear message.
+ 
+### 3.2 Case page template
+ 
+- [ ] `src/pages/casos/[slug].astro`, based on `design/caso-fintech.html`: hero, before/after "race" animation, sticky table of contents, chapters (problema, qué hice, resultado, tecnologías), CTA, previous/next case.
+- [ ] Breadcrumb (Inicio › Casos › Title) as visible nav and as JSON-LD (step 5.2).
+- [ ] Drafts are excluded from the build and the sitemap.
+ 
+**Done when:** the fintech case renders at `/casos/integracion-fintech` and matches the prototype.
+ 
+### 3.3 Case content (me + Claude Code)
+ 
+- [ ] Fintech case with only the real facts; unknown details as `[PENDIENTE: ...]` and `draft: true` until I fill them in.
+- [ ] Course platform and university infrastructure cases (same rules).
+- [ ] Three demo cases, labeled "Demo", with `demoUrl` once the demos exist.
+ 
+**Done when:** no published page contains `[PENDIENTE` (add a test that checks the build output).
+ 
+---
+ 
+## 4. Contact form backend
+ 
+Note: this section adds one on-demand route. Update CLAUDE.md "Stack" to say: static site + one serverless endpoint `/api/contacto`.
+ 
+### 4.1 Endpoint
+ 
+- [ ] Add the `@astrojs/vercel` adapter (ask first). Only `src/pages/api/contacto.ts` is server-rendered (`prerender = false`).
+- [ ] Accept only `POST` with `application/x-www-form-urlencoded` or JSON; reject other methods with 405.
+- [ ] Validate on the server with Zod: lengths (nombre ≤ 80, correo ≤ 120, proceso 10–2000), email format, trim, strip control characters.
+- [ ] Never echo user input back in HTML. Return generic error messages; log details without personal data.
+- [ ] Check the `Origin` header matches the site.
+ 
+### 4.2 Anti-spam
+ 
+- [ ] Honeypot field (hidden from humans and screen readers).
+- [ ] Minimum fill time (reject submissions under 3 seconds).
+- [ ] Cloudflare Turnstile (privacy-friendly, no cookies), verified server-side with the secret key. Add its domains to the CSP.
+- [ ] Simple rate limit per IP (in-memory is fine to start; note its limits in a code comment).
+ 
+### 4.3 Email delivery
+ 
+- [ ] Send the message with Resend (ask first) to my inbox, with `reply-to` set to the sender. Plain text body, no HTML from user input.
+- [ ] Send nothing to the visitor's email (avoids the form being abused to spam third parties).
+- [ ] Don't store submissions in a database (data minimization).
+- [ ] Secrets only in env vars: `RESEND_API_KEY`, `TURNSTILE_SECRET_KEY`, `CONTACT_TO`. Add `.env.example` with empty values.
+- [ ] **(me)** Create the Resend and Turnstile accounts and put the keys in `.env` and in Vercel.
+ 
+### 4.4 Tests
+ 
+- [ ] Vitest for the endpoint: valid submission, each invalid field, honeypot filled, too fast, wrong method, wrong origin, Turnstile failure.
+ 
+**Done when:** all tests pass and a real submission from `npm run preview` arrives in my inbox.
+ 
+---
+ 
+## 5. SEO and metadata
+ 
+### 5.1 Per-page metadata
+ 
+- [ ] Unique title and description for every page (home, each case, privacy, 404).
+- [ ] Home title: "Aldo Jiménez · Aplicaciones a medida para pymes en Chile" (adjust to ≤ 60 chars).
+- [ ] Open Graph images 1200×630: one for the home, one generated per case (build-time generation with Satori or a static template; ask before adding the dependency). Each with its `og:image:alt`.
+- [ ] Test that fails if any built page is missing title, description, canonical, `og:image` or `og:image:alt`, or has duplicate titles.
+ 
+### 5.2 Structured data (JSON-LD)
+ 
+- [ ] Home: `Person` (Aldo, jobTitle, alumniOf UAI, sameAs LinkedIn and GitHub, image) and `ProfessionalService` (name "Operación Digital", areaServed Chile, serviceType, `makesOffer` with the three services and their "desde" prices in CLP).
+- [ ] Case pages: `Article` (headline, description, image, author, datePublished, dateModified) and `BreadcrumbList`.
+- [ ] Generated from data, rendered with `JSON.stringify` inside `<script type="application/ld+json">` (allowed by CSP via hash or as a non-executable script type).
+- [ ] Validate with Google's Rich Results Test and validator.schema.org **(me)**.
+ 
+### 5.3 Crawling and site files
+ 
+- [ ] `@astrojs/sitemap` (ask first), excluding drafts, `/api/*` and 404.
+- [ ] `public/robots.txt` allowing everything except `/api/`, with the sitemap URL.
+- [ ] Custom `404.astro` with links back to home and cases, `noindex`.
+- [ ] Favicons: SVG favicon, 32×32 PNG, 180×180 Apple touch icon, `site.webmanifest` with name, colors and icons.
+- [ ] Redirect `www` to the bare domain (or the reverse), only one canonical host.
+ 
+### 5.4 On-page SEO
+ 
+- [ ] One `<h1>` per page and a logical heading order (no skipped levels). Add a test that checks the build output.
+- [ ] Natural Spanish phrases people search for: "automatización de procesos", "sistema a medida para pymes", "reemplazar Excel", "desarrollo de aplicaciones web en Chile". Use them in headings and copy where they fit; no keyword stuffing.
+- [ ] Descriptive internal links (home ↔ cases ↔ contact). No "haz clic aquí".
+- [ ] All images have meaningful file names (`aldo-jimenez-wiehoff.jpg`, `caso-fintech-portada.png`).
+ 
+**Done when:** all SEO tests pass and Lighthouse SEO is 100 on home and one case page.
+ 
+---
+ 
+## 6. Accessibility
+ 
+### 6.1 Alt text and media policy
+ 
+- [ ] Write the policy in CLAUDE.md:
+      - Informative images: alt describes what matters in context, in Spanish, max ~125 chars, no "imagen de".
+      - Decorative images and shapes: `alt=""` or `aria-hidden="true"`.
+      - Screenshots of demos: alt says what the screen shows and why it matters.
+      - Every `<svg>` icon is either `aria-hidden="true"` or has a `<title>`.
+- [ ] Audit every image on the site against the policy.
+ 
+### 6.2 Automated checks
+ 
+- [ ] Playwright + `@axe-core/playwright` (ask first): test home, one case page, privacy and 404 at 1440 and 390 px. Zero violations.
+- [ ] Playwright checks: no horizontal scroll at 390, 768 and 1440 px; mobile menu opens and closes with keyboard; form errors are announced.
+- [ ] Add these to `npm run test` (or a separate `test:e2e` script run before each commit message).
+ 
+### 6.3 Manual checks (me)
+ 
+- [ ] Navigate the whole site with keyboard only.
+- [ ] Quick pass with a screen reader (NVDA on Windows or Orca).
+- [ ] Zoom to 200% and check nothing breaks.
+ 
+**Done when:** axe reports zero violations and Lighthouse Accessibility is 100.
+ 
+---
+ 
+## 7. Performance
+ 
+- [ ] All images through `astro:assets` with AVIF/WebP, explicit sizes, `loading="lazy"` except the hero photo.
+- [ ] Preload only the two critical font files.
+- [ ] JavaScript budget: under 30 KB gzipped on the home page. No framework runtime.
+- [ ] No layout shift: CLS < 0.05.
+- [ ] Lighthouse CI (ask first) in GitHub Actions with budgets: Performance ≥ 0.95, Accessibility = 1, Best Practices = 1, SEO = 1.
+ 
+**Done when:** Lighthouse CI passes on every pull request.
+ 
+---
+ 
+## 8. Privacy and legal
+ 
+- [ ] `/privacidad` page in plain Spanish: who is responsible (Aldo Jiménez Wiehoff), what data the form collects (name, email, message), why (answering the request), where it goes (my inbox via the email provider), how long it's kept, no sale or sharing, how to ask for access or deletion (email), analytics without cookies. Reference Ley 19.628 and the reform Ley 21.719. **(me)** review the final text, ideally with a lawyer.
+- [ ] Line under the form: "Usaré tus datos solo para responder tu mensaje. Ver política de privacidad." with the link.
+- [ ] Analytics: Vercel Web Analytics or another cookie-free option (ask first). No Google Analytics, no tracking pixels, so no cookie banner is needed.
+- [ ] No third-party embeds (YouTube, maps, chat widgets). Videos self-hosted or as a link.
+ 
+**Done when:** the privacy page is linked from the footer and the form, and the browser shows zero cookies on the site.
+ 
+---
+ 
+## 9. Security hardening
+ 
+- [ ] Switch `Content-Security-Policy-Report-Only` to enforced `Content-Security-Policy` after a week with no violations in preview.
+- [ ] Add `report-to` / `report-uri` only if I set up a reporting endpoint (optional).
+- [ ] GitHub **(me)**: branch protection on `main` (require PR + passing checks), secret scanning and push protection on, Dependabot alerts and security updates on.
+- [ ] `.github/dependabot.yml` for npm and GitHub Actions, weekly.
+- [ ] GitHub Actions workflow: install with `npm ci`, run `npm audit --audit-level=high`, `npm run test`, `npm run build`. Pin actions to commit SHAs; `permissions: contents: read`.
+- [ ] Commit `package-lock.json`; never use `npm install` in CI.
+- [ ] Review all external links and scripts: none load third-party JS except Turnstile.
+ 
+**Done when:** Mozilla Observatory and securityheaders.com score A+ on the preview URL **(me)**, and CI is green.
+ 
+---
+ 
+## 10. Deploy and domain
+ 
+### 10.1 Vercel (me + Claude Code)
+ 
+- [ ] **(me)** Import the repo in Vercel, set env vars for Production and Preview separately.
+- [ ] Preview deployments protected (Vercel Authentication) so drafts aren't public.
+- [ ] Confirm headers from `vercel.json` are applied in production.
+ 
+### 10.2 Domain (me)
+ 
+- [ ] Register `operaciondigital.cl` (or chosen domain) at NIC Chile.
+- [ ] Point DNS to Vercel; HTTPS certificate active.
+- [ ] Enable DNSSEC.
+- [ ] CAA record allowing only the certificate authority Vercel uses.
+- [ ] If sending email from the domain (Resend): SPF, DKIM and DMARC (`p=quarantine` to start).
+- [ ] After a month stable: add `preload` to HSTS and submit to hstspreload.org.
+ 
+### 10.3 Search engines (me)
+ 
+- [ ] Google Search Console: verify the domain, submit the sitemap.
+- [ ] Bing Webmaster Tools: import from Search Console.
+- [ ] Update LinkedIn, GitHub profile and CV with the site URL.
+ 
+**Done when:** the site is live on the domain with HTTPS, A+ headers, and the sitemap is accepted.
+ 
+---
+ 
+## 11. Launch checklist
+ 
+- [ ] No `[PENDIENTE` in production. No draft cases published.
+- [ ] All links work (add a link checker to CI).
+- [ ] Form tested end to end in production.
+- [ ] Lighthouse 100/100/100/100 on home and one case (mobile and desktop).
+- [ ] Open Graph preview checked when sharing on WhatsApp and LinkedIn.
+- [ ] Privacy page reviewed.
+- [ ] PDF portfolio uploaded and linked.
+- [ ] Backup: repo on GitHub, `.env` saved in my password manager.
+ 
+## 12. After launch
+ 
+- [ ] Monthly: review Dependabot PRs, `npm audit`, Search Console coverage and Core Web Vitals.
+- [ ] Every 6 months: renew `security.txt` `Expires`, review the privacy page, refresh cases.
+- [ ] Before 15 Oct 2027: review the privacy page against Ley 21.719 when it comes into force.

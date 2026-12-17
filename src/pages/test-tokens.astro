@@ -1,0 +1,245 @@
+---
+// TEMPORARY page to check design tokens and fonts (PLAN.md step 1.2). Delete it later.
+import '../styles/global.css';
+
+const colors = [
+  'petrol',
+  'petrol-ink',
+  'ecru',
+  'ecru-dark',
+  'ecru-light',
+  'sky',
+  'sky-light',
+  'ink',
+  'muted',
+  'bg',
+  'surface',
+  'card',
+  'line',
+  'accent',
+];
+
+const scale = [
+  ['text-display', 'Display', true],
+  ['text-4xl', 'H1 · Procesos que trabajan por ti', true],
+  ['text-3xl', 'H2 · ¿Qué hago?', true],
+  ['text-2xl', '2xl · Menos planillas, más negocio', true],
+  ['text-xl', 'xl · Auditoría de Procesos', true],
+  ['text-lg', 'lg · Sistema a Medida', false],
+  ['text-md', 'md · Texto destacado para la introducción', false],
+  ['text-base', 'base · Texto de párrafo para dueños de pymes', false],
+  ['text-sm', 'sm · Texto secundario', false],
+  ['text-xs', 'xs · Etiqueta', false],
+] as const;
+
+const radii = ['radius-sm', 'radius-md', 'radius-lg', 'radius-xl', 'radius-pill'];
+const spaces = [
+  'space-1',
+  'space-2',
+  'space-3',
+  'space-4',
+  'space-5',
+  'space-6',
+  'space-7',
+  'space-8',
+  'space-9',
+];
+---
+
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="Página temporal para revisar los design tokens." />
+    <title>Tokens — prueba temporal</title>
+  </head>
+  <body>
+    <main class="page">
+      <header class="top">
+        <h1>Design tokens</h1>
+        <button type="button" id="theme-toggle" aria-pressed="false">
+          Modo oscuro
+        </button>
+      </header>
+
+      <section>
+        <h2>Colores</h2>
+        <ul class="swatches" role="list">
+          {colors.map((c) => (
+            <li>
+              <span class="chip" style={`background: var(--${c})`} />
+              <code>--{c}</code>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2>Fuentes</h2>
+        <div class="fonts">
+          <div>
+            <p class="label">Source Serif 4 — títulos</p>
+            <p class="serif" style="font-weight: 500">
+              500 · Áéíóú ñ ¿Cuánto tiempo pierdes?
+            </p>
+            <p class="serif" style="font-weight: 600">
+              600 · Áéíóú ñ ¿Cuánto tiempo pierdes?
+            </p>
+          </div>
+          <div>
+            <p class="label">Inter — texto</p>
+            <p style="font-weight: 400">400 · Áéíóú ñ desde $250.000</p>
+            <p style="font-weight: 500">500 · Áéíóú ñ desde $250.000</p>
+            <p style="font-weight: 600">600 · Áéíóú ñ desde $250.000</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Escala tipográfica</h2>
+        <ul class="scale" role="list">
+          {scale.map(([token, text, serif]) => (
+            <li>
+              <code>--{token}</code>
+              <span class:list={[{ serif }]} style={`font-size: var(--${token})`}>
+                {text}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2>Espaciado y radios</h2>
+        <ul class="spaces" role="list">
+          {spaces.map((s) => (
+            <li>
+              <code>--{s}</code>
+              <span class="bar" style={`width: var(--${s})`} />
+            </li>
+          ))}
+        </ul>
+        <ul class="radii" role="list">
+          {radii.map((r) => (
+            <li style={`border-radius: var(--${r})`}>
+              <code>--{r}</code>
+            </li>
+          ))}
+        </ul>
+        <p>
+          <a href="#theme-toggle">Enlace de prueba</a> para ver el foco con el teclado.
+        </p>
+      </section>
+    </main>
+
+    <script>
+      const button = document.querySelector<HTMLButtonElement>('#theme-toggle');
+      button?.addEventListener('click', () => {
+        const root = document.documentElement;
+        const dark = root.dataset.theme !== 'dark';
+        root.dataset.theme = dark ? 'dark' : 'light';
+        button.setAttribute('aria-pressed', String(dark));
+        button.textContent = dark ? 'Modo claro' : 'Modo oscuro';
+      });
+    </script>
+
+    <style>
+      .page {
+        max-width: var(--wrap);
+        margin: 0 auto;
+        padding: var(--space-7) var(--pad);
+        display: grid;
+        gap: var(--space-8);
+      }
+      .top {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-4);
+        justify-content: space-between;
+        align-items: center;
+      }
+      section {
+        display: grid;
+        gap: var(--space-5);
+      }
+      button {
+        padding: var(--space-3) var(--space-5);
+        border-radius: var(--radius-pill);
+        border: 1px solid var(--line);
+        background: var(--card);
+        font-weight: var(--weight-semibold);
+      }
+      code {
+        font-size: var(--text-xs);
+        color: var(--muted);
+      }
+      .serif {
+        font-family: var(--font-serif);
+      }
+      .label {
+        font-size: var(--text-sm);
+        color: var(--muted);
+      }
+      .swatches {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: var(--space-4);
+      }
+      .chip {
+        display: block;
+        height: 64px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--line);
+      }
+      .fonts {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+        gap: var(--space-6);
+        font-size: var(--text-md);
+      }
+      .scale li,
+      .spaces li {
+        display: grid;
+        grid-template-columns: 9rem minmax(0, 1fr);
+        gap: var(--space-4);
+        align-items: baseline;
+        padding-block: var(--space-2);
+        border-bottom: 1px solid var(--line);
+      }
+      .scale span {
+        line-height: var(--leading-tight);
+        overflow-wrap: break-word;
+      }
+      .spaces li {
+        align-items: center;
+      }
+      .bar {
+        display: block;
+        height: 12px;
+        background: var(--accent);
+        border-radius: 2px;
+      }
+      .radii {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-4);
+      }
+      .radii li {
+        display: grid;
+        place-items: center;
+        width: 140px;
+        height: 72px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+      }
+      @media (max-width: 640px) {
+        .scale li {
+          grid-template-columns: 1fr;
+          gap: var(--space-1);
+        }
+      }
+    </style>
+  </body>
+</html>
