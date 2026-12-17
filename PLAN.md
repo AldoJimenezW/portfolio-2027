@@ -80,10 +80,10 @@ Each section is one component in `src/components/`, based on `design/index.html`
  
 ### 2.2 Qué hago + live demo
  
-- [ ] Text, tech chips, link to the PDF portfolio.
-- [ ] Before/after demo (spreadsheet → app) as a component with its own small TS module.
-- [ ] Toggle buttons with `aria-pressed`; hidden view has `aria-hidden` and `inert`; autoplay stops on interaction and never runs with reduced motion.
-- [ ] Demo has an accessible name describing what it shows.
+- [x] Text, tech chips, link to the PDF portfolio.
+- [x] Before/after demo (spreadsheet → app) as a component with its own small TS module.
+- [x] Toggle buttons with `aria-pressed`; hidden view has `aria-hidden` and `inert`; autoplay stops on interaction and never runs with reduced motion.
+- [x] Demo has an accessible name describing what it shows.
  
 **Done when:** the demo loops, the toggle works with keyboard, and screen readers only read the visible state.
  

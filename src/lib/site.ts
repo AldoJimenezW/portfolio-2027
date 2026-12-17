@@ -31,3 +31,9 @@ export const CONTACT_LINKS: readonly NavLink[] = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/aldo-jimenez-wiehoff' },
   { label: 'GitHub', href: 'https://github.com/AldoJimenezW' },
 ];
+
+/**
+ * Portfolio PDF in public/. `null` until the file exists: the page then shows a
+ * [PENDIENTE] placeholder instead of a broken download link.
+ */
+export const PORTFOLIO_PDF: string | null = '/portafolio-aldo-jimenez-wiehoff.pdf';

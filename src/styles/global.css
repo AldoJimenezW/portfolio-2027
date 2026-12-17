@@ -136,6 +136,10 @@ html[data-theme='dark'] ::selection {
   padding-inline: var(--pad);
 }
 
+.section {
+  padding-block: var(--section-y);
+}
+
 /* ---- Buttons ---- */
 
 .btn {

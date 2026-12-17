@@ -1,0 +1,502 @@
+---
+/**
+ * Illustrative example (fictional data): an order process run on a spreadsheet and
+ * WhatsApp, turned into a simple app. Behaviour lives in src/scripts/before-after-demo.ts.
+ */
+const sheetRows = [
+  { client: 'Almacén Rosa', product: 'Aceite 1L', qty: '24', status: '¿despachado?' },
+  {
+    client: 'Minimarket Sur',
+    product: 'Arroz 5kg',
+    qty: '#REF!',
+    qtyClass: 'warn',
+    status: 'pendiente',
+  },
+  {
+    client: 'Almacén Rosa',
+    product: 'Aceite 1L',
+    qty: '24',
+    status: 'duplicado',
+    statusClass: 'err',
+  },
+  { client: 'Don Pepe', product: 'Azúcar 1kg', qty: '12', status: 'ver WhatsApp' },
+  { client: 'Kiosko Lily', product: 'Harina', qty: '??', qtyClass: 'warn', status: '' },
+];
+
+const messages = [
+  '¿Quedan cajas de aceite?',
+  'Revisa la planilla nueva, no la de ayer',
+  '¿Cuál es la nueva? 😅',
+];
+
+const orders = [
+  { client: 'Almacén Rosa', detail: '24 × Aceite 1L', tag: 'Despachado', tagClass: 't-ok' },
+  { client: 'Minimarket Sur', detail: '10 × Arroz 5kg', tag: 'En bodega', tagClass: 't-go' },
+  { client: 'Don Pepe', detail: '12 × Azúcar 1kg', tag: 'En bodega', tagClass: 't-go' },
+  { client: 'Kiosko Lily', detail: '8 × Harina 1kg', tag: 'Nuevo', tagClass: 't-new' },
+];
+---
+
+<figure class="demo-figure">
+  <figcaption class="visually-hidden">
+    Ejemplo: pedidos de una distribuidora manejados en una planilla con errores y por WhatsApp,
+    convertidos en una aplicación de pedidos. Usa los botones Antes y Después para comparar.
+  </figcaption>
+
+  <div class="demo" data-demo data-state="before">
+    <div class="demo-bar">
+      <div class="dots" aria-hidden="true">
+        <i></i>
+        <i></i>
+        <i></i>
+      </div>
+      <p
+        class="demo-file"
+        data-demo-file
+        data-before="pedidos_FINAL_v3 (2).xlsx"
+        data-after="app.distribuidora.cl / pedidos"
+      >
+        pedidos_FINAL_v3 (2).xlsx
+      </p>
+      <div class="toggle" role="group" aria-label="Ver antes o después">
+        <span class="pill" aria-hidden="true"></span>
+        <button type="button" data-demo-set="before" aria-pressed="true">
+          Antes
+        </button>
+        <button type="button" data-demo-set="after" aria-pressed="false">
+          Después
+        </button>
+      </div>
+    </div>
+
+    <div class="demo-body">
+      <div class="view view-before" data-demo-view="before" aria-hidden="false">
+        <table class="sheet">
+          <caption class="visually-hidden">Planilla de pedidos</caption>
+          <thead>
+            <tr>
+              <th scope="col">Cliente</th>
+              <th scope="col">Producto</th>
+              <th scope="col">Cant.</th>
+              <th scope="col">Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            {sheetRows.map((row) => (
+              <tr>
+                <td>{row.client}</td>
+                <td>{row.product}</td>
+                <td class={row.qtyClass}>{row.qty}</td>
+                <td class={row.statusClass}>{row.status}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <ul class="chat" role="list" aria-label="Mensajes de WhatsApp">
+          {messages.map((message) => (
+            <li class="bubble">{message}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="view view-after" data-demo-view="after" aria-hidden="true" inert>
+        <div class="app-head">
+          <h3>Pedidos de hoy</h3>
+          <p>Actualizado hace 1 min</p>
+        </div>
+        <ul class="rows" role="list">
+          {orders.map((order) => (
+            <li class="row">
+              <b>{order.client}</b>
+              <span class="qty">{order.detail}</span>
+              <span class:list={['tag', order.tagClass]}>{order.tag}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="alert">
+          <i aria-hidden="true"></i>Stock bajo: quedan 6 cajas de Aceite 1L. Se avisó a compras.
+        </p>
+      </div>
+    </div>
+
+    <span class="timer" aria-hidden="true"></span>
+  </div>
+</figure>
+
+<script>
+  import { initBeforeAfterDemo } from '../scripts/before-after-demo';
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document
+    .querySelectorAll<HTMLElement>('[data-demo]')
+    .forEach((root) => initBeforeAfterDemo(root, { reduceMotion }));
+</script>
+
+<style>
+  .demo-figure {
+    width: 100%;
+    max-width: 560px;
+  }
+
+  .demo {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--card);
+    box-shadow:
+      0 30px 60px -24px rgb(4 40 56 / 45%),
+      0 0 0 1px rgb(4 40 56 / 6%);
+  }
+
+  /* ---- Window bar ---- */
+
+  .demo-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .dots {
+    display: flex;
+    gap: 6px;
+  }
+
+  .dots i {
+    width: 9px;
+    height: 9px;
+    border-radius: var(--radius-round);
+    background: var(--line);
+  }
+
+  .demo-file {
+    flex: 1;
+    overflow: hidden;
+    font-size: var(--text-xs);
+    color: var(--muted);
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .toggle {
+    position: relative;
+    display: inline-flex;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+  }
+
+  .toggle button {
+    position: relative;
+    z-index: 1;
+    padding: 5px 12px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: none;
+    font-size: 0.76rem;
+    font-weight: var(--weight-semibold);
+    color: var(--muted);
+    transition: color var(--duration-base);
+  }
+
+  .toggle button[aria-pressed='true'] {
+    color: #fff;
+  }
+
+  .pill {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 3px;
+    width: calc(50% - 3px);
+    border-radius: var(--radius-pill);
+    background: var(--petrol);
+    transition: transform 0.45s var(--ease);
+  }
+
+  .demo[data-state='after'] .pill {
+    transform: translateX(100%);
+  }
+
+  /* ---- Views ---- */
+
+  .demo-body {
+    position: relative;
+    height: 330px;
+  }
+
+  .view {
+    position: absolute;
+    inset: 0;
+    padding: 16px;
+    transition:
+      opacity var(--duration-slow) var(--ease),
+      transform var(--duration-slow) var(--ease);
+  }
+
+  .demo[data-state='before'] .view-after,
+  .demo[data-state='after'] .view-before {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  /* Before: spreadsheet + chat */
+
+  .sheet {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.74rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sheet th,
+  .sheet td {
+    padding: 6px 7px;
+    border: 1px solid var(--line);
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .sheet th {
+    background: var(--surface);
+    font-weight: var(--weight-medium);
+    color: var(--muted);
+  }
+
+  .sheet .warn {
+    background: #fcefc7;
+    color: #6b4e00;
+  }
+
+  .sheet .err {
+    background: #f9dada;
+    color: #7a1f1f;
+  }
+
+  :global(html[data-theme='dark']) .sheet .warn {
+    background: #4a3a10;
+    color: #f7de95;
+  }
+
+  :global(html[data-theme='dark']) .sheet .err {
+    background: #4a1d1d;
+    color: #f4b9b9;
+  }
+
+  .chat {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+  }
+
+  .bubble {
+    max-width: 220px;
+    padding: 7px 10px;
+    border-radius: 10px 10px 2px;
+    background: #dcf8c6;
+    box-shadow: 0 2px 6px rgb(0 0 0 / 8%);
+    font-size: 0.74rem;
+    color: #1f3b12;
+  }
+
+  /* After: app */
+
+  .app-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .app-head h3 {
+    font-size: 1.05rem;
+  }
+
+  .app-head p {
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+
+  .rows {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 12px;
+    align-items: center;
+    padding: 9px 11px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    font-size: 0.8rem;
+  }
+
+  .qty {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tag {
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    font-size: 0.7rem;
+    font-weight: var(--weight-semibold);
+    white-space: nowrap;
+  }
+
+  .t-ok {
+    background: #ddefe3;
+    color: #1e5b33;
+  }
+
+  .t-go {
+    background: var(--sky-light);
+    color: var(--petrol);
+  }
+
+  .t-new {
+    background: var(--ecru-light);
+    color: var(--ecru-dark);
+  }
+
+  :global(html[data-theme='dark']) .t-ok {
+    background: #1e3b2a;
+    color: #a9ddb9;
+  }
+
+  :global(html[data-theme='dark']) .t-go {
+    color: var(--sky);
+  }
+
+  .alert {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 10px 12px;
+    border: 1px solid color-mix(in srgb, var(--ecru) 60%, transparent);
+    border-radius: var(--radius-md);
+    font-size: 0.78rem;
+  }
+
+  .alert i {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-round);
+    background: var(--ecru);
+  }
+
+  /* Autoplay progress */
+
+  .timer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: var(--ecru);
+  }
+
+  /* ---- Motion (only when the user hasn't asked to reduce it) ---- */
+
+  @media (prefers-reduced-motion: no-preference) {
+    .demo[data-state='before'] .bubble {
+      animation: pop 0.4s var(--ease) both;
+    }
+
+    .demo[data-state='before'] .bubble:nth-child(2) {
+      animation-delay: 0.9s;
+    }
+
+    .demo[data-state='before'] .bubble:nth-child(3) {
+      animation-delay: 1.8s;
+    }
+
+    .demo[data-state='after'] .row {
+      animation: slide 0.45s var(--ease) both;
+    }
+
+    .demo[data-state='after'] .row:nth-child(2) {
+      animation-delay: 0.12s;
+    }
+
+    .demo[data-state='after'] .row:nth-child(3) {
+      animation-delay: 0.24s;
+    }
+
+    .demo[data-state='after'] .row:nth-child(4) {
+      animation-delay: 0.36s;
+    }
+
+    .demo[data-state='after'] .alert {
+      animation: pop 0.45s 0.6s var(--ease) both;
+    }
+
+    .alert i {
+      animation: ping 1.6s infinite;
+    }
+
+    .demo:global(.playing) .timer {
+      animation: timer 6s linear forwards;
+    }
+  }
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+
+  @keyframes slide {
+    from {
+      opacity: 0;
+      transform: translateX(-8px);
+    }
+  }
+
+  @keyframes ping {
+    0% {
+      box-shadow: 0 0 0 0 rgb(194 174 147 / 70%);
+    }
+
+    70%,
+    100% {
+      box-shadow: 0 0 0 8px rgb(194 174 147 / 0%);
+    }
+  }
+
+  @keyframes timer {
+    to {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .demo-body {
+      height: 370px;
+    }
+
+    .demo-file {
+      display: none;
+    }
+
+    .sheet th:nth-child(4),
+    .sheet td:nth-child(4) {
+      display: none;
+    }
+  }
+</style>

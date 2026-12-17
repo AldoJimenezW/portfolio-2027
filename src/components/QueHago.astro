@@ -1,0 +1,112 @@
+---
+import { PORTFOLIO_PDF } from '../lib/site';
+import BeforeAfterDemo from './BeforeAfterDemo.astro';
+
+const tech = ['Node.js', 'TypeScript', 'PostgreSQL', 'React', 'Kubernetes', 'Automatización'];
+---
+
+<section class="section" id="sobre-mi" aria-labelledby="que-hago-title">
+  <div class="wrap what">
+    <div class="what-copy">
+      <h2 id="que-hago-title">Qué hago</h2>
+      <p class="lead">
+        Tomo un proceso lento y manual y lo convierto en un sistema simple que el equipo realmente
+        usa. Antes de programar, entiendo cómo trabajan hoy; después construyo, pongo en marcha y
+        acompaño.
+      </p>
+      <p class="note">
+        Trabajas directo conmigo, de principio a fin: sin intermediarios ni cadenas de correos con
+        una agencia. Mira el ejemplo: es el tipo de cambio que hago en cada proyecto.
+      </p>
+      <ul class="tech" role="list" aria-label="Tecnologías">
+        {tech.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+      {PORTFOLIO_PDF ? (
+        <a class="btn btn-ghost" href={PORTFOLIO_PDF} download>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 4v12M6 10l6 6 6-6M4 20h16" />
+          </svg>
+          Descargar portafolio PDF
+        </a>
+      ) : (
+        <p class="pending">[PENDIENTE: portafolio PDF]</p>
+      )}
+    </div>
+
+    <BeforeAfterDemo />
+  </div>
+</section>
+
+<style>
+  .what {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: var(--layout-gap);
+    align-items: center;
+  }
+
+  .what :global(.demo-figure) {
+    justify-self: end;
+  }
+
+  h2 {
+    margin-bottom: 20px;
+  }
+
+  .lead {
+    max-width: var(--measure);
+    font-size: var(--text-md);
+  }
+
+  .note {
+    max-width: var(--measure);
+    margin: var(--space-4) 0 28px;
+    color: var(--muted);
+  }
+
+  .tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-6);
+  }
+
+  .tech li {
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .pending {
+    font-weight: var(--weight-semibold);
+    color: var(--ecru-dark);
+  }
+
+  @media (max-width: 1000px) {
+    .what {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .what :global(.demo-figure) {
+      justify-self: center;
+      max-width: 520px;
+    }
+  }
+</style>
