@@ -42,8 +42,8 @@
 
 ### 1.3 Base layout
 
-- [ ] `src/layouts/BaseLayout.astro`: `<head>` with title, description, Open Graph, favicon and fonts; theme script without flash.
-- [ ] `Nav` and `Footer` components, taken from `design/index.html`.
+- [x] `src/layouts/BaseLayout.astro`: `<head>` with title, description, Open Graph, favicon and fonts; theme script without flash.
+- [x] `Nav` and `Footer` components, taken from `design/TestDesign.html`.
 
 **Done when:** the placeholder page uses the layout, the nav and footer look like the prototype, and the theme toggle works and is remembered.
 

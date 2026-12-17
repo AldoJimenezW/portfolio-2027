@@ -1,0 +1,115 @@
+---
+import { CONTACT_LINKS, NAV_LINKS } from '../lib/site';
+import Brand from './Brand.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-about">
+      <Brand variant="onDark" />
+      <p>Aplicaciones a medida para pymes que quieren dejar atrás los procesos manuales.</p>
+    </div>
+
+    <nav aria-labelledby="footer-sitio">
+      <h2 id="footer-sitio">Sitio</h2>
+      <ul role="list">
+        {NAV_LINKS.map((link) => (
+          <li>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div>
+      <h2>Contacto</h2>
+      <ul role="list">
+        {CONTACT_LINKS.map((link) => (
+          <li>
+            {link.href ? (
+              <a href={link.href}>{link.label}</a>
+            ) : (
+              <span>{link.label} [PENDIENTE: URL]</span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="legal">
+      <span>© {year} Operación Digital, Chile</span>
+      <span>Hecho a mano, como los sistemas que entrego.</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    --focus-ring: var(--sky);
+
+    padding: var(--space-8) 0 var(--space-7);
+    background: var(--petrol);
+    color: rgb(255 255 255 / 82%);
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: var(--space-7);
+  }
+
+  .footer-about p {
+    max-width: 34ch;
+    margin-top: 14px;
+    font-size: 0.92rem;
+  }
+
+  h2 {
+    margin-bottom: var(--space-3);
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0;
+    color: #fff;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    font-size: 0.92rem;
+  }
+
+  a {
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  a:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+
+  .legal {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: var(--space-5);
+    border-top: 1px solid rgb(255 255 255 / 16%);
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 1000px) {
+    .footer-inner {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-about {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

@@ -1,0 +1,80 @@
+---
+/** Logo: the three-orbit mark plus the name. Used by Nav and Footer. */
+interface Props {
+  /** Render as a link to the home page (default) or as plain text. */
+  href?: string | null;
+  /** "onDark" lightens the big orbit for use on petrol backgrounds. */
+  variant?: 'default' | 'onDark';
+}
+
+const { href = '/', variant = 'default' } = Astro.props;
+const Tag = href ? 'a' : 'span';
+---
+
+<Tag
+  class:list={['brand', { 'brand--on-dark': variant === 'onDark' }]}
+  href={href ?? undefined}
+  aria-label={href ? 'Operación Digital, ir al inicio' : undefined}
+>
+  <span class="brand-mark" aria-hidden="true">
+    <i></i>
+    <i></i>
+    <i></i>
+  </span>
+  <span class="brand-name">Operación Digital</span>
+</Tag>
+
+<style>
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-weight: var(--weight-semibold);
+    font-size: 0.82rem;
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .brand--on-dark {
+    color: #fff;
+  }
+
+  .brand-mark {
+    position: relative;
+    flex: none;
+    width: 26px;
+    height: 26px;
+  }
+
+  .brand-mark i {
+    position: absolute;
+    border-radius: var(--radius-round);
+  }
+
+  .brand-mark i:nth-child(1) {
+    inset: 0 6px 6px 0;
+    background: var(--petrol);
+  }
+
+  .brand--on-dark .brand-mark i:nth-child(1) {
+    background: #f2ece2;
+  }
+
+  .brand-mark i:nth-child(2) {
+    right: 0;
+    bottom: 0;
+    width: 12px;
+    height: 12px;
+    background: var(--ecru);
+  }
+
+  .brand-mark i:nth-child(3) {
+    top: 1px;
+    right: 1px;
+    width: 7px;
+    height: 7px;
+    background: var(--sky);
+  }
+</style>
