@@ -1,19 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
 import photo from '../assets/img/aldo-jimenez-wiehoff.webp';
-
-interface Stat {
-  value: number;
-  suffix?: string;
-  label: string;
-}
-
-// Confirmed by Aldo (2026-12-17): 2+ years, 3 real cases + 3 demos, Lighthouse 100.
-const stats: Stat[] = [
-  { value: 2, suffix: '+', label: 'años de experiencia' },
-  { value: 6, label: 'casos y demos' },
-  { value: 100, label: 'en Lighthouse' },
-];
+import { HERO_STATS } from '../data/hero';
 ---
 
 <section class="hero" id="inicio" aria-labelledby="hero-title">
@@ -36,7 +24,7 @@ const stats: Stat[] = [
         </a>
       </div>
       <ul class="stats load" role="list">
-        {stats.map(({ value, suffix = '', label }) => (
+        {HERO_STATS.map(({ value, suffix = '', label }) => (
           <li>
             <strong>
               <span aria-hidden="true" data-count={value} data-suffix={suffix}>
