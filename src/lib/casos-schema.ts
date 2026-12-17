@@ -4,6 +4,16 @@ import { findForbiddenNames } from './content-rules';
 
 export const SUMMARY_MAX = 155;
 export const COVER_ALT_MIN = 15;
+export const CASO_VISUALS = [
+  'race',
+  'gauge',
+  'nodes',
+  'orders',
+  'approvals',
+  'report',
+  'generic',
+] as const;
+export type CasoVisual = (typeof CASO_VISUALS)[number];
 
 const text = (field: string) =>
   z
@@ -44,6 +54,23 @@ export function casoSchema(image: SchemaContext['image']) {
         .int({ error: 'order must be a whole number' })
         .nonnegative({ error: 'order must be 0 or more' }),
       draft: z.boolean({ error: 'draft must be true or false' }).default(false),
+      /** Mini illustration used on the home card and the generated cover/OG images. */
+      visual: z
+        .enum(CASO_VISUALS, { error: `visual must be one of: ${CASO_VISUALS.join(', ')}` })
+        .default('generic'),
+      /** Optional before/after "race" on the case page (real, measured times only). */
+      race: z
+        .object({
+          caption: text('race.caption'),
+          before: text('race.before'),
+          after: text('race.after'),
+        })
+        .optional(),
+      /** Dates for the Article JSON-LD. Leave unset if unknown: never guess them. */
+      datePublished: z.coerce
+        .date({ error: 'datePublished must be a date (YYYY-MM-DD)' })
+        .optional(),
+      dateModified: z.coerce.date({ error: 'dateModified must be a date (YYYY-MM-DD)' }).optional(),
     })
     .superRefine((data, ctx) => {
       // Anonymization (CLAUDE.md): checked on every text field of the frontmatter.

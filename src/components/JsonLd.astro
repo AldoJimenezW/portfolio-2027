@@ -1,0 +1,14 @@
+---
+/**
+ * Structured data. Built from our own data only, never from user input; `<` is escaped
+ * so the JSON can't close the <script>. JSON-LD isn't executed, so the CSP allows it.
+ */
+interface Props {
+  data: Record<string, unknown>;
+}
+
+const json = JSON.stringify(Astro.props.data).replace(/</g, '\\u003c');
+---
+
+{/* eslint-disable-next-line astro/no-set-html-directive -- trusted JSON from our own data */}
+<script type="application/ld+json" set:html={json} />

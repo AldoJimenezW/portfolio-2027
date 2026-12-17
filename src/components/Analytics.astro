@@ -1,0 +1,13 @@
+---
+/**
+ * Vercel Web Analytics: no cookies, no personal data, so no cookie banner is needed.
+ * Rendered by BaseLayout only in Vercel builds (VERCEL=1): elsewhere /_vercel/insights
+ * doesn't exist. It adds an external same-origin script, which the CSP allows.
+ */
+---
+
+<script>
+  import { inject } from '@vercel/analytics';
+
+  inject();
+</script>

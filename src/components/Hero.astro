@@ -19,14 +19,13 @@ const stats: Stat[] = [
 <section class="hero" id="inicio" aria-labelledby="hero-title">
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <p class="hello load">Hola, soy Aldo Jiménez</p>
       <h1 id="hero-title" class="load">
         Convierto procesos manuales en aplicaciones simples para pymes.
       </h1>
       <p class="lead load">
-        Soy Ingeniero Civil Informático de la Universidad Adolfo Ibáñez. Trabajo directo con dueños
-        y equipos para dejar atrás las planillas, los WhatsApp y los correos que hoy frenan la
-        operación.
+        Soy Aldo Jiménez, Ingeniero Civil Informático de la Universidad Adolfo Ibáñez. Hago
+        desarrollo de aplicaciones web en Chile para reemplazar el Excel, los WhatsApp y los correos
+        que hoy frenan la operación de tu equipo.
       </p>
       <div class="cta-row load">
         <a class="btn btn-primary" href="#contacto">
@@ -69,9 +68,6 @@ const stats: Stat[] = [
         />
       </div>
       <span class="orb orb-ecru" aria-hidden="true"></span>
-      <p class="avail">
-        <i aria-hidden="true"></i>Disponible para nuevos proyectos
-      </p>
     </div>
   </div>
 </section>
@@ -124,23 +120,6 @@ const stats: Stat[] = [
   }
 
   /* ---- Copy ---- */
-
-  .hello {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 14px;
-    font-size: 1.05rem;
-    font-weight: var(--weight-medium);
-    color: var(--ecru-dark);
-  }
-
-  .hello::before {
-    content: '';
-    width: 28px;
-    height: 2px;
-    background: var(--ecru);
-  }
 
   h1 {
     margin-bottom: var(--space-5);
@@ -261,44 +240,14 @@ const stats: Stat[] = [
     object-position: 50% 30%;
   }
 
-  .avail {
-    position: absolute;
-    z-index: 3;
-    bottom: 12%;
-    left: -4%;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 16px;
-    border-radius: var(--radius-pill);
-    background: var(--card);
-    box-shadow: 0 14px 30px -14px rgb(4 40 56 / 45%);
-    font-size: 0.85rem;
-    font-weight: var(--weight-semibold);
-    animation: float 6s ease-in-out infinite;
-  }
-
-  .avail i {
-    flex: none;
-    width: 9px;
-    height: 9px;
-    border-radius: var(--radius-round);
-    background: #2e9e5b;
-    animation: ping 1.8s infinite;
-  }
-
   /* ---- Load sequence (pure CSS, so the copy is visible without JS too) ---- */
 
   .load {
     animation: rise var(--duration-reveal) var(--ease) both;
   }
 
-  .hello {
-    animation-delay: 0s;
-  }
-
   h1 {
-    animation-delay: 0.08s;
+    animation-delay: 0s;
   }
 
   .lead {
@@ -353,23 +302,6 @@ const stats: Stat[] = [
     }
   }
 
-  @keyframes float {
-    50% {
-      transform: translateY(-8px);
-    }
-  }
-
-  @keyframes ping {
-    0% {
-      box-shadow: 0 0 0 0 rgb(46 158 91 / 60%);
-    }
-
-    70%,
-    100% {
-      box-shadow: 0 0 0 8px rgb(46 158 91 / 0%);
-    }
-  }
-
   /* ---- Responsive ---- */
 
   @media (max-width: 1000px) {
@@ -386,11 +318,6 @@ const stats: Stat[] = [
       order: -1;
       justify-self: center;
       max-width: 380px;
-    }
-
-    .avail {
-      bottom: 4%;
-      left: 0;
     }
   }
 

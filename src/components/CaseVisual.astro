@@ -1,0 +1,318 @@
+---
+/** Decorative mini visual for a case card. Hidden from assistive tech. */
+import type { CasoVisual } from '../lib/casos-schema';
+
+interface Props {
+  visual: CasoVisual;
+  /** Times shown on the "race" visual. */
+  before?: string | undefined;
+  after?: string | undefined;
+}
+
+const { visual, before, after } = Astro.props;
+
+const rows: Record<string, [string, string, string][]> = {
+  orders: [
+    ['Almacén Rosa', '24 cajas', 'ok'],
+    ['Don Pepe', '12 cajas', 'go'],
+    ['Kiosko Lily', '8 cajas', 'new'],
+  ],
+  approvals: [
+    ['Compra notebook', '', 'ok'],
+    ['Vacaciones', '', 'new'],
+  ],
+};
+const tagLabel: Record<string, string> = {
+  ok: visual === 'approvals' ? 'Aprobada' : 'Despachado',
+  go: 'En bodega',
+  new: visual === 'approvals' ? 'Pendiente' : 'Nuevo',
+};
+---
+
+<div class:list={['vis', `vis-${visual}`]} aria-hidden="true">
+  <div class="mv">
+    {visual === 'race' && (
+      <div class="bars">
+        <div>
+          <span>Antes</span>
+          <i class="full" />
+        </div>
+        <div>
+          <span>Después</span>
+          <i class="fast" />
+        </div>
+        {before && after && (
+          <p class="race-note">
+            {before} → {after}
+          </p>
+        )}
+      </div>
+    )}
+    {visual === 'gauge' && (
+      <div class="gauge">
+        <svg viewBox="0 0 84 84" aria-hidden="true">
+          <circle class="bg" cx="42" cy="42" r="36" />
+          <circle class="fg" cx="42" cy="42" r="36" />
+        </svg>
+        <b>100</b>
+      </div>
+    )}
+    {visual === 'nodes' && (
+      <div class="nodes">
+        {Array.from({ length: 12 }, () => (
+          <i />
+        ))}
+      </div>
+    )}
+    {(visual === 'orders' || visual === 'approvals') && (
+      <div class="rows">
+        {rows[visual]?.map(([name, detail, tag]) => (
+          <div class="row">
+            <b>{name}</b>
+            {detail && <span class="qty">{detail}</span>}
+            <span class:list={['tag', `t-${tag}`]}>{tagLabel[tag]}</span>
+          </div>
+        ))}
+      </div>
+    )}
+    {visual === 'report' && (
+      <div class="bars">
+        <div>
+          <span>Ventas</span>
+          <i class="w82" />
+        </div>
+        <div>
+          <span>Cobranza</span>
+          <i class="w64" />
+        </div>
+        <div>
+          <span>Stock</span>
+          <i class="w45" />
+        </div>
+      </div>
+    )}
+    {visual === 'generic' && (
+      <div class="lines">
+        <i />
+        <i />
+        <i />
+      </div>
+    )}
+  </div>
+</div>
+
+<style>
+  .vis {
+    display: grid;
+    place-items: center;
+    height: 170px;
+    padding: 0 24px;
+    overflow: hidden;
+    background: var(--ecru-light);
+  }
+
+  .vis-orders,
+  .vis-nodes,
+  .vis-report {
+    background: var(--sky-light);
+  }
+
+  .mv {
+    width: 100%;
+    padding: 14px;
+    border-radius: var(--radius-md);
+    background: var(--card);
+    box-shadow: 0 10px 24px -14px rgb(4 40 56 / 40%);
+    transition: transform var(--duration-slow) var(--ease);
+  }
+
+  :global(.case:hover) .mv {
+    transform: translateY(-6px) rotate(-0.6deg);
+  }
+
+  /* Bars (race, report) */
+  .bars {
+    display: grid;
+    gap: 10px;
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  .bars div {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .bars i {
+    display: block;
+    height: 10px;
+    border-radius: 5px;
+    background: var(--ecru);
+  }
+
+  .bars .full {
+    width: 100%;
+  }
+
+  .bars .fast {
+    width: 4%;
+    min-width: 8px;
+    background: var(--accent);
+  }
+
+  .bars .w82 {
+    width: 82%;
+    background: var(--accent);
+  }
+
+  .bars .w64 {
+    width: 64%;
+  }
+
+  .bars .w45 {
+    width: 45%;
+    background: var(--sky);
+  }
+
+  .race-note {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Gauge */
+  .gauge {
+    position: relative;
+    width: 84px;
+    height: 84px;
+    margin: 0 auto;
+  }
+
+  .gauge svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .gauge circle {
+    fill: none;
+    stroke-width: 8;
+  }
+
+  .gauge .bg {
+    stroke: var(--line);
+  }
+
+  .gauge .fg {
+    stroke: #2e9e5b;
+  }
+
+  .gauge b {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    color: #1e5b33;
+  }
+
+  :global(html[data-theme='dark']) .gauge b {
+    color: #a9ddb9;
+  }
+
+  /* Nodes */
+  .nodes {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+  }
+
+  .nodes i {
+    aspect-ratio: 1;
+    border-radius: var(--radius-round);
+    background: var(--sky);
+    animation: blink 2.4s infinite;
+  }
+
+  .nodes i:nth-child(3n) {
+    background: var(--petrol);
+  }
+
+  .nodes i:nth-child(4n) {
+    animation-delay: 0.6s;
+  }
+
+  .nodes i:nth-child(5n) {
+    animation-delay: 1.2s;
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0.45;
+    }
+  }
+
+  /* Rows (orders, approvals) */
+  .rows {
+    display: grid;
+    gap: 6px;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 10px;
+    align-items: center;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: var(--surface);
+    font-size: 0.74rem;
+  }
+
+  .qty {
+    color: var(--muted);
+  }
+
+  .tag {
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    font-size: 0.66rem;
+    font-weight: var(--weight-semibold);
+    white-space: nowrap;
+  }
+
+  .t-ok {
+    background: #ddefe3;
+    color: #1e5b33;
+  }
+
+  .t-go {
+    background: var(--sky-light);
+    color: var(--petrol);
+  }
+
+  .t-new {
+    background: var(--ecru-light);
+    color: var(--ecru-dark);
+  }
+
+  /* Generic */
+  .lines {
+    display: grid;
+    gap: 8px;
+  }
+
+  .lines i {
+    height: 8px;
+    border-radius: 4px;
+    background: var(--line);
+  }
+
+  .lines i:nth-child(2) {
+    width: 70%;
+  }
+
+  .lines i:nth-child(3) {
+    width: 85%;
+  }
+</style>

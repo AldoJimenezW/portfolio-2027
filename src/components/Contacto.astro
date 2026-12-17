@@ -1,0 +1,470 @@
+---
+import {
+  bookingUrl,
+  CALENDAR_URL,
+  EMAIL,
+  WHATSAPP_DISPLAY,
+  WHATSAPP_MESSAGE,
+  whatsappUrl,
+} from '../data/contacto';
+import { HONEYPOT_FIELD, LIMITS, STARTED_FIELD } from '../lib/contact/rules';
+import { linkRel } from '../lib/links';
+import { PUBLIC_TURNSTILE_SITE_KEY } from 'astro:env/client';
+
+const whatsapp = whatsappUrl(WHATSAPP_MESSAGE);
+const turnstileSiteKey = PUBLIC_TURNSTILE_SITE_KEY;
+---
+
+<section class="section contacto" id="contacto" aria-labelledby="contacto-title">
+  <span class="orb orb-1" aria-hidden="true"></span>
+  <span class="orb orb-2" aria-hidden="true"></span>
+
+  <div class="wrap contact">
+    <div>
+      <h2 id="contacto-title">Conversemos</h2>
+      <p class="lead">
+        Cuéntame qué proceso le quita más tiempo a tu equipo. En 20 minutos vemos si tiene sentido
+        automatizarlo.
+      </p>
+
+      <div class="actions">
+        <a class="btn btn-primary" href={whatsapp} rel={linkRel(whatsapp)}>
+          Escríbeme por WhatsApp
+        </a>
+        <a class="btn btn-ghost" href={bookingUrl} rel={linkRel(bookingUrl)}>
+          Agenda 20 minutos
+          {!CALENDAR_URL && <span class="visually-hidden"> por WhatsApp</span>}
+        </a>
+      </div>
+
+      <ul class="ways" role="list">
+        <li>
+          <a href={`mailto:${EMAIL}`}>
+            <span class="ic" aria-hidden="true">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <path d="m3 7 9 6 9-6"></path>
+              </svg>
+            </span>
+            <span>
+              <small>Correo</small>
+              {EMAIL}
+            </span>
+          </a>
+        </li>
+        <li>
+          <a href={whatsapp} rel={linkRel(whatsapp)}>
+            <span class="ic" aria-hidden="true">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path>
+              </svg>
+            </span>
+            <span>
+              <small>WhatsApp</small>
+              {WHATSAPP_DISPLAY}
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="form-card" data-contact-form>
+      <form method="post" action="/api/contacto" novalidate>
+        <h3>¿Prefieres escribir?</h3>
+        <p class="form-intro">
+          Respondo dentro de 24 horas hábiles. Todos los campos son obligatorios.
+        </p>
+
+        <div class="field">
+          <label for="f-nombre">Nombre</label>
+          <input
+            id="f-nombre"
+            name="nombre"
+            autocomplete="name"
+            maxlength={LIMITS.nombre.max}
+            required
+            aria-describedby="f-nombre-error"
+          />
+          <p class="err" id="f-nombre-error" data-error-for="nombre"></p>
+        </div>
+
+        <div class="field">
+          <label for="f-correo">Correo</label>
+          <input
+            id="f-correo"
+            name="correo"
+            type="email"
+            inputmode="email"
+            autocomplete="email"
+            maxlength={LIMITS.correo.max}
+            required
+            aria-describedby="f-correo-error"
+          />
+          <p class="err" id="f-correo-error" data-error-for="correo"></p>
+        </div>
+
+        <div class="field">
+          <label for="f-proceso">¿Qué proceso le quita más tiempo a tu equipo?</label>
+          <textarea
+            id="f-proceso"
+            name="proceso"
+            autocomplete="off"
+            minlength={LIMITS.proceso.min}
+            maxlength={LIMITS.proceso.max}
+            rows="4"
+            required
+            aria-describedby="f-proceso-hint f-proceso-error"
+          ></textarea>
+          <p class="hint" id="f-proceso-hint">
+            Por ejemplo: juntamos los pedidos de WhatsApp en un Excel todos los días.
+          </p>
+          <p class="err" id="f-proceso-error" data-error-for="proceso"></p>
+        </div>
+
+        {/* Anti-spam: humans never see or reach this field; bots tend to fill it. */}
+        <div class="hp" aria-hidden="true">
+          <label for="f-hp">No completes este campo</label>
+          <input id="f-hp" name={HONEYPOT_FIELD} tabindex="-1" autocomplete="off" />
+        </div>
+        <input type="hidden" name={STARTED_FIELD} value="" data-started />
+
+        {turnstileSiteKey && (
+          <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-language="es" />
+        )}
+
+        <div class="form-foot">
+          <button class="btn btn-primary" type="submit">
+            Enviar mensaje
+          </button>
+          <small>
+            Usaré tus datos solo para responder tu mensaje.{' '}
+            <a href="/privacidad/">Ver política de privacidad</a>.
+          </small>
+        </div>
+        <p class="status" role="status" aria-live="polite" data-status></p>
+      </form>
+
+      <div class="sent" data-sent hidden tabindex="-1">
+        <div class="check" aria-hidden="true">
+          <svg
+            aria-hidden="true"
+            width="28"
+            height="28"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m5 12 5 5 9-10"></path>
+          </svg>
+        </div>
+        <h3>Mensaje enviado</h3>
+        <p>Te respondo dentro de 24 horas hábiles.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{turnstileSiteKey && (
+  <script
+    is:inline
+    src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+    async
+    defer
+    crossorigin="anonymous"
+  />
+)}
+
+<script>
+  import { initContactForm } from '../scripts/contact-form';
+
+  document.querySelectorAll<HTMLElement>('[data-contact-form]').forEach((root) => {
+    initContactForm(root);
+  });
+</script>
+
+<style>
+  .contacto {
+    position: relative;
+    overflow: hidden;
+    background: var(--ecru-light);
+  }
+
+  /* Orbits: allowed here by the design system. */
+  .orb {
+    position: absolute;
+    border-radius: var(--radius-round);
+  }
+
+  .orb-1 {
+    bottom: -160px;
+    left: -160px;
+    width: 420px;
+    height: 420px;
+    background: var(--petrol);
+    opacity: 0.92;
+  }
+
+  .orb-2 {
+    top: -60px;
+    right: 8%;
+    width: 140px;
+    height: 140px;
+    background: var(--sky);
+    opacity: 0.6;
+  }
+
+  .contact {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(40px, 6vw, 80px);
+  }
+
+  h2 {
+    margin-bottom: 20px;
+  }
+
+  .lead {
+    max-width: var(--measure);
+    font-size: var(--text-md);
+    color: var(--muted);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .ways {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 28px;
+  }
+
+  .ways a {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 14px 16px;
+    border-radius: 12px;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: background-color 0.2s;
+  }
+
+  .ways a:hover {
+    background: color-mix(in srgb, var(--card) 70%, transparent);
+  }
+
+  .ic {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-round);
+    background: var(--card);
+    color: var(--petrol);
+  }
+
+  :global(html[data-theme='dark']) .ic {
+    color: var(--sky);
+  }
+
+  .ic svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .ways small {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* ---- Form ---- */
+
+  .form-card {
+    align-self: start;
+    padding: clamp(24px, 4vw, 40px);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--card);
+    box-shadow: 0 30px 60px -36px rgb(4 40 56 / 45%);
+  }
+
+  .form-card h3 {
+    margin-bottom: 6px;
+    font-size: 1.5rem;
+  }
+
+  .form-intro {
+    margin-bottom: 24px;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  label {
+    font-size: 0.85rem;
+    font-weight: var(--weight-semibold);
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg);
+    font: inherit;
+    font-size: 0.98rem;
+    color: var(--ink);
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+
+  textarea {
+    min-height: 110px;
+    resize: vertical;
+  }
+
+  input:focus-visible,
+  textarea:focus-visible {
+    border-color: var(--accent);
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  [aria-invalid='true'] {
+    border-color: var(--error);
+  }
+
+  .hint {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .err {
+    font-size: 0.82rem;
+    font-weight: var(--weight-semibold);
+    color: var(--error);
+  }
+
+  .err:empty {
+    display: none;
+  }
+
+  .hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .cf-turnstile {
+    margin-bottom: 16px;
+  }
+
+  .form-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .form-foot small {
+    max-width: 30ch;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .form-foot a {
+    color: var(--accent);
+  }
+
+  .status:not(:empty) {
+    margin-top: 16px;
+    font-size: 0.9rem;
+    color: var(--error);
+  }
+
+  .status a {
+    color: inherit;
+  }
+
+  .sent {
+    padding: 40px 10px;
+    text-align: center;
+  }
+
+  .sent p {
+    color: var(--muted);
+  }
+
+  .check {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 18px;
+    border-radius: var(--radius-round);
+    background: var(--petrol);
+    color: #fff;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .check {
+      animation: pop 0.5s var(--ease);
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(0.6);
+        opacity: 0;
+      }
+    }
+  }
+
+  @media (max-width: 1000px) {
+    .contact {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .orb-1 {
+      bottom: -260px;
+    }
+  }
+</style>

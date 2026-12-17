@@ -39,7 +39,7 @@ const year = new Date().getFullYear();
 
     <div class="legal">
       <span>© {year} Operación Digital, Chile</span>
-      <span>Hecho a mano, como los sistemas que entrego.</span>
+      <a href="/privacidad/">Política de privacidad</a>
     </div>
   </div>
 </footer>
@@ -109,6 +109,12 @@ const year = new Date().getFullYear();
 
     .footer-about {
       grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .footer-inner {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

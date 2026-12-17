@@ -6,184 +6,111 @@ import { formatCLP } from '../lib/format';
 <section class="section" id="servicios" aria-labelledby="servicios-title">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="servicios-title">Cómo trabajamos</h2>
+      <h2 id="servicios-title">Servicios y precios</h2>
       <p>
-        Tres pasos que crecen con tu empresa. Partes con un diagnóstico acotado y decides con
-        números en la mano.
+        Partes con un diagnóstico acotado y decides con números en la mano si construir un sistema a
+        medida para tu pyme.
       </p>
     </div>
 
-    <ol class="ladder" role="list">
+    <ol class="prices" role="list">
       {SERVICIOS.map((servicio) => (
-        <li class:list={['step', `step-${servicio.step}`, { feat: servicio.featured }]}>
-          {servicio.featured && <p class="badge">{servicio.featured.badge}</p>}
-          <div class="step-top">
-            <span class="num" aria-hidden="true">
-              {servicio.step}
-            </span>
+        <li class:list={['row', { feat: servicio.featured }]}>
+          <div class="name">
+            <h3>{servicio.name}</h3>
             <p class="dur">{servicio.duration}</p>
           </div>
-          <h3>{servicio.name}</h3>
           <p class="desc">{servicio.description}</p>
           <p class="price">
-            <span>desde</span>
-            <strong>
-              {formatCLP(servicio.priceFrom)}
-              {servicio.per && <small> / {servicio.per}</small>}
-            </strong>
+            <span>desde</span> <strong>{formatCLP(servicio.priceFrom)}</strong>
+            {servicio.per && <span> / {servicio.per}</span>}
           </p>
         </li>
       ))}
     </ol>
 
-    <p class="ladder-note">{SERVICIOS_NOTE}</p>
+    <p class="note">{SERVICIOS_NOTE}</p>
   </div>
 </section>
 
 <style>
-  .ladder {
+  .prices {
+    border-top: 1px solid var(--line);
+  }
+
+  .row {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    align-items: end;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr) minmax(0, 0.7fr);
+    gap: var(--space-5) var(--layout-gap);
+    align-items: baseline;
+    padding: var(--space-7) var(--space-5);
+    border-bottom: 1px solid var(--line);
   }
 
-  .step {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    min-height: 330px;
-    padding: 30px 28px 28px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    background: var(--surface);
-    transition:
-      transform 0.35s var(--ease),
-      box-shadow 0.35s;
-  }
-
-  .step:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 18px 40px -24px rgb(4 40 56 / 45%);
-  }
-
-  .step.feat {
-    min-height: 380px;
-    border-color: var(--petrol);
-    background: var(--petrol);
-    color: #fff;
-  }
-
-  .step-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .num {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border-radius: var(--radius-round);
-    font-family: var(--font-serif);
-    font-size: 1.1rem;
-    font-weight: var(--weight-semibold);
-  }
-
-  .step-1 .num {
-    background: var(--petrol);
-    color: #fff;
-  }
-
-  .step-2 .num {
-    background: var(--ecru);
-    color: #1b2b33;
-  }
-
-  .step-3 .num {
-    background: var(--sky);
-    color: #0e3445;
-  }
-
-  .dur {
-    font-size: 0.82rem;
-    font-weight: var(--weight-medium);
-    color: var(--muted);
+  .row.feat {
+    background: var(--ecru-light);
   }
 
   h3 {
     font-size: 1.55rem;
   }
 
-  .desc {
+  .dur {
+    margin-top: var(--space-2);
+    font-size: 0.9rem;
     color: var(--muted);
   }
 
-  .feat .dur,
-  .feat .desc {
-    color: rgb(255 255 255 / 75%);
+  .desc {
+    max-width: 48ch;
+    color: var(--muted);
   }
 
   .price {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    margin-top: auto;
-    padding-top: var(--space-4);
-    border-top: 1px solid var(--line);
     font-size: 0.92rem;
-  }
-
-  .feat .price {
-    border-color: rgb(255 255 255 / 20%);
-  }
-
-  .feat .price small {
-    color: rgb(255 255 255 / 75%);
+    color: var(--muted);
+    text-align: right;
+    white-space: nowrap;
   }
 
   .price strong {
     font-family: var(--font-serif);
-    font-size: 1.4rem;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .price small {
-    font-family: var(--font-sans);
-    font-size: 0.8rem;
-    font-weight: var(--weight-regular);
-    color: var(--muted);
-  }
-
-  .badge {
-    position: absolute;
-    top: -12px;
-    left: 28px;
-    padding: 4px 12px;
-    border-radius: var(--radius-pill);
-    background: var(--ecru);
-    font-size: 0.74rem;
+    font-size: 1.6rem;
     font-weight: var(--weight-semibold);
-    color: #1b2b33;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
   }
 
-  .ladder-note {
+  .feat .price strong {
+    color: var(--accent);
+  }
+
+  .note {
+    max-width: 70ch;
     margin-top: var(--space-5);
     font-size: 0.92rem;
     color: var(--muted);
   }
 
   @media (max-width: 1000px) {
-    .ladder {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-6);
+    .row {
+      grid-template-columns: minmax(0, 1fr) auto;
     }
 
-    .step,
-    .step.feat {
-      min-height: 0;
+    .desc {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .row {
+      grid-template-columns: minmax(0, 1fr);
+      padding-inline: var(--space-4);
+    }
+
+    .price {
+      text-align: left;
     }
   }
 </style>

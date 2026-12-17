@@ -1,0 +1,417 @@
+---
+import { Picture } from 'astro:assets';
+import { render } from 'astro:content';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import CaseRace from '../../components/CaseRace.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPublishedCasos, kindLabel, type CasoEntry } from '../../lib/casos';
+import { linkRel } from '../../lib/links';
+import { articleLd } from '../../lib/structured-data';
+
+export async function getStaticPaths() {
+  const casos = await getPublishedCasos();
+  return casos.map((caso, i) => ({
+    params: { slug: caso.id },
+    props: { caso, prev: casos[i - 1] ?? null, next: casos[i + 1] ?? null },
+  }));
+}
+
+interface Props {
+  caso: CasoEntry;
+  prev: CasoEntry | null;
+  next: CasoEntry | null;
+}
+
+const { caso, prev, next } = Astro.props;
+const { data } = caso;
+const { Content, headings } = await render(caso);
+
+const chapters = [
+  ...headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, label: h.text })),
+  { id: 'tecnologias', label: 'Tecnologías' },
+];
+
+const site = Astro.site ?? new URL(Astro.url.origin);
+const pageUrl = new URL(`/casos/${caso.id}/`, site).href;
+const crumbs = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Casos', href: '/#casos' },
+  { label: data.title },
+];
+
+const ogImage = `/og/casos/${caso.id}.png`;
+const article = articleLd(site, {
+  title: data.title,
+  description: data.summary,
+  url: pageUrl,
+  image: ogImage,
+  datePublished: data.datePublished,
+  dateModified: data.dateModified,
+});
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: crumbs.map((crumb, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: crumb.label,
+    item: crumb.href ? new URL(crumb.href, site).href : pageUrl,
+  })),
+};
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.summary}
+  image={ogImage}
+  imageAlt={`${kindLabel(data.kind)}: ${data.title}. ${data.metric}, ${data.metricLabel.toLowerCase()}.`}
+  ogType="article"
+>
+  <JsonLd slot="head" data={article} />
+  <JsonLd slot="head" data={breadcrumbLd} />
+
+  <article class="case-page">
+    <header class="case-hero">
+      <div class="wrap">
+        <Breadcrumb items={crumbs} />
+        <p class:list={['kind', `kind-${data.kind}`]}>{kindLabel(data.kind)}</p>
+        <h1>{data.title}</h1>
+        <p class="summary">{data.summary}</p>
+        <p class="metric">
+          <strong>{data.metric}</strong>
+          <span>{data.metricLabel}</span>
+        </p>
+      </div>
+      {
+        /* Real cases are anonymized, so their cover is only an illustration of the metric
+           already shown above: skip it. Demos show their (screenshot) cover. */
+        data.kind === 'demo' && (
+          <div class="wrap">
+            <Picture
+              class="cover"
+              src={data.cover}
+              alt={data.coverAlt}
+              formats={['avif', 'webp']}
+              widths={[400, 640, 900, 1200]}
+              sizes="(max-width: 1180px) 92vw, 1100px"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+        )
+      }
+    </header>
+
+    {data.race && <CaseRace {...data.race} />}
+
+    <div class="wrap case-layout">
+      <nav class="toc" aria-labelledby="toc-title">
+        <p class="toc-title" id="toc-title">
+          En este caso
+        </p>
+        <ol role="list">
+          {chapters.map((chapter) => (
+            <li>
+              <a href={`#${chapter.id}`}>{chapter.label}</a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      <div class="prose">
+        <Content />
+
+        <h2 id="tecnologias">Tecnologías</h2>
+        <ul class="tech" role="list">
+          {data.tech.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+
+        {data.demoUrl && (
+          <p class="demo-link">
+            <a class="btn btn-primary" href={data.demoUrl} rel={linkRel(data.demoUrl)}>
+              Probar la demo: {data.title}
+            </a>
+          </p>
+        )}
+      </div>
+    </div>
+
+    <section class="case-cta" aria-labelledby="cta-title">
+      <div class="wrap cta-inner">
+        <div>
+          <h2 id="cta-title">¿Tienes un proceso parecido?</h2>
+          <p>
+            Cuéntame qué proceso le quita más tiempo a tu equipo. En 20 minutos vemos si tiene
+            sentido automatizarlo.
+          </p>
+        </div>
+        <a class="btn btn-primary" href="/#contacto">
+          Agenda una auditoría
+        </a>
+      </div>
+    </section>
+
+    {(prev || next) && (
+      <nav class="wrap pager" aria-label="Otros casos">
+        {prev && (
+          <a class="pager-link prev" href={`/casos/${prev.id}/`}>
+            <span class="pager-dir">Caso anterior</span>
+            <span class="pager-title">{prev.data.title}</span>
+          </a>
+        )}
+        {next && (
+          <a class="pager-link next" href={`/casos/${next.id}/`}>
+            <span class="pager-dir">Caso siguiente</span>
+            <span class="pager-title">{next.data.title}</span>
+          </a>
+        )}
+      </nav>
+    )}
+  </article>
+</BaseLayout>
+
+<style>
+  /* ---- Hero ---- */
+
+  .case-hero {
+    padding: 120px 0 var(--space-8);
+    background: var(--ecru-light);
+  }
+
+  .kind {
+    margin-top: var(--space-6);
+    font-size: 0.9rem;
+    font-weight: var(--weight-semibold);
+    color: var(--ecru-dark);
+  }
+
+  .kind-demo {
+    color: var(--petrol);
+  }
+
+  :global(html[data-theme='dark']) .kind-demo {
+    color: var(--sky);
+  }
+
+  h1 {
+    max-width: 22ch;
+    margin-top: var(--space-4);
+  }
+
+  .summary {
+    max-width: var(--measure);
+    margin-top: var(--space-4);
+    font-size: var(--text-md);
+    color: var(--muted);
+  }
+
+  .metric {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    align-items: baseline;
+    margin: var(--space-6) 0 var(--space-7);
+  }
+
+  .metric strong {
+    font-family: var(--font-serif);
+    font-size: var(--text-3xl);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+    color: var(--accent);
+  }
+
+  .metric span {
+    color: var(--muted);
+  }
+
+  .case-hero :global(.cover) {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-xl);
+    box-shadow: 0 30px 60px -36px rgb(4 40 56 / 45%);
+  }
+
+  /* ---- Chapters with sticky table of contents ---- */
+
+  .case-layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: var(--layout-gap);
+    align-items: start;
+    padding-block: var(--section-y);
+  }
+
+  .toc {
+    position: sticky;
+    top: 100px;
+  }
+
+  .toc-title {
+    margin-bottom: var(--space-3);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--ink);
+  }
+
+  .toc ol {
+    display: grid;
+    gap: var(--space-2);
+    border-left: 2px solid var(--line);
+  }
+
+  .toc a {
+    display: block;
+    padding-left: var(--space-4);
+    font-size: var(--text-sm);
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .toc a:hover {
+    color: var(--ink);
+  }
+
+  .prose {
+    max-width: 68ch;
+  }
+
+  .prose :global(h2) {
+    margin: var(--space-8) 0 var(--space-4);
+    font-size: var(--text-xl);
+    scroll-margin-top: 100px;
+  }
+
+  .prose :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .prose :global(p + p) {
+    margin-top: var(--space-4);
+  }
+
+  .prose :global(ul:not([role='list'])) {
+    display: grid;
+    gap: var(--space-2);
+    padding-left: 1.25em;
+  }
+
+  .prose :global(strong) {
+    color: var(--accent);
+  }
+
+  .tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .tech li {
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .demo-link {
+    margin-top: var(--space-6);
+  }
+
+  /* ---- CTA and pager ---- */
+
+  .case-cta {
+    --focus-ring: var(--sky);
+
+    background: var(--petrol);
+    color: #fff;
+  }
+
+  .cta-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5) var(--space-7);
+    align-items: center;
+    justify-content: space-between;
+    padding-block: var(--space-8);
+  }
+
+  .case-cta h2 {
+    font-size: var(--text-2xl);
+  }
+
+  .case-cta p {
+    max-width: 52ch;
+    margin-top: var(--space-3);
+    color: rgb(255 255 255 / 80%);
+  }
+
+  .case-cta .btn-primary {
+    background: #f2ece2;
+    color: #064f6e;
+  }
+
+  .case-cta .btn-primary:hover {
+    background: #fff;
+  }
+
+  .pager {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+    padding-block: var(--space-7);
+  }
+
+  .pager-link {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-5);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    transition: border-color var(--duration-fast);
+  }
+
+  .pager-link:hover {
+    border-color: var(--accent);
+  }
+
+  .next {
+    grid-column: 2;
+    text-align: right;
+  }
+
+  .pager-dir {
+    font-size: var(--text-xs);
+    color: var(--muted);
+  }
+
+  .pager-title {
+    font-weight: var(--weight-semibold);
+  }
+
+  @media (max-width: 1000px) {
+    .case-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .toc {
+      position: static;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .pager {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .next {
+      grid-column: auto;
+      text-align: left;
+    }
+  }
+</style>

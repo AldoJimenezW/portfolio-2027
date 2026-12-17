@@ -26,6 +26,7 @@
   /* ---- Semantic ---- */
   --accent: var(--petrol); /* links, numbers, icons: petrol in light, sky in dark */
   --focus-ring: var(--petrol);
+  --error: #a3322d;
 
   color-scheme: light;
 
@@ -106,6 +107,7 @@ html[data-theme='dark'] {
 
   --accent: var(--sky);
   --focus-ring: var(--sky);
+  --error: #f2a19b;
 
   color-scheme: dark;
 }

@@ -1,3 +1,5 @@
+import { EMAIL, GITHUB_URL, LINKEDIN_URL, whatsappUrl } from '../data/contacto';
+
 /** Site-wide data shared by the layout, nav and footer. */
 
 export const SITE = {
@@ -6,6 +8,15 @@ export const SITE = {
   description:
     'Reemplazo procesos manuales de pymes chilenas (planillas, WhatsApp, correos) por aplicaciones simples hechas a la medida.',
   locale: 'es_CL',
+  /** Home page <title> (≤ 60 characters). Other pages use "<title> · Operación Digital". */
+  homeTitle: 'Aldo Jiménez · Aplicaciones a medida para pymes en Chile',
+} as const;
+
+/** The person behind the practice, for structured data. */
+export const PERSON = {
+  name: 'Aldo Jiménez Wiehoff',
+  jobTitle: 'Ingeniero Civil Informático',
+  alumniOf: 'Universidad Adolfo Ibáñez',
 } as const;
 
 export interface NavLink {
@@ -26,10 +37,10 @@ export const CTA = { label: 'Agenda una auditoría', href: '/#contacto' } as con
 
 /** Contact channels. */
 export const CONTACT_LINKS: readonly NavLink[] = [
-  { label: 'aldojimenezw@gmail.com', href: 'mailto:aldojimenezw@gmail.com' },
-  { label: 'WhatsApp', href: 'https://wa.me/56962997159' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/aldo-jimenez-wiehoff' },
-  { label: 'GitHub', href: 'https://github.com/AldoJimenezW' },
+  { label: EMAIL, href: `mailto:${EMAIL}` },
+  { label: 'WhatsApp', href: whatsappUrl() },
+  { label: 'LinkedIn', href: LINKEDIN_URL },
+  { label: 'GitHub', href: GITHUB_URL },
 ];
 
 /**

@@ -226,7 +226,7 @@ const orders = [
 
   .demo-body {
     position: relative;
-    height: 330px;
+    height: 360px;
   }
 
   .view {
@@ -288,10 +288,8 @@ const orders = [
   }
 
   .chat {
-    position: absolute;
-    right: 14px;
-    bottom: 14px;
     display: flex;
+    margin-top: 12px;
     flex-direction: column;
     align-items: flex-end;
     gap: 6px;
@@ -487,15 +485,16 @@ const orders = [
 
   @media (max-width: 640px) {
     .demo-body {
-      height: 370px;
+      height: 400px;
     }
 
     .demo-file {
       display: none;
     }
 
-    .sheet th:nth-child(4),
-    .sheet td:nth-child(4) {
+    /* Keep Estado (where the mess shows); drop Producto. */
+    .sheet th:nth-child(2),
+    .sheet td:nth-child(2) {
       display: none;
     }
   }

@@ -1,0 +1,263 @@
+---
+import { getPublishedCasos, kindLabel } from '../lib/casos';
+import CaseVisual from './CaseVisual.astro';
+
+const casos = await getPublishedCasos();
+const hasDemos = casos.some((caso) => caso.data.kind === 'demo');
+const hasReal = casos.some((caso) => caso.data.kind === 'real');
+// A filter only makes sense when there is something to filter.
+const showFilters = hasDemos && hasReal;
+
+const tabs = [
+  { id: 'casos-tab-all', filter: 'all', label: 'Todos' },
+  { id: 'casos-tab-real', filter: 'real', label: 'Casos reales' },
+  { id: 'casos-tab-demo', filter: 'demo', label: 'Demos' },
+] as const;
+---
+
+<section class="section casos" id="casos" aria-labelledby="casos-title" data-case-filter>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="casos-title">Casos</h2>
+      <p>
+        Resultados de proyectos reales, contados sin nombres por confidencialidad
+        {hasDemos ? ', y demos con datos ficticios que puedes revisar.' : '.'}
+      </p>
+    </div>
+
+    {showFilters && (
+      <div class="filters" role="tablist" aria-label="Filtrar casos" hidden>
+        {tabs.map((tab, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={tab.id}
+            data-filter={tab.filter}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            aria-controls="casos-grid"
+            tabindex={i === 0 ? 0 : -1}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+    )}
+
+    <div class="bento" id="casos-grid" role="tabpanel" aria-labelledby="casos-tab-all">
+      {casos.map((caso, i) => {
+        const { data } = caso;
+        const titleId = `caso-${caso.id}-title`;
+        const linkId = `caso-${caso.id}-link`;
+        return (
+          <a
+            class:list={['case', { big: i < 2 }]}
+            href={`/casos/${caso.id}/`}
+            data-kind={data.kind}
+            aria-labelledby={linkId}
+          >
+            <CaseVisual visual={data.visual} before={data.race?.before} after={data.race?.after} />
+            <div class="case-body">
+              <div class="case-meta">
+                <span class="case-num">{data.metric}</span>
+                <span class:list={['case-kind', `k-${data.kind}`]}>{kindLabel(data.kind)}</span>
+              </div>
+              <h3 id={titleId}>{data.title}</h3>
+              <p>{data.summary}</p>
+              <span class="case-link" id={linkId}>
+                {data.kind === 'demo' ? 'Ver la demo' : 'Leer el caso'}
+                <span class="visually-hidden">: {data.title}</span>
+              </span>
+            </div>
+          </a>
+        );
+      })}
+      <p class="empty" data-empty hidden>
+        Las demos con datos ficticios están en preparación. Mientras tanto, revisa los casos reales.
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initCaseFilter } from '../scripts/case-filter';
+
+  document.querySelectorAll<HTMLElement>('[data-case-filter]').forEach(initCaseFilter);
+</script>
+
+<style>
+  .casos {
+    background: var(--surface);
+  }
+
+  .filters {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: var(--card);
+  }
+
+  .filters[hidden] {
+    display: none;
+  }
+
+  .filters button {
+    padding: 9px 18px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: none;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--muted);
+    transition:
+      background-color 0.25s,
+      color 0.25s;
+  }
+
+  .filters button[aria-selected='true'] {
+    background: var(--petrol);
+    color: #fff;
+  }
+
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 36px;
+  }
+
+  .case {
+    display: flex;
+    grid-column: span 3;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--card);
+    color: inherit;
+    text-decoration: none;
+    transition:
+      transform 0.35s var(--ease),
+      box-shadow 0.35s;
+  }
+
+  .case[hidden] {
+    display: none;
+  }
+
+  .case:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 22px 44px -26px rgb(4 40 56 / 50%);
+  }
+
+  .case.big {
+    grid-column: span 6;
+  }
+
+  .case.big :global(.vis) {
+    height: 220px;
+  }
+
+  .case-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-5);
+  }
+
+  .case-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .case-num {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: var(--weight-semibold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+    color: var(--accent);
+  }
+
+  .case:not(.big) .case-num {
+    font-size: 1.65rem;
+  }
+
+  .case-kind {
+    font-size: 0.82rem;
+    font-weight: var(--weight-semibold);
+    color: var(--ecru-dark);
+  }
+
+  .k-demo {
+    color: var(--petrol);
+  }
+
+  :global(html[data-theme='dark']) .k-demo {
+    color: var(--sky);
+  }
+
+  h3 {
+    font-family: var(--font-sans);
+    font-size: 1.08rem;
+    letter-spacing: 0;
+  }
+
+  .case p {
+    font-size: 0.93rem;
+    color: var(--muted);
+  }
+
+  .case-link {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 10px;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--accent);
+  }
+
+  .empty {
+    grid-column: 1 / -1;
+    padding: var(--space-6);
+    border: 1px dashed var(--line);
+    border-radius: var(--radius-lg);
+    color: var(--muted);
+    text-align: center;
+  }
+
+  @media (max-width: 1000px) {
+    .bento {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .case,
+    .case.big {
+      grid-column: span 1;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .bento {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .filters {
+      display: flex;
+      width: 100%;
+    }
+
+    .filters button {
+      flex: 1;
+      padding: 9px 8px;
+    }
+  }
+</style>

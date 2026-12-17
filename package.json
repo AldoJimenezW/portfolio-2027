@@ -6,15 +6,20 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
+    "preview": "node scripts/preview.mjs",
     "astro": "astro",
     "check": "astro check",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "test": "npm run check && npm run lint && vitest run"
+    "test": "npm run check && npm run lint && vitest run",
+    "images": "node scripts/generate-images.mjs"
   },
   "dependencies": {
-    "astro": "^7.5.2"
+    "@astrojs/sitemap": "^3.7.8",
+    "@astrojs/vercel": "^12.0.2",
+    "@vercel/analytics": "^2.0.1",
+    "astro": "^7.5.2",
+    "resend": "^6.48.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
@@ -27,5 +32,13 @@
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "@vercel/routing-utils": {
+      "path-to-regexp": "6.3.0"
+    },
+    "@mapbox/node-pre-gyp": {
+      "tar": "^8.1.9"
+    }
   }
 }

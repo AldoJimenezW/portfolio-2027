@@ -3,6 +3,7 @@ import { THEME_STORAGE_KEY } from '../src/lib/theme';
 import securityTxt from '../public/.well-known/security.txt?raw';
 import themeInit from '../public/theme-init.js?raw';
 import vercelJson from '../vercel.json?raw';
+import { htmlFiles } from './dist';
 
 interface VercelConfig {
   headers: { source: string; headers: { key: string; value: string }[] }[];
@@ -87,17 +88,6 @@ describe('theme-init.js', () => {
     expect(themeInit).toContain(`'${THEME_STORAGE_KEY}'`);
   });
 });
-
-// Checks the built HTML (run `npm run build` first; skipped when dist/ is missing).
-const builtPages = import.meta.glob<string>('../dist/**/*.html', {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-});
-const htmlFiles = Object.entries(builtPages).map(([file, html]) => ({
-  file: file.replace('../dist/', ''),
-  html,
-}));
 
 describe.skipIf(htmlFiles.length === 0)('built HTML follows the CSP rules', () => {
   it.each(htmlFiles)('$file has no inline scripts', ({ html }) => {

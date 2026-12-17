@@ -13,7 +13,10 @@ for Chilean SMEs (pymes). The site must get visitors to book a
 
 ## Stack
 
-- Astro + TypeScript (strict). Static output, deployed to Vercel.
+- Astro + TypeScript (strict). Static site + one serverless endpoint `/api/contacto`
+  (`@astrojs/vercel` adapter, `prerender = false` only there), deployed to Vercel.
+- Contact form: Resend for email, Cloudflare Turnstile for anti-spam. Secrets only in env vars
+  (see `.env.example`), read through `astro:env`.
 - Plain CSS with custom properties (design tokens in `src/styles/tokens.css`). No Tailwind.
 - No UI framework unless a step in `plan.md` says so. Small interactions use vanilla TS.
 - Don't add dependencies without asking me first. Say what it's for and its size.
@@ -61,6 +64,15 @@ for Chilean SMEs (pymes). The site must get visitors to book a
 - Semantic HTML, visible keyboard focus, alt text on every image, labels on every input.
 - Every page has a title, meta description and Open Graph image.
 
+## Alt text and media
+
+- Informative images: `alt` says what matters in context, in Spanish, ~125 characters max,
+  never "imagen de…" or "foto de…".
+- Decorative images and shapes: `alt=""` or `aria-hidden="true"`.
+- Demo screenshots: `alt` says what the screen shows and why it matters.
+- Every `<svg>` icon is either `aria-hidden="true"` (on the `<svg>` itself) or has a `<title>`.
+- Case covers need `coverAlt` (the schema enforces it); `tests/a11y.test.ts` checks the build.
+
 ## Security rules
 
 - Security headers and the CSP live in `vercel.json`; `npm run preview` sends the same ones.
@@ -74,7 +86,9 @@ for Chilean SMEs (pymes). The site must get visitors to book a
 ## Commands
 
 - `npm run dev` – local server
-- `npm run build` – production build
+- `npm run build` – production build (pages in `dist/client/`)
+- `npm run preview` – serves the build with the `vercel.json` headers (no `/api`; use dev for that)
+- `npm run images` – regenerates case covers and Open Graph images
 - `npm run test` – checks (type check, lint, tests)
 
 ## Workflow

@@ -14,8 +14,8 @@ export interface Servicio {
   priceFrom: number;
   /** Set for recurring services, e.g. "mes" → "$120.000 / mes". */
   per?: 'mes';
-  /** Highlighted card, with a badge. */
-  featured?: { badge: string };
+  /** The main service: its row is highlighted in the price list. */
+  featured?: boolean;
 }
 
 export const SERVICIOS: readonly Servicio[] = [
@@ -36,7 +36,7 @@ export const SERVICIOS: readonly Servicio[] = [
     description:
       'Construyo la aplicación que reemplaza ese proceso: diseño, desarrollo, puesta en marcha, capacitación y 30 días de garantía.',
     priceFrom: 900_000,
-    featured: { badge: 'El paso central' },
+    featured: true,
   },
   {
     id: 'soporte-evolutivo',

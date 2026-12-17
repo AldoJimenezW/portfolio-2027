@@ -103,25 +103,25 @@ Each section is one component in `src/components/`, based on `design/index.html`
  
 ### 2.5 Casos (grid)
  
-- [ ] Bento grid fed by the case collection (step 3.1): 2 large + 4 small cards.
-- [ ] Filter tabs (Todos / Casos reales / Demos) with proper `tablist`/`tab` roles and arrow-key navigation.
-- [ ] Each card links to its page with a descriptive accessible name (not just "Ver caso").
-- [ ] Mini visuals are decorative (`aria-hidden="true"`).
+- [x] Bento grid fed by the case collection (step 3.1): 2 large + 4 small cards.
+- [x] Filter tabs (Todos / Casos reales / Demos) with proper `tablist`/`tab` roles and arrow-key navigation.
+- [x] Each card links to its page with a descriptive accessible name (not just "Ver caso").
+- [x] Mini visuals are decorative (`aria-hidden="true"`).
  
 **Done when:** the filter works with mouse and keyboard and every card links to an existing route.
  
 ### 2.6 Proceso
  
-- [ ] Four-step timeline as an ordered list (`<ol>`), fill animation on scroll, sticky intro on desktop.
+- [x] Four-step timeline as an ordered list (`<ol>`), fill animation on scroll, sticky intro on desktop.
  
 **Done when:** the timeline reads in order with a screen reader and the animation is off with reduced motion.
  
 ### 2.7 Contacto (static part)
  
-- [ ] Primary actions: "Escríbeme por WhatsApp" (`https://wa.me/56962997159` with a prefilled message) and "Agenda 20 minutos" (calendar link from `src/data/contacto.ts`).
-- [ ] Email link.
-- [ ] Short form below ("¿Prefieres escribir?") with only: nombre, correo, proceso. UI only in this step; backend in section 4.
-- [ ] Every input has a `<label>`, `autocomplete`, inline error messages linked with `aria-describedby`, and an `aria-live` status area.
+- [x] Primary actions: "Escríbeme por WhatsApp" (`https://wa.me/56962997159` with a prefilled message) and "Agenda 20 minutos" (calendar link from `src/data/contacto.ts`).
+- [x] Email link.
+- [x] Short form below ("¿Prefieres escribir?") with only: nombre, correo, proceso. UI only in this step; backend in section 4.
+- [x] Every input has a `<label>`, `autocomplete`, inline error messages linked with `aria-describedby`, and an `aria-live` status area.
  
 **Done when:** the section matches the prototype and the form shows validation errors without a backend.
  
@@ -141,17 +141,17 @@ Each section is one component in `src/components/`, based on `design/index.html`
  
 ### 3.2 Case page template
  
-- [ ] `src/pages/casos/[slug].astro`, based on `design/caso-fintech.html`: hero, before/after "race" animation, sticky table of contents, chapters (problema, qué hice, resultado, tecnologías), CTA, previous/next case.
-- [ ] Breadcrumb (Inicio › Casos › Title) as visible nav and as JSON-LD (step 5.2).
-- [ ] Drafts are excluded from the build and the sitemap.
+- [x] `src/pages/casos/[slug].astro`, based on `design/caso-fintech.html`: hero, before/after "race" animation, sticky table of contents, chapters (problema, qué hice, resultado, tecnologías), CTA, previous/next case.
+- [x] Breadcrumb (Inicio › Casos › Title) as visible nav and as JSON-LD (step 5.2).
+- [x] Drafts are excluded from the build and the sitemap.
  
 **Done when:** the fintech case renders at `/casos/integracion-fintech` and matches the prototype.
  
 ### 3.3 Case content (me + Claude Code)
  
-- [ ] Fintech case with only the real facts; unknown details as `[PENDIENTE: ...]` and `draft: true` until I fill them in.
-- [ ] Course platform and university infrastructure cases (same rules).
-- [ ] Three demo cases, labeled "Demo", with `demoUrl` once the demos exist.
+- [x] Fintech case with only the real facts; unknown details as `[PENDIENTE: ...]` and `draft: true` until I fill them in.
+- [x] Course platform and university infrastructure cases (same rules).
+- [x] Three demo cases, labeled "Demo", with `demoUrl` once the demos exist.
  
 **Done when:** no published page contains `[PENDIENTE` (add a test that checks the build output).
  
@@ -163,30 +163,30 @@ Note: this section adds one on-demand route. Update CLAUDE.md "Stack" to say: st
  
 ### 4.1 Endpoint
  
-- [ ] Add the `@astrojs/vercel` adapter (ask first). Only `src/pages/api/contacto.ts` is server-rendered (`prerender = false`).
-- [ ] Accept only `POST` with `application/x-www-form-urlencoded` or JSON; reject other methods with 405.
-- [ ] Validate on the server with Zod: lengths (nombre ≤ 80, correo ≤ 120, proceso 10–2000), email format, trim, strip control characters.
-- [ ] Never echo user input back in HTML. Return generic error messages; log details without personal data.
-- [ ] Check the `Origin` header matches the site.
+- [x] Add the `@astrojs/vercel` adapter (ask first). Only `src/pages/api/contacto.ts` is server-rendered (`prerender = false`).
+- [x] Accept only `POST` with `application/x-www-form-urlencoded` or JSON; reject other methods with 405.
+- [x] Validate on the server with Zod: lengths (nombre ≤ 80, correo ≤ 120, proceso 10–2000), email format, trim, strip control characters.
+- [x] Never echo user input back in HTML. Return generic error messages; log details without personal data.
+- [x] Check the `Origin` header matches the site.
  
 ### 4.2 Anti-spam
  
-- [ ] Honeypot field (hidden from humans and screen readers).
-- [ ] Minimum fill time (reject submissions under 3 seconds).
-- [ ] Cloudflare Turnstile (privacy-friendly, no cookies), verified server-side with the secret key. Add its domains to the CSP.
-- [ ] Simple rate limit per IP (in-memory is fine to start; note its limits in a code comment).
+- [x] Honeypot field (hidden from humans and screen readers).
+- [x] Minimum fill time (reject submissions under 3 seconds).
+- [x] Cloudflare Turnstile (privacy-friendly, no cookies), verified server-side with the secret key. Add its domains to the CSP.
+- [x] Simple rate limit per IP (in-memory is fine to start; note its limits in a code comment).
  
 ### 4.3 Email delivery
  
-- [ ] Send the message with Resend (ask first) to my inbox, with `reply-to` set to the sender. Plain text body, no HTML from user input.
-- [ ] Send nothing to the visitor's email (avoids the form being abused to spam third parties).
-- [ ] Don't store submissions in a database (data minimization).
-- [ ] Secrets only in env vars: `RESEND_API_KEY`, `TURNSTILE_SECRET_KEY`, `CONTACT_TO`. Add `.env.example` with empty values.
+- [x] Send the message with Resend (ask first) to my inbox, with `reply-to` set to the sender. Plain text body, no HTML from user input.
+- [x] Send nothing to the visitor's email (avoids the form being abused to spam third parties).
+- [x] Don't store submissions in a database (data minimization).
+- [x] Secrets only in env vars: `RESEND_API_KEY`, `TURNSTILE_SECRET_KEY`, `CONTACT_TO`. Add `.env.example` with empty values.
 - [ ] **(me)** Create the Resend and Turnstile accounts and put the keys in `.env` and in Vercel.
  
 ### 4.4 Tests
  
-- [ ] Vitest for the endpoint: valid submission, each invalid field, honeypot filled, too fast, wrong method, wrong origin, Turnstile failure.
+- [x] Vitest for the endpoint: valid submission, each invalid field, honeypot filled, too fast, wrong method, wrong origin, Turnstile failure.
  
 **Done when:** all tests pass and a real submission from `npm run preview` arrives in my inbox.
  
@@ -196,32 +196,32 @@ Note: this section adds one on-demand route. Update CLAUDE.md "Stack" to say: st
  
 ### 5.1 Per-page metadata
  
-- [ ] Unique title and description for every page (home, each case, privacy, 404).
-- [ ] Home title: "Aldo Jiménez · Aplicaciones a medida para pymes en Chile" (adjust to ≤ 60 chars).
-- [ ] Open Graph images 1200×630: one for the home, one generated per case (build-time generation with Satori or a static template; ask before adding the dependency). Each with its `og:image:alt`.
-- [ ] Test that fails if any built page is missing title, description, canonical, `og:image` or `og:image:alt`, or has duplicate titles.
+- [x] Unique title and description for every page (home, each case, privacy, 404).
+- [x] Home title: "Aldo Jiménez · Aplicaciones a medida para pymes en Chile" (adjust to ≤ 60 chars).
+- [x] Open Graph images 1200×630: one for the home, one generated per case (build-time generation with Satori or a static template; ask before adding the dependency). Each with its `og:image:alt`.
+- [x] Test that fails if any built page is missing title, description, canonical, `og:image` or `og:image:alt`, or has duplicate titles.
  
 ### 5.2 Structured data (JSON-LD)
  
-- [ ] Home: `Person` (Aldo, jobTitle, alumniOf UAI, sameAs LinkedIn and GitHub, image) and `ProfessionalService` (name "Operación Digital", areaServed Chile, serviceType, `makesOffer` with the three services and their "desde" prices in CLP).
-- [ ] Case pages: `Article` (headline, description, image, author, datePublished, dateModified) and `BreadcrumbList`.
-- [ ] Generated from data, rendered with `JSON.stringify` inside `<script type="application/ld+json">` (allowed by CSP via hash or as a non-executable script type).
+- [x] Home: `Person` (Aldo, jobTitle, alumniOf UAI, sameAs LinkedIn and GitHub, image) and `ProfessionalService` (name "Operación Digital", areaServed Chile, serviceType, `makesOffer` with the three services and their "desde" prices in CLP).
+- [x] Case pages: `Article` (headline, description, image, author, datePublished, dateModified) and `BreadcrumbList`.
+- [x] Generated from data, rendered with `JSON.stringify` inside `<script type="application/ld+json">` (allowed by CSP via hash or as a non-executable script type).
 - [ ] Validate with Google's Rich Results Test and validator.schema.org **(me)**.
  
 ### 5.3 Crawling and site files
  
-- [ ] `@astrojs/sitemap` (ask first), excluding drafts, `/api/*` and 404.
-- [ ] `public/robots.txt` allowing everything except `/api/`, with the sitemap URL.
-- [ ] Custom `404.astro` with links back to home and cases, `noindex`.
-- [ ] Favicons: SVG favicon, 32×32 PNG, 180×180 Apple touch icon, `site.webmanifest` with name, colors and icons.
-- [ ] Redirect `www` to the bare domain (or the reverse), only one canonical host.
+- [x] `@astrojs/sitemap` (ask first), excluding drafts, `/api/*` and 404.
+- [x] `public/robots.txt` allowing everything except `/api/`, with the sitemap URL.
+- [x] Custom `404.astro` with links back to home and cases, `noindex`.
+- [x] Favicons: SVG favicon, 32×32 PNG, 180×180 Apple touch icon, `site.webmanifest` with name, colors and icons.
+- [x] Redirect `www` to the bare domain (or the reverse), only one canonical host.
  
 ### 5.4 On-page SEO
  
-- [ ] One `<h1>` per page and a logical heading order (no skipped levels). Add a test that checks the build output.
-- [ ] Natural Spanish phrases people search for: "automatización de procesos", "sistema a medida para pymes", "reemplazar Excel", "desarrollo de aplicaciones web en Chile". Use them in headings and copy where they fit; no keyword stuffing.
-- [ ] Descriptive internal links (home ↔ cases ↔ contact). No "haz clic aquí".
-- [ ] All images have meaningful file names (`aldo-jimenez-wiehoff.jpg`, `caso-fintech-portada.png`).
+- [x] One `<h1>` per page and a logical heading order (no skipped levels). Add a test that checks the build output.
+- [x] Natural Spanish phrases people search for: "automatización de procesos", "sistema a medida para pymes", "reemplazar Excel", "desarrollo de aplicaciones web en Chile". Use them in headings and copy where they fit; no keyword stuffing.
+- [x] Descriptive internal links (home ↔ cases ↔ contact). No "haz clic aquí".
+- [x] All images have meaningful file names (`aldo-jimenez-wiehoff.jpg`, `caso-fintech-portada.png`).
  
 **Done when:** all SEO tests pass and Lighthouse SEO is 100 on home and one case page.
  
@@ -231,12 +231,12 @@ Note: this section adds one on-demand route. Update CLAUDE.md "Stack" to say: st
  
 ### 6.1 Alt text and media policy
  
-- [ ] Write the policy in CLAUDE.md:
+- [x] Write the policy in CLAUDE.md:
       - Informative images: alt describes what matters in context, in Spanish, max ~125 chars, no "imagen de".
       - Decorative images and shapes: `alt=""` or `aria-hidden="true"`.
       - Screenshots of demos: alt says what the screen shows and why it matters.
       - Every `<svg>` icon is either `aria-hidden="true"` or has a `<title>`.
-- [ ] Audit every image on the site against the policy.
+- [x] Audit every image on the site against the policy.
  
 ### 6.2 Automated checks
  
@@ -256,11 +256,11 @@ Note: this section adds one on-demand route. Update CLAUDE.md "Stack" to say: st
  
 ## 7. Performance
  
-- [ ] All images through `astro:assets` with AVIF/WebP, explicit sizes, `loading="lazy"` except the hero photo.
-- [ ] Preload only the two critical font files.
-- [ ] JavaScript budget: under 30 KB gzipped on the home page. No framework runtime.
-- [ ] No layout shift: CLS < 0.05.
-- [ ] Lighthouse CI (ask first) in GitHub Actions with budgets: Performance ≥ 0.95, Accessibility = 1, Best Practices = 1, SEO = 1.
+- [x] All images through `astro:assets` with AVIF/WebP, explicit sizes, `loading="lazy"` except the hero photo.
+- [x] Preload only the two critical font files.
+- [x] JavaScript budget: under 30 KB gzipped on the home page. No framework runtime.
+- [x] No layout shift: CLS < 0.05.
+- [x] Lighthouse CI (ask first) in GitHub Actions with budgets: Performance ≥ 0.95, Accessibility = 1, Best Practices = 1, SEO = 1.
  
 **Done when:** Lighthouse CI passes on every pull request.
  
@@ -269,9 +269,9 @@ Note: this section adds one on-demand route. Update CLAUDE.md "Stack" to say: st
 ## 8. Privacy and legal
  
 - [ ] `/privacidad` page in plain Spanish: who is responsible (Aldo Jiménez Wiehoff), what data the form collects (name, email, message), why (answering the request), where it goes (my inbox via the email provider), how long it's kept, no sale or sharing, how to ask for access or deletion (email), analytics without cookies. Reference Ley 19.628 and the reform Ley 21.719. **(me)** review the final text, ideally with a lawyer.
-- [ ] Line under the form: "Usaré tus datos solo para responder tu mensaje. Ver política de privacidad." with the link.
-- [ ] Analytics: Vercel Web Analytics or another cookie-free option (ask first). No Google Analytics, no tracking pixels, so no cookie banner is needed.
-- [ ] No third-party embeds (YouTube, maps, chat widgets). Videos self-hosted or as a link.
+- [x] Line under the form: "Usaré tus datos solo para responder tu mensaje. Ver política de privacidad." with the link.
+- [x] Analytics: Vercel Web Analytics or another cookie-free option (ask first). No Google Analytics, no tracking pixels, so no cookie banner is needed.
+- [x] No third-party embeds (YouTube, maps, chat widgets). Videos self-hosted or as a link.
  
 **Done when:** the privacy page is linked from the footer and the form, and the browser shows zero cookies on the site.
  
@@ -282,10 +282,10 @@ Note: this section adds one on-demand route. Update CLAUDE.md "Stack" to say: st
 - [ ] Switch `Content-Security-Policy-Report-Only` to enforced `Content-Security-Policy` after a week with no violations in preview.
 - [ ] Add `report-to` / `report-uri` only if I set up a reporting endpoint (optional).
 - [ ] GitHub **(me)**: branch protection on `main` (require PR + passing checks), secret scanning and push protection on, Dependabot alerts and security updates on.
-- [ ] `.github/dependabot.yml` for npm and GitHub Actions, weekly.
-- [ ] GitHub Actions workflow: install with `npm ci`, run `npm audit --audit-level=high`, `npm run test`, `npm run build`. Pin actions to commit SHAs; `permissions: contents: read`.
-- [ ] Commit `package-lock.json`; never use `npm install` in CI.
-- [ ] Review all external links and scripts: none load third-party JS except Turnstile.
+- [x] `.github/dependabot.yml` for npm and GitHub Actions, weekly.
+- [x] GitHub Actions workflow: install with `npm ci`, run `npm audit --audit-level=high`, `npm run test`, `npm run build`. Pin actions to commit SHAs; `permissions: contents: read`.
+- [x] Commit `package-lock.json`; never use `npm install` in CI.
+- [x] Review all external links and scripts: none load third-party JS except Turnstile.
  
 **Done when:** Mozilla Observatory and securityheaders.com score A+ on the preview URL **(me)**, and CI is green.
  
@@ -320,13 +320,13 @@ Note: this section adds one on-demand route. Update CLAUDE.md "Stack" to say: st
  
 ## 11. Launch checklist
  
-- [ ] No `[PENDIENTE` in production. No draft cases published.
-- [ ] All links work (add a link checker to CI).
+- [x] No `[PENDIENTE` in production. No draft cases published.
+- [x] All links work (add a link checker to CI).
 - [ ] Form tested end to end in production.
 - [ ] Lighthouse 100/100/100/100 on home and one case (mobile and desktop).
 - [ ] Open Graph preview checked when sharing on WhatsApp and LinkedIn.
 - [ ] Privacy page reviewed.
-- [ ] PDF portfolio uploaded and linked.
+- [x] PDF portfolio uploaded and linked.
 - [ ] Backup: repo on GitHub, `.env` saved in my password manager.
  
 ## 12. After launch
