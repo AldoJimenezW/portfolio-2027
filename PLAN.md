@@ -4,6 +4,7 @@
 
 - Check @CLAUDE.md before every step.
 - One step per prompt. Mark it `[x]` when done.
+- Dont make commits , i will do it, after every step done. after the test and the build, send me a commit message sugestion.
 
 ## 0. Prerequisites (I do these myself, not Claude Code)
 
@@ -18,16 +19,16 @@
 
 ### 1.1 Base
 
-- [ ] Create an Astro project in the repo root with the minimal template and TypeScript strict.
+- [x] Create an Astro project in the repo root with the minimal template and TypeScript strict.
       Don't overwrite `CLAUDE.md`, `plan.md`, `.gitignore` or `design/`.
-- [ ] Add `.nvmrc` with the current Node version.
-- [ ] Create the folders from CLAUDE.md: `src/components/`, `src/content/casos/`,
+- [x] Add `.nvmrc` with the current Node version.
+- [x] Create the folders from CLAUDE.md: `src/components/`, `src/content/casos/`,
       `src/styles/`, `public/img/`. Add a `.gitkeep` in the empty ones.
-- [ ] Set the site language to `es-CL` and the `site` URL placeholder in `astro.config.mjs`.
-- [ ] Add scripts in `package.json`: - `dev`, `build`, `preview` - `check`: `astro check` - `lint`: ESLint with the Astro and TypeScript plugins - `format`: Prettier with the Astro plugin - `test`: runs `check` + `lint` + Vitest
-- [ ] Add one Vitest smoke test (for example, a helper that formats CLP prices) so `npm run test` has something real to run.
-- [ ] Replace the starter page with a minimal `index.astro` that says "Operación Digital — en construcción".
-- [ ] Add a short `README.md`: what the project is and how to run it.
+- [x] Set the site language to `es-CL` and the `site` URL placeholder in `astro.config.mjs`.
+- [x] Add scripts in `package.json`: - `dev`, `build`, `preview` - `check`: `astro check` - `lint`: ESLint with the Astro and TypeScript plugins - `format`: Prettier with the Astro plugin - `test`: runs `check` + `lint` + Vitest
+- [x] Add one Vitest smoke test (for example, a helper that formats CLP prices) so `npm run test` has something real to run.
+- [x] Replace the starter page with a minimal `index.astro` that says "Operación Digital — en construcción".
+- [x] Add a short `README.md`: what the project is and how to run it.
 
 **Done when:** `npm run dev` shows the placeholder page, and `npm run build` and `npm run test` pass with no errors or warnings.
 
