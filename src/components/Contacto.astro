@@ -31,9 +31,10 @@ const turnstileSiteKey = PUBLIC_TURNSTILE_SITE_KEY;
         <a class="btn btn-primary" href={whatsapp} rel={linkRel(whatsapp)}>
           Escríbeme por WhatsApp
         </a>
-        <a class="btn btn-ghost" href={bookingUrl} rel={linkRel(bookingUrl)}>
+        <a class="btn btn-ghost" href={bookingUrl} rel={linkRel(bookingUrl)} target="_blank">
           Agenda 20 minutos
           {!CALENDAR_URL && <span class="visually-hidden"> por WhatsApp</span>}
+          <span class="visually-hidden"> (se abre en una pestaña nueva)</span>
         </a>
       </div>
 

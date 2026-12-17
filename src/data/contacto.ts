@@ -18,7 +18,7 @@ export const WHATSAPP_MESSAGE =
  * Booking link for "Agenda 20 minutos" (Cal.com, Calendly, Google Calendar…).
  * `null` until Aldo sets one: the button then opens WhatsApp asking for a slot.
  */
-export const CALENDAR_URL: string | null = null;
+export const CALENDAR_URL: string | null = 'https://calendar.app.google/ibKrrnSp7BgQrxvN8';
 
 export const CALENDAR_FALLBACK_MESSAGE =
   'Hola Aldo, quiero agendar 20 minutos para conversar sobre un proceso de mi empresa.';
