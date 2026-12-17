@@ -1,9 +1,8 @@
 #!/usr/bin/env node
 /**
- * Serves the static build (dist/client) with the headers, redirects and 404 handling
- * from vercel.json, so the CSP and headers can be checked locally before deploying.
- * The Vercel adapter doesn't support `astro preview`, hence this small server.
- * /api/* isn't served here: test the contact endpoint with `npm run dev`.
+ * Serves the static build (dist/) with the headers, redirects and 404 handling
+ * from vercel.json, so the CSP and headers can be checked locally before deploying
+ * (`astro preview` doesn't send them).
  *
  * Usage: npm run build && npm run preview   (PORT=4321 by default)
  */
@@ -13,10 +12,8 @@ import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const dist = [join(root, 'dist/client'), join(root, 'dist')].find((dir) =>
-  existsSync(join(dir, 'index.html')),
-);
-if (!dist) {
+const dist = join(root, 'dist');
+if (!existsSync(join(dist, 'index.html'))) {
   console.error('No build found. Run `npm run build` first.');
   process.exit(1);
 }

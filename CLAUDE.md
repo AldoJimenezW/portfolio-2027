@@ -13,10 +13,10 @@ for Chilean SMEs (pymes). The site must get visitors to book a
 
 ## Stack
 
-- Astro + TypeScript (strict). Static site + one serverless endpoint `/api/contacto`
-  (`@astrojs/vercel` adapter, `prerender = false` only there), deployed to Vercel.
-- Contact form: Resend for email, Cloudflare Turnstile for anti-spam. Secrets only in env vars
-  (see `.env.example`), read through `astro:env`.
+- Astro + TypeScript (strict). 100% static site, no endpoints or server code, no adapter;
+  deployed to Vercel.
+- Contact: no form. A Google Calendar booking link (`CALENDAR_URL` in `src/data/contacto.ts`),
+  WhatsApp, email and LinkedIn. No secrets or env vars needed.
 - Plain CSS with custom properties (design tokens in `src/styles/tokens.css`). No Tailwind.
 - No UI framework unless a step in `plan.md` says so. Small interactions use vanilla TS.
 - Don't add dependencies without asking me first. Say what it's for and its size.
@@ -86,8 +86,8 @@ for Chilean SMEs (pymes). The site must get visitors to book a
 ## Commands
 
 - `npm run dev` – local server
-- `npm run build` – production build (pages in `dist/client/`)
-- `npm run preview` – serves the build with the `vercel.json` headers (no `/api`; use dev for that)
+- `npm run build` – production build (pages in `dist/`)
+- `npm run preview` – serves the build with the `vercel.json` headers
 - `npm run images` – regenerates case covers and Open Graph images
 - `npm run test` – checks (type check, lint, tests)
 

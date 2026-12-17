@@ -1,14 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { htmlFiles } from './dist';
 
-const builtText = import.meta.glob<string>(
-  ['../dist/client/**/*.xml', '../dist/client/robots.txt'],
-  {
-    query: '?raw',
-    import: 'default',
-    eager: true,
-  },
-);
+const builtText = import.meta.glob<string>(['../dist/**/*.xml', '../dist/robots.txt'], {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
 const textFile = (name: string) =>
   Object.entries(builtText).find(([path]) => path.endsWith(`/${name}`))?.[1] ?? '';
 
@@ -67,12 +64,12 @@ describe.skipIf(htmlFiles.length === 0)('SEO (built HTML)', () => {
   it('lists public pages in the sitemap, without the API or the 404', () => {
     const sitemap = textFile('sitemap-0.xml');
     expect(sitemap).toContain('/casos/');
-    expect(sitemap).not.toMatch(/\/api\/|\/404/);
+    expect(sitemap).not.toMatch(/\/404/);
   });
 
-  it('serves robots.txt that blocks the API and points to the sitemap', () => {
+  it('serves robots.txt that allows everything and points to the sitemap', () => {
     const robots = textFile('robots.txt');
-    expect(robots).toContain('Disallow: /api/');
+    expect(robots).not.toContain('Disallow');
     expect(robots).toMatch(/Sitemap: https?:\/\/.+\/sitemap-index\.xml/);
   });
 });

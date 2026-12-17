@@ -4,7 +4,7 @@ import { htmlFiles } from './dist';
 /** JavaScript budget from PLAN.md: under 30 KB gzipped on the home page. */
 const JS_BUDGET_GZIP = 30 * 1024;
 
-const scripts = import.meta.glob<string>('../dist/client/**/*.js', {
+const scripts = import.meta.glob<string>('../dist/**/*.js', {
   query: '?raw',
   import: 'default',
   eager: true,

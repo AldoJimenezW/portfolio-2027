@@ -157,39 +157,10 @@ Each section is one component in `src/components/`, based on `design/index.html`
  
 ---
  
-## 4. Contact form backend
- 
-Note: this section adds one on-demand route. Update CLAUDE.md "Stack" to say: static site + one serverless endpoint `/api/contacto`.
- 
-### 4.1 Endpoint
- 
-- [x] Add the `@astrojs/vercel` adapter (ask first). Only `src/pages/api/contacto.ts` is server-rendered (`prerender = false`).
-- [x] Accept only `POST` with `application/x-www-form-urlencoded` or JSON; reject other methods with 405.
-- [x] Validate on the server with Zod: lengths (nombre ≤ 80, correo ≤ 120, proceso 10–2000), email format, trim, strip control characters.
-- [x] Never echo user input back in HTML. Return generic error messages; log details without personal data.
-- [x] Check the `Origin` header matches the site.
- 
-### 4.2 Anti-spam
- 
-- [x] Honeypot field (hidden from humans and screen readers).
-- [x] Minimum fill time (reject submissions under 3 seconds).
-- [x] Cloudflare Turnstile (privacy-friendly, no cookies), verified server-side with the secret key. Add its domains to the CSP.
-- [x] Simple rate limit per IP (in-memory is fine to start; note its limits in a code comment).
- 
-### 4.3 Email delivery
- 
-- [x] Send the message with Resend (ask first) to my inbox, with `reply-to` set to the sender. Plain text body, no HTML from user input.
-- [x] Send nothing to the visitor's email (avoids the form being abused to spam third parties).
-- [x] Don't store submissions in a database (data minimization).
-- [x] Secrets only in env vars: `RESEND_API_KEY`, `TURNSTILE_SECRET_KEY`, `CONTACT_TO`. Add `.env.example` with empty values.
-- [ ] **(me)** Create the Resend and Turnstile accounts and put the keys in `.env` and in Vercel.
- 
-### 4.4 Tests
- 
-- [x] Vitest for the endpoint: valid submission, each invalid field, honeypot filled, too fast, wrong method, wrong origin, Turnstile failure.
- 
-**Done when:** all tests pass and a real submission from `npm run preview` arrives in my inbox.
- 
+## 4. Contact form backend — ELIMINADA
+
+~~Endpoint `/api/contacto`, anti-spam with Turnstile, email with Resend.~~ Removed on 17 Dec 2026: I decided contact is only the Google Calendar booking link plus WhatsApp, email and LinkedIn, so the site is 100% static (no form, no endpoint, no adapter, no secrets).
+
 ---
  
 ## 5. SEO and metadata
@@ -295,7 +266,7 @@ Note: this section adds one on-demand route. Update CLAUDE.md "Stack" to say: st
  
 ### 10.1 Vercel (me + Claude Code)
  
-- [ ] **(me)** Import the repo in Vercel, set env vars for Production and Preview separately.
+- [ ] **(me)** Import the repo in Vercel (no env vars needed).
 - [ ] Preview deployments protected (Vercel Authentication) so drafts aren't public.
 - [ ] Confirm headers from `vercel.json` are applied in production.
  
@@ -305,7 +276,6 @@ Note: this section adds one on-demand route. Update CLAUDE.md "Stack" to say: st
 - [ ] Point DNS to Vercel; HTTPS certificate active.
 - [ ] Enable DNSSEC.
 - [ ] CAA record allowing only the certificate authority Vercel uses.
-- [ ] If sending email from the domain (Resend): SPF, DKIM and DMARC (`p=quarantine` to start).
 - [ ] After a month stable: add `preload` to HSTS and submit to hstspreload.org.
  
 ### 10.3 Search engines (me)
@@ -322,12 +292,12 @@ Note: this section adds one on-demand route. Update CLAUDE.md "Stack" to say: st
  
 - [x] No `[PENDIENTE` in production. No draft cases published.
 - [x] All links work (add a link checker to CI).
-- [ ] Form tested end to end in production.
+- [ ] "Agenda 20 minutos" opens the Google Calendar booking page in production.
 - [ ] Lighthouse 100/100/100/100 on home and one case (mobile and desktop).
 - [ ] Open Graph preview checked when sharing on WhatsApp and LinkedIn.
 - [ ] Privacy page reviewed.
 - [x] PDF portfolio uploaded and linked.
-- [ ] Backup: repo on GitHub, `.env` saved in my password manager.
+- [ ] Backup: repo on GitHub.
  
 ## 12. After launch
  

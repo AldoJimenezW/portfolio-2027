@@ -2,14 +2,16 @@
 import Breadcrumb from '../components/Breadcrumb.astro';
 import { EMAIL } from '../data/contacto';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { linkRel } from '../lib/links';
 import { PERSON } from '../lib/site';
 
 const updated = '17 de diciembre de 2026';
+const GOOGLE_PRIVACY = 'https://policies.google.com/privacy?hl=es';
 ---
 
 <BaseLayout
   title="Política de privacidad"
-  description="Qué datos recojo en este sitio, para qué los uso, dónde quedan y cómo puedes pedir verlos o borrarlos."
+  description="Este sitio no tiene formulario ni usa cookies. Qué datos se tratan al agendar o escribirme, quién los trata y cómo pedir verlos o borrarlos."
 >
   <article class="privacy">
     <div class="wrap">
@@ -19,9 +21,8 @@ const updated = '17 de diciembre de 2026';
 
       <div class="prose">
         <p class="lead">
-          En corto: solo recojo lo que escribes en el formulario de contacto, lo uso para
-          responderte y no lo vendo ni lo comparto con nadie para publicidad. Este sitio no usa
-          cookies.
+          En corto: este sitio no tiene formularios ni usa cookies, y no guarda datos tuyos. Solo
+          conozco tus datos si tú agendas una reunión o me escribes, y los uso para responderte.
         </p>
 
         <h2>Quién es responsable de tus datos</h2>
@@ -30,16 +31,21 @@ const updated = '17 de diciembre de 2026';
           tus datos, escríbeme a <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
         </p>
 
-        <h2>Qué datos recojo y para qué</h2>
+        <h2>Qué datos se tratan y para qué</h2>
         <ul>
           <li>
-            <strong>Formulario de contacto:</strong> tu nombre, tu correo y el mensaje que escribes.
-            Los uso solo para responder tu consulta y, si tú quieres, preparar una propuesta.
+            <strong>Agenda:</strong> las reuniones se reservan en Google Calendar, en una página de
+            Google y no de este sitio. Ahí ingresas tu nombre, tu correo y los datos que la reserva
+            te pida. Google los trata según su{' '}
+            <a href={GOOGLE_PRIVACY} rel={linkRel(GOOGLE_PRIVACY)}>
+              política de privacidad
+            </a>
+            , y yo los uso solo para la reunión y para darle seguimiento.
           </li>
           <li>
-            <strong>Protección contra spam:</strong> al enviar el formulario, Cloudflare Turnstile
-            revisa señales técnicas del navegador y tu dirección IP para confirmar que no eres un
-            programa automático. No usa cookies de seguimiento.
+            <strong>WhatsApp y correo:</strong> si me escribes por WhatsApp o por correo, uso tu
+            número o tu dirección y tu mensaje solo para responderte. Esos mensajes quedan en esas
+            aplicaciones, con sus propias políticas.
           </li>
           <li>
             <strong>Estadísticas de visitas:</strong> uso Vercel Web Analytics, que cuenta visitas
@@ -47,39 +53,26 @@ const updated = '17 de diciembre de 2026';
             identificarte.
           </li>
         </ul>
-        <p>
-          No pido ni guardo datos sensibles. Si me escribes por WhatsApp o correo, esos mensajes
-          quedan en esas aplicaciones, con sus propias políticas.
-        </p>
+        <p>No pido datos sensibles, y no los necesito para conversar sobre tu proyecto.</p>
 
         <h2>Dónde quedan tus datos</h2>
         <p>
-          El mensaje del formulario no se guarda en ninguna base de datos de este sitio: se envía
-          directo a mi correo a través de Resend, un servicio de envío de correos. El sitio está
-          alojado en Vercel. Estos proveedores pueden procesar datos fuera de Chile y solo los usan
-          para prestar su servicio.
-        </p>
-
-        <h2>Cuánto tiempo los guardo</h2>
-        <p>
-          Guardo los mensajes en mi correo solo mientras sean necesarios para responderte y dar
-          seguimiento a la conversación. Si no avanzamos a un proyecto, puedes pedirme que los borre
-          en cualquier momento.
+          Este sitio no tiene base de datos: tus datos quedan en Google Calendar, en WhatsApp o en
+          mi correo, según el medio que uses. El sitio está alojado en Vercel. Estos proveedores
+          pueden procesar datos fuera de Chile.
         </p>
 
         <h2>Con quién los comparto</h2>
         <p>
-          Con nadie, salvo los proveedores técnicos mencionados arriba. No vendo, arriendo ni cedo
-          tus datos, y no los uso para publicidad.
+          Con nadie, salvo los proveedores mencionados arriba. No vendo, arriendo ni cedo tus datos,
+          y no los uso para publicidad.
         </p>
 
         <h2>Tus derechos</h2>
         <p>
-          Según la Ley 19.628 sobre protección de la vida privada, y su reforma por la Ley 21.719,
-          puedes pedir acceso a tus datos, corregirlos, borrarlos, oponerte a su uso o pedir que los
-          traslade. Escríbeme a <a href={`mailto:${EMAIL}`}>{EMAIL}</a> y te respondo dentro de 15
-          días hábiles. Si crees que no respeté tus derechos, puedes reclamar ante la Agencia de
-          Protección de Datos Personales.
+          Según la Ley 19.628 sobre protección de la vida privada, puedes pedir acceso a tus datos,
+          corregirlos o borrarlos. Para hacerlo, escríbeme a <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          .
         </p>
 
         <h2>Cambios a esta política</h2>

@@ -3,13 +3,10 @@ import { htmlFiles } from './dist';
 
 /** Every file in the build, as served paths ("/casos/x/index.html", "/favicon.svg"). */
 const builtFiles = new Set(
-  Object.keys(import.meta.glob('../dist/client/**/*', { query: '?url', eager: false })).map(
-    (path) => path.replace(/^\.\.\/dist\/client/, ''),
+  Object.keys(import.meta.glob('../dist/**/*', { query: '?url', eager: false })).map((path) =>
+    path.replace(/^\.\.\/dist/, ''),
   ),
 );
-
-/** On-demand routes that exist only on the server. */
-const SERVER_ROUTES = new Set(['/api/contacto']);
 
 const pageFor = (file: string) => `/${file}`.replace(/index\.html$/, '');
 const idsIn = (html: string) => new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
@@ -17,7 +14,6 @@ const idsIn = (html: string) => new Set([...html.matchAll(/\bid="([^"]+)"/g)].ma
 function resolves(pathname: string): boolean {
   const clean = decodeURIComponent(pathname);
   return (
-    SERVER_ROUTES.has(clean) ||
     builtFiles.has(clean) ||
     builtFiles.has(`${clean.replace(/\/$/, '')}/index.html`) ||
     builtFiles.has(`${clean}.html`)

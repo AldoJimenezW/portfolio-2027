@@ -1,14 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { htmlFiles } from './dist';
 
-const scripts = import.meta.glob<string>('../dist/client/**/*.js', {
+const scripts = import.meta.glob<string>('../dist/**/*.js', {
   query: '?raw',
   import: 'default',
   eager: true,
 });
-
-/** The only third-party origin allowed to load anything: the anti-spam check. */
-const ALLOWED_THIRD_PARTY = ['https://challenges.cloudflare.com'];
 
 describe.skipIf(htmlFiles.length === 0)('privacy (built output)', () => {
   it('links the privacy page from every page footer', () => {
@@ -25,7 +22,7 @@ describe.skipIf(htmlFiles.length === 0)('privacy (built output)', () => {
     expect(html).not.toMatch(/<iframe\b/);
     const siteOrigin = new URL(html.match(/<link rel="canonical" href="([^"]+)"/)?.[1] ?? '')
       .origin;
-    const allowed = [siteOrigin, ...ALLOWED_THIRD_PARTY];
+    const allowed = [siteOrigin];
     const urls = html.matchAll(
       /<(?:script|img|link|source)\b[^>]*\b(?:src|href)="(https?:\/\/[^"]+)"/g,
     );
