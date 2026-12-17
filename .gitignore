@@ -1,0 +1,53 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Astro build and cache
+dist/
+.astro/
+
+# Vercel
+.vercel/
+
+# Environment variables (keep .env.example in the repo)
+.env
+.env.*
+!.env.example
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Test and coverage output
+coverage/
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Lighthouse reports
+.lighthouseci/
+lighthouse-report*.html
+
+# Claude Code local settings (CLAUDE.md stays in the repo)
+.claude/settings.local.json
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# OS files (Windows side of WSL and macOS)
+.DS_Store
+Thumbs.db
+desktop.ini
+*:Zone.Identifier
+
+# Temporary files
+tmp/
+*.tmp
