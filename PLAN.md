@@ -89,8 +89,8 @@ Each section is one component in `src/components/`, based on `design/index.html`
  
 ### 2.3 ¿Le suena familiar? + statement band
  
-- [ ] Four pains as a semantic `<ul>`, icons as inline SVG with `aria-hidden="true"`.
-- [ ] Petrol band with the statement and the "1 semana" stat.
+- [x] Four pains as a semantic `<ul>`, icons as inline SVG with `aria-hidden="true"`.
+- [x] Petrol band with the statement and the "1 semana" stat.
  
 **Done when:** matches the prototype and passes the automated accessibility test (step 6.2).
  

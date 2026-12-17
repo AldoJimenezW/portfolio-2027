@@ -1,0 +1,74 @@
+---
+// Petrol band after "¿Le suena familiar?". "1 semana" is the length of the Auditoría de Procesos.
+---
+
+<section class="band" aria-label="Por qué importa">
+  <div class="wrap band-inner">
+    <p class="statement">
+      Cada proceso manual le quita horas a tu equipo que podrían ir a vender o atender clientes.
+    </p>
+    <p class="band-stat">
+      <strong>1 semana</strong>
+      <span>es lo que toma saber exactamente qué automatizar primero y cuánto ahorrarías.</span>
+    </p>
+  </div>
+</section>
+
+<style>
+  .band {
+    --focus-ring: var(--sky);
+
+    overflow: hidden;
+    background: var(--petrol);
+    color: #fff;
+  }
+
+  .band-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+    padding-block: clamp(64px, 8vw, 104px);
+  }
+
+  .statement {
+    font-family: var(--font-serif);
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-snug);
+  }
+
+  .band-stat {
+    padding-left: var(--space-6);
+    border-left: 1px solid rgb(255 255 255 / 25%);
+  }
+
+  .band-stat strong {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: var(--text-display);
+    line-height: 1;
+    color: #f2ece2;
+  }
+
+  .band-stat span {
+    display: block;
+    max-width: 28ch;
+    margin-top: 10px;
+    font-size: 0.95rem;
+    color: rgb(255 255 255 / 78%);
+  }
+
+  @media (max-width: 1000px) {
+    .band-inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .band-stat {
+      padding-top: 28px;
+      padding-left: 0;
+      border-top: 1px solid rgb(255 255 255 / 25%);
+      border-left: 0;
+    }
+  }
+</style>
