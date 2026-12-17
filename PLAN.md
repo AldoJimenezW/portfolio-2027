@@ -49,7 +49,7 @@
 
 ### 1.4 Security baseline
  
-- [ ] `vercel.json` with security headers on every route:
+- [x] `vercel.json` with security headers on every route:
       - `Strict-Transport-Security: max-age=63072000; includeSubDomains`
       - `X-Content-Type-Options: nosniff`
       - `Referrer-Policy: strict-origin-when-cross-origin`
@@ -57,9 +57,9 @@
       - `Cross-Origin-Opener-Policy: same-origin`
       - `Cross-Origin-Resource-Policy: same-origin`
       - `X-Frame-Options: DENY`
-- [ ] `Content-Security-Policy-Report-Only` with a strict policy: `default-src 'self'`, no `unsafe-inline` or `unsafe-eval` for scripts, `frame-ancestors 'none'`, `base-uri 'self'`, `form-action 'self'`, `object-src 'none'`, `upgrade-insecure-requests`. Use Astro's built-in CSP hashing if the installed version supports it; otherwise, no inline scripts at all.
-- [ ] Rule for the whole project: no inline `<script>` or `style=""` attributes, no `set:html` with untrusted content, external links use `rel="noopener noreferrer"`.
-- [ ] `public/.well-known/security.txt` (RFC 9116) with contact `mailto:aldojimenezw@gmail.com`, `Expires` one year ahead and `Preferred-Languages: es, en`.
+- [x] `Content-Security-Policy-Report-Only` with a strict policy: `default-src 'self'`, no `unsafe-inline` or `unsafe-eval` for scripts, `frame-ancestors 'none'`, `base-uri 'self'`, `form-action 'self'`, `object-src 'none'`, `upgrade-insecure-requests`. Use Astro's built-in CSP hashing if the installed version supports it; otherwise, no inline scripts at all.
+- [x] Rule for the whole project: no inline `<script>` or `style=""` attributes, no `set:html` with untrusted content, external links use `rel="noopener noreferrer"`.
+- [x] `public/.well-known/security.txt` (RFC 9116) with contact `mailto:aldojimenezw@gmail.com`, `Expires` one year ahead and `Preferred-Languages: es, en`.
  
 **Done when:** `npm run build && npm run preview` serves the page with no CSP violations in the console, and the headers config is valid JSON.
  

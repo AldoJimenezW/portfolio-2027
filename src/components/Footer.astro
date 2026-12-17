@@ -1,4 +1,5 @@
 ---
+import { linkRel } from '../lib/links';
 import { CONTACT_LINKS, NAV_LINKS } from '../lib/site';
 import Brand from './Brand.astro';
 
@@ -28,11 +29,9 @@ const year = new Date().getFullYear();
       <ul role="list">
         {CONTACT_LINKS.map((link) => (
           <li>
-            {link.href ? (
-              <a href={link.href}>{link.label}</a>
-            ) : (
-              <span>{link.label} [PENDIENTE: URL]</span>
-            )}
+            <a href={link.href} rel={linkRel(link.href)}>
+              {link.label}
+            </a>
           </li>
         ))}
       </ul>

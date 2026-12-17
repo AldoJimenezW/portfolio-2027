@@ -24,8 +24,8 @@ export const NAV_LINKS: readonly NavLink[] = [
 
 export const CTA = { label: 'Agenda una auditoría', href: '/#contacto' } as const;
 
-/** Contact channels. `href: null` means the value is still unknown. */
-export const CONTACT_LINKS: readonly { label: string; href: string | null }[] = [
+/** Contact channels. */
+export const CONTACT_LINKS: readonly NavLink[] = [
   { label: 'aldojimenezw@gmail.com', href: 'mailto:aldojimenezw@gmail.com' },
   { label: 'WhatsApp', href: 'https://wa.me/56962997159' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/aldo-jimenez-wiehoff' },

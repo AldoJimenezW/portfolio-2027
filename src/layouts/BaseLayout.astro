@@ -3,7 +3,6 @@ import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import Nav from '../components/Nav.astro';
 import { SITE } from '../lib/site';
-import { THEME_STORAGE_KEY } from '../lib/theme';
 
 interface Props {
   /** Page title. Omit on the home page to use "Operación Digital · <tagline>". */
@@ -34,19 +33,8 @@ const ogImage = new URL(image, Astro.site);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <!-- Theme: runs before first paint so there's no flash of the wrong theme. -->
-    <script is:inline define:vars={{ storageKey: THEME_STORAGE_KEY }}>
-      let theme = null;
-      try {
-        theme = localStorage.getItem(storageKey);
-      } catch {
-        // Storage blocked: fall back to the system preference.
-      }
-      if (theme !== 'light' && theme !== 'dark') {
-        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      }
-      document.documentElement.dataset.theme = theme;
-    </script>
+    <!-- Theme: external blocking script (no inline JS under the CSP), runs before first paint. -->
+    <script is:inline src="/theme-init.js"></script>
 
     <title>{fullTitle}</title>
     <meta name="description" content={description} />

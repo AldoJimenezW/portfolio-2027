@@ -61,6 +61,16 @@ for Chilean SMEs (pymes). The site must get visitors to book a
 - Semantic HTML, visible keyboard focus, alt text on every image, labels on every input.
 - Every page has a title, meta description and Open Graph image.
 
+## Security rules
+
+- Security headers and the CSP live in `vercel.json`; `npm run preview` sends the same ones.
+  The CSP has no `'unsafe-inline'`, so:
+  - No inline `<script>`: use processed `<script>` blocks (bundled to files) or `<script is:inline src="...">`.
+  - No `style=""` attributes and no inline `<style>`: use classes (Astro emits CSS as files).
+  - No `set:html` with untrusted content.
+- External links use `rel="noopener noreferrer"` (use `linkRel()` from `src/lib/links.ts`).
+- Lint rules and `tests/security.test.ts` (checks `dist/` after a build) enforce these.
+
 ## Commands
 
 - `npm run dev` – local server
