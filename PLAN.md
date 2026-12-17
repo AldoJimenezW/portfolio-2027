@@ -131,11 +131,11 @@ Each section is one component in `src/components/`, based on `design/index.html`
  
 ### 3.1 Content collection
  
-- [ ] `src/content.config.ts` with a Zod schema for `casos`:
+- [x] `src/content.config.ts` with a Zod schema for `casos`:
       `title`, `slug`, `summary` (max 155 chars, used as meta description), `kind` (`real` | `demo`),
       `metric`, `metricLabel`, `cover` (image), `coverAlt` (required, min 15 chars), `tech` (string[]),
       `demoUrl` (optional, URL), `order`, `draft` (boolean).
-- [ ] Build fails if `coverAlt` is missing or a `real` case contains the words "Forcast" or "Cloud And Digital" (custom check in a test).
+- [x] Build fails if `coverAlt` is missing or a `real` case contains the words "Forcast" or "Cloud And Digital" (custom check in a test).
  
 **Done when:** an invalid case file makes `npm run build` or `npm run test` fail with a clear message.
  
