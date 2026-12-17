@@ -11,7 +11,7 @@ permissions:
 jobs:
   checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       ASTRO_TELEMETRY_DISABLED: '1'
     steps:
@@ -28,3 +28,7 @@ jobs:
       # Build first: the tests also check the build output (CSP, SEO, links, budgets).
       - run: npm run build
       - run: npm run test
+      # End-to-end: Playwright + axe against the build above, served with the vercel.json headers.
+      # Chromium only, with its system libraries (the runner has passwordless sudo).
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e

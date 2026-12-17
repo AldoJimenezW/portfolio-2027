@@ -191,6 +191,8 @@ html[data-theme='dark'] ::selection {
 }
 
 .btn-ghost {
+  /* Explicit, or a <button class="btn-ghost"> keeps the browser's grey ButtonFace. */
+  background: transparent;
   border-color: color-mix(in srgb, var(--petrol) 30%, transparent);
   color: var(--petrol);
 }

@@ -47,13 +47,15 @@ const tabs = [
       {casos.map((caso, i) => {
         const { data } = caso;
         const titleId = `caso-${caso.id}-title`;
-        const linkId = `caso-${caso.id}-link`;
+        const linkText = data.kind === 'demo' ? 'Ver la demo' : 'Leer el caso';
+        // Block link: the card is an <article> and its only link is "Leer el caso", whose
+        // ::after covers the whole card. Its name starts with its visible text (WCAG 2.5.3)
+        // and adds the title, so screen readers don't read the whole card as one link.
         return (
-          <a
+          <article
             class:list={['case', { big: i < 2 }]}
-            href={`/casos/${caso.id}/`}
             data-kind={data.kind}
-            aria-labelledby={linkId}
+            aria-labelledby={titleId}
           >
             <CaseVisual visual={data.visual} before={data.race?.before} after={data.race?.after} />
             <div class="case-body">
@@ -63,12 +65,15 @@ const tabs = [
               </div>
               <h3 id={titleId}>{data.title}</h3>
               <p>{data.summary}</p>
-              <span class="case-link" id={linkId}>
-                {data.kind === 'demo' ? 'Ver la demo' : 'Leer el caso'}
-                <span class="visually-hidden">: {data.title}</span>
-              </span>
+              <a
+                class="case-link"
+                href={`/casos/${caso.id}/`}
+                aria-label={`${linkText}: ${data.title}`}
+              >
+                {linkText}
+              </a>
             </div>
-          </a>
+          </article>
         );
       })}
       <p class="empty" data-empty hidden>
@@ -129,6 +134,7 @@ const tabs = [
   }
 
   .case {
+    position: relative;
     display: flex;
     grid-column: span 3;
     flex-direction: column;
@@ -145,6 +151,16 @@ const tabs = [
 
   .case[hidden] {
     display: none;
+  }
+
+  /* Focus ring on the whole card, since the link covers it. */
+  .case:has(.case-link:focus-visible) {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  .case-link:focus-visible {
+    outline: none;
   }
 
   .case:hover {
@@ -223,6 +239,18 @@ const tabs = [
     font-size: var(--text-sm);
     font-weight: var(--weight-semibold);
     color: var(--accent);
+    text-decoration: none;
+  }
+
+  .case-link::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+  }
+
+  .case:hover .case-link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .empty {

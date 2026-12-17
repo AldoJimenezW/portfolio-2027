@@ -211,9 +211,9 @@ Each section is one component in `src/components/`, based on `design/index.html`
  
 ### 6.2 Automated checks
  
-- [ ] Playwright + `@axe-core/playwright` (ask first): test home, one case page, privacy and 404 at 1440 and 390 px. Zero violations.
-- [ ] Playwright checks: no horizontal scroll at 390, 768 and 1440 px; mobile menu opens and closes with keyboard; form errors are announced.
-- [ ] Add these to `npm run test` (or a separate `test:e2e` script run before each commit message).
+- [x] Playwright + `@axe-core/playwright` (approved 2026-12-17): test home, one case page, privacy and 404 at 1440 and 390 px (light and dark). Zero violations.
+- [x] Playwright checks: no horizontal scroll at 390, 768 and 1440 px; mobile menu opens and closes with keyboard and focus returns; theme toggle persists; booking link opens `CALENDAR_URL` in a new tab; the demo doesn't autoplay with reduced motion. (No form anymore, so no form-error check.)
+- [x] Separate `npm run test:e2e` script (builds and serves the production build), also run in GitHub Actions CI. Not part of `npm run test`, so that stays fast.
  
 ### 6.3 Manual checks (me)
  
