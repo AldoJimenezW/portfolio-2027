@@ -140,6 +140,26 @@ html[data-theme='dark'] ::selection {
   padding-block: var(--section-y);
 }
 
+/* Section heading: title on the left, intro text on the right (stacked on small screens). */
+.sec-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-5) var(--space-9);
+  align-items: end;
+  margin-bottom: var(--space-8);
+}
+
+.sec-head p {
+  max-width: 46ch;
+  color: var(--muted);
+}
+
+@media (max-width: 1000px) {
+  .sec-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* ---- Buttons ---- */
 
 .btn {

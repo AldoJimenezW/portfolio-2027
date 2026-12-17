@@ -96,8 +96,8 @@ Each section is one component in `src/components/`, based on `design/index.html`
  
 ### 2.4 Servicios
  
-- [ ] Three-step ladder with durations and "desde" prices, formatted with the CLP helper from `src/lib/format.ts`.
-- [ ] Prices and durations come from one data file (`src/data/servicios.ts`), not hard-coded in markup.
+- [x] Three-step ladder with durations and "desde" prices, formatted with the CLP helper from `src/lib/format.ts`.
+- [x] Prices and durations come from one data file (`src/data/servicios.ts`), not hard-coded in markup.
  
 **Done when:** changing a price in the data file updates the page, with a unit test for the data.
  
