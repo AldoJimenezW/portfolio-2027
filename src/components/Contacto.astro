@@ -3,237 +3,243 @@ import { CALENDAR_URL, EMAIL, LINKEDIN_URL, WHATSAPP_MESSAGE, whatsappUrl } from
 import { linkRel } from '../lib/links';
 
 const whatsapp = whatsappUrl(WHATSAPP_MESSAGE);
+
+/** Clock face: 60 minute ticks, every fifth one longer. */
+const marcas = Array.from({ length: 60 }, (_, i) => {
+  const hora = i % 5 === 0;
+  return { hora, y1: hora ? 18 : 20, y2: hora ? 36 : 28, giro: `rotate(${i * 6} 250 250)` };
+});
 ---
 
-<section class="section contacto" id="contacto" aria-labelledby="contacto-title">
-  <span class="orb orb-1" aria-hidden="true"></span>
-  <span class="orb orb-2" aria-hidden="true"></span>
-
-  <div class="wrap contact">
-    <div class="intro">
-      <h2 id="contacto-title">Conversemos</h2>
-      <p class="lead">
+<section class="contacto" id="contacto" aria-labelledby="h-cont">
+  <div class="ancho cont-in">
+    <div class="cont-tx">
+      <h2 id="h-cont">Conversemos</h2>
+      <p class="grande">
         Si en tu empresa hay un proceso que hoy vive en planillas, WhatsApp o correos, cuéntamelo y
         vemos si vale la pena automatizarlo.
       </p>
-    </div>
-
-    <div class="book">
-      <h3>Agenda una conversación de 20 minutos</h3>
-      <p>
-        Me cuentas cómo trabaja hoy tu equipo y qué proceso les quita más tiempo. Al final de la
-        llamada sabes si tiene sentido automatizarlo y cuál sería el siguiente paso.
-      </p>
-      <a class="btn book-btn" href={CALENDAR_URL} rel={linkRel(CALENDAR_URL)} target="_blank">
-        Elegir un horario
-        <span class="visually-hidden">
-          {' '}
-          en mi agenda de Google Calendar (se abre en una pestaña nueva)
-        </span>
-      </a>
-    </div>
-
-    <div class="other">
-      <a class="btn btn-ghost" href={whatsapp} rel={linkRel(whatsapp)}>
-        Escríbeme por WhatsApp
-      </a>
-
-      <ul class="links" role="list" aria-label="Otros medios de contacto">
+      <div class="ctas">
+        <a class="btn btn-dark" href={CALENDAR_URL} target="_blank" rel={linkRel(CALENDAR_URL)}>
+          Elegir un horario
+        </a>
+        <a class="btn btn-line2" href={whatsapp} target="_blank" rel={linkRel(whatsapp)}>
+          Escríbeme por WhatsApp
+        </a>
+      </div>
+      <ul class="medios" role="list">
         <li>
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-            <path d="m3 7 9 6 9-6"></path>
-          </svg>
-          <a href={`mailto:${EMAIL}`}>
-            <span class="visually-hidden">Correo: </span>
-            {EMAIL}
-          </a>
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          <button type="button" class="mini" data-copiar={EMAIL}>
+            Copiar correo
+          </button>
+          <span class="vh" aria-live="polite" data-copiado></span>
         </li>
         <li>
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
-            <path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"></path>
-          </svg>
-          <a href={LINKEDIN_URL} rel={linkRel(LINKEDIN_URL)}>
-            LinkedIn<span class="visually-hidden"> de Aldo Jiménez</span>
+          <a href={LINKEDIN_URL} target="_blank" rel={linkRel(LINKEDIN_URL)}>
+            LinkedIn de Aldo Jiménez
           </a>
         </li>
       </ul>
     </div>
+    <div class="reloj">
+      <svg viewBox="0 0 500 500" aria-hidden="true">
+        <circle class="cara" cx="250" cy="250" r="246"></circle>
+        <circle class="sector" data-sector cx="250" cy="250" r="105" pathLength="360"></circle>
+        <g class="marcas">
+          {marcas.map((marca) => (
+            <line
+              class:list={{ m: marca.hora }}
+              x1="250"
+              x2="250"
+              y1={marca.y1}
+              y2={marca.y2}
+              transform={marca.giro}
+            />
+          ))}
+        </g>
+      </svg>
+      <div class="reloj-tx">
+        <h3>Agenda una conversación de 20&nbsp;minutos</h3>
+        <p>
+          Me cuentas cómo trabaja hoy tu equipo y qué proceso les quita más tiempo. Al final de la
+          llamada sabes si tiene sentido automatizarlo y cuál sería el siguiente paso.
+        </p>
+      </div>
+    </div>
   </div>
 </section>
 
+<script>
+  import { gsap, reducedMotion } from '../scripts/motion';
+
+  // Copy the email address, and say so to screen readers too.
+  const copiar = document.querySelector<HTMLButtonElement>('[data-copiar]');
+  const aviso = document.querySelector<HTMLElement>('[data-copiado]');
+  copiar?.addEventListener('click', async () => {
+    let ok = true;
+    try {
+      await navigator.clipboard.writeText(copiar.dataset.copiar ?? '');
+    } catch {
+      ok = false;
+    }
+    copiar.textContent = ok ? 'Correo copiado' : 'Selecciónalo y cópialo';
+    if (aviso) aviso.textContent = copiar.textContent;
+    window.setTimeout(() => (copiar.textContent = 'Copiar correo'), 2200);
+  });
+
+  // Clock: 20 minutes out of 60 fill in.
+  if (!reducedMotion) {
+    gsap.from('[data-sector]', {
+      strokeDasharray: '0 360',
+      duration: 1.6,
+      ease: 'power3.inOut',
+      scrollTrigger: { trigger: '.reloj', start: 'top 65%' },
+    });
+  }
+</script>
+
 <style>
   .contacto {
-    position: relative;
-    overflow: hidden;
-    background: var(--ecru-light);
+    background: var(--celeste);
+    color: var(--abismo);
+    padding-block: clamp(5rem, 9vw, 8rem);
+    overflow: clip;
   }
 
-  /* Orbits: allowed here by the design system. */
-  .orb {
-    position: absolute;
-    border-radius: var(--radius-round);
-  }
-
-  .orb-1 {
-    bottom: -160px;
-    left: -160px;
-    width: 420px;
-    height: 420px;
-    background: var(--petrol);
-    opacity: 0.92;
-  }
-
-  .orb-2 {
-    top: -60px;
-    right: 8%;
-    width: 140px;
-    height: 140px;
-    background: var(--sky);
-    opacity: 0.6;
-  }
-
-  /* Desktop: intro and secondary actions on the left, booking card on the right.
-     Mobile: intro, card (the main action), then the rest. */
-  .contact {
-    position: relative;
-    z-index: 1;
+  .cont-in {
     display: grid;
-    grid-template-areas:
-      'intro book'
-      'other book';
-    grid-template-rows: auto 1fr;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: var(--space-6) clamp(40px, 6vw, 80px);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(3rem, 5vw, 5rem);
+    align-items: center;
   }
 
-  .intro {
-    grid-area: intro;
+  .contacto h2 {
+    font-size: clamp(3rem, 7.2vw, 7rem);
+    letter-spacing: -0.04em;
+    line-height: 0.95;
   }
 
-  .book {
-    grid-area: book;
+  .grande {
+    font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+    line-height: 1.45;
+    max-width: 34rem;
+    margin-block: 1.75rem 2.25rem;
   }
 
-  .other {
-    grid-area: other;
+  .medios {
+    margin-top: 2.25rem;
+    display: grid;
+    gap: 0.25rem;
+    font-size: 1.125rem;
+    font-weight: 500;
   }
 
-  h2 {
-    margin-bottom: 20px;
-  }
-
-  .lead {
-    max-width: var(--measure);
-    font-size: var(--text-md);
-    color: var(--muted);
-  }
-
-  /* ---- Main action: booking card ---- */
-
-  .book {
-    --focus-ring: var(--sky);
-
-    align-self: start;
-    padding: clamp(28px, 4vw, 44px);
-    border-radius: 18px;
-    background: var(--petrol);
-    box-shadow: 0 30px 60px -36px rgb(4 40 56 / 55%);
-    color: #fff;
-  }
-
-  .book h3 {
-    font-size: var(--text-2xl);
-    color: #fff;
-  }
-
-  .book p {
-    max-width: 46ch;
-    margin: var(--space-4) 0 var(--space-6);
-    color: rgb(255 255 255 / 82%);
-  }
-
-  .book-btn {
-    background: #f2ece2;
-    color: #064f6e;
-  }
-
-  .book-btn:hover {
-    background: #fff;
-  }
-
-  /* ---- Secondary actions ---- */
-
-  .links {
+  .medios li {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-3) var(--space-6);
-    margin-top: var(--space-6);
-    font-size: 0.95rem;
-  }
-
-  .links li {
-    display: flex;
-    gap: 8px;
     align-items: center;
-    color: var(--muted);
+    gap: 0.25rem 1rem;
+    min-height: 2.75rem;
   }
 
-  .links svg {
-    flex: none;
-    width: 18px;
-    height: 18px;
+  .mini {
+    border: 0;
+    background: #04293a1f;
+    border-radius: 99px;
+    min-height: 2.75rem;
+    padding: 0 1.1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
   }
 
-  .links a {
-    color: var(--ink);
-    text-decoration: underline;
-    text-decoration-color: var(--line);
-    text-underline-offset: 3px;
-    overflow-wrap: anywhere;
+  .mini:hover {
+    background: #04293a38;
   }
 
-  .links a:hover {
-    color: var(--accent);
-    text-decoration-color: currentcolor;
+  .reloj {
+    position: relative;
+    aspect-ratio: 1;
+    width: 100%;
+    max-width: 40rem;
+    justify-self: end;
+    display: grid;
+    place-items: center;
+    color: #fff;
   }
 
-  @media (max-width: 1000px) {
-    .contact {
-      grid-template-areas:
-        'intro'
-        'book'
-        'other';
-      grid-template-rows: auto;
+  .reloj svg {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+  }
+
+  .cara {
+    fill: var(--petroleo);
+  }
+
+  .sector {
+    fill: none;
+    stroke: #1c7093;
+    stroke-width: 210;
+    stroke-dasharray: 120 360;
+    transform: rotate(-90deg);
+    transform-origin: 250px 250px;
+  }
+
+  .marcas line {
+    stroke: var(--celeste);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .marcas line.m {
+    stroke-width: 5;
+  }
+
+  .reloj-tx {
+    position: relative;
+    width: 66%;
+    text-align: center;
+  }
+
+  .reloj h3 {
+    font-size: clamp(1.5rem, 2.7vw, 2.5rem);
+    margin-bottom: 0.9rem;
+  }
+
+  .reloj p {
+    font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
+    line-height: 1.45;
+  }
+
+  @media (max-width: 900px) {
+    .cont-in {
       grid-template-columns: minmax(0, 1fr);
     }
 
-    /* Stacked layout: the links sit at the bottom, so the big orb moves
-       behind the booking card instead of under the text. */
-    .orb-1 {
-      top: 38%;
-      right: -220px;
-      bottom: auto;
-      left: auto;
-      width: 320px;
-      height: 320px;
+    .reloj {
+      justify-self: center;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .reloj {
+      width: calc(100% + 1.5rem);
+      margin-inline: -0.75rem;
+    }
+
+    .reloj-tx {
+      width: 74%;
+    }
+
+    .reloj h3 {
+      margin-bottom: 0.5rem;
+    }
+
+    .reloj p {
+      line-height: 1.35;
     }
   }
 </style>
