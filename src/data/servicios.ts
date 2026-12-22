@@ -27,8 +27,9 @@ export const SERVICIOS: readonly Servicio[] = [
     name: 'Auditoría de Procesos',
     duration: '1 semana',
     description:
-      'Reviso cómo trabaja tu equipo, encuentro los procesos que más tiempo cuestan y te entrego un plan con ahorro estimado y costo.',
-    outcome: 'Al final sabes qué automatizar primero y cuánto ahorrarías.',
+      'Reviso cómo trabaja tu equipo, encuentro los procesos que más tiempo cuestan y te entrego un plan con su costo y el ahorro estimado, en tiempo o en dinero.',
+    outcome:
+      'Al final sabes qué automatizar primero, cuánto costaría y una estimación de lo que ahorrarías.',
     priceFrom: 6,
   },
   {
@@ -37,7 +38,7 @@ export const SERVICIOS: readonly Servicio[] = [
     name: 'Sistema a Medida',
     duration: '2 a 8 semanas',
     description:
-      'Construyo la aplicación que reemplaza ese proceso: diseño, desarrollo, puesta en marcha, capacitación y 30 días de garantía.',
+      'Construyo la aplicación que reemplaza ese proceso: diseño, desarrollo, puesta en marcha, capacitación y 30 días de seguimiento para corregir errores y fallas.',
     outcome: 'Si lo contratas, la auditoría se descuenta.',
     priceFrom: 22,
     featured: true,
@@ -48,7 +49,7 @@ export const SERVICIOS: readonly Servicio[] = [
     name: 'Soporte Evolutivo',
     duration: 'Mensual',
     description:
-      'Mantengo el sistema al día con ajustes, respaldos, monitoreo y un reporte cada mes.',
+      'Mantengo el sistema al día con respaldos, monitoreo, un reporte cada mes y hasta 4 horas de ajustes al mes.',
     priceFrom: 3,
     per: 'mes',
   },
