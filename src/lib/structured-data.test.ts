@@ -5,7 +5,7 @@ import { articleLd, homeLd, professionalServiceLd } from './structured-data';
 const site = new URL('https://example.com');
 
 describe('structured data', () => {
-  it('offers every service at its "desde" price in CLP', () => {
+  it('offers every service at its "desde" price in UF (CLF)', () => {
     const ld = professionalServiceLd(site, '/img.jpg');
     const offers = ld.makesOffer as {
       priceSpecification: { minPrice: number; priceCurrency: string };
@@ -13,7 +13,7 @@ describe('structured data', () => {
     expect(offers.map((o) => o.priceSpecification.minPrice)).toEqual(
       SERVICIOS.map((s) => s.priceFrom),
     );
-    expect(offers.every((o) => o.priceSpecification.priceCurrency === 'CLP')).toBe(true);
+    expect(offers.every((o) => o.priceSpecification.priceCurrency === 'CLF')).toBe(true);
     expect(ld.areaServed).toEqual({ '@type': 'Country', name: 'Chile' });
   });
 

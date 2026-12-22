@@ -1,116 +1,174 @@
 ---
 import { SERVICIOS, SERVICIOS_NOTE } from '../data/servicios';
-import { formatCLP } from '../lib/format';
+import { formatUF } from '../lib/format';
+
+/** Each step of the ladder has its own color and height: .pel-a, .pel-b (featured), .pel-c. */
+const pieza = ['pel-a', 'pel-b', 'pel-c'];
 ---
 
-<section class="section" id="servicios" aria-labelledby="servicios-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="servicios-title">Servicios y precios</h2>
+<section class="servicios" id="servicios" aria-labelledby="h-serv">
+  <div class="ancho">
+    <div class="cabeza">
+      <h2 id="h-serv">Servicios y precios</h2>
       <p>
         Partes con un diagnóstico acotado y decides con números en la mano si construir un sistema a
         medida para tu pyme.
       </p>
     </div>
-
-    <ol class="prices" role="list">
-      {SERVICIOS.map((servicio) => (
-        <li class:list={['row', { feat: servicio.featured }]}>
-          <div class="name">
-            <h3>{servicio.name}</h3>
-            <p class="dur">{servicio.duration}</p>
-          </div>
-          <p class="desc">{servicio.description}</p>
-          <p class="price">
-            <span>desde</span> <strong>{formatCLP(servicio.priceFrom)}</strong>
-            {servicio.per && <span> / {servicio.per}</span>}
-          </p>
-        </li>
-      ))}
-    </ol>
-
-    <p class="note">{SERVICIOS_NOTE}</p>
   </div>
+  <ol class="escalera" role="list">
+    {SERVICIOS.map((servicio, i) => (
+      <li class:list={['pel', pieza[i]]}>
+        <p class="dura">{servicio.duration}</p>
+        <h3>{servicio.name}</h3>
+        <p>{servicio.description}</p>
+        {servicio.outcome && <p class="sale">{servicio.outcome}</p>}
+        <p class="precio">
+          <span>desde</span> <b>{formatUF(servicio.priceFrom)}</b>
+          {servicio.per && (
+            <>
+              {' '}
+              <span>/ {servicio.per}</span>
+            </>
+          )}
+        </p>
+        {servicio.featured && (
+          <svg class="pel-orb" viewBox="0 0 400 400" aria-hidden="true">
+            <circle cx="200" cy="200" r="198" />
+            <circle cx="200" cy="200" r="138" />
+            <circle cx="200" cy="200" r="78" />
+          </svg>
+        )}
+      </li>
+    ))}
+  </ol>
+  <p class="ancho legal-precio">{SERVICIOS_NOTE}</p>
 </section>
 
 <style>
-  .prices {
-    border-top: 1px solid var(--line);
+  .servicios {
+    padding-block: clamp(5rem, 10vw, 9rem) clamp(4rem, 7vw, 6rem);
   }
 
-  .row {
+  .escalera {
     display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr) minmax(0, 0.7fr);
-    gap: var(--space-5) var(--layout-gap);
-    align-items: baseline;
-    padding: var(--space-7) var(--space-5);
-    border-bottom: 1px solid var(--line);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr) minmax(0, 1fr);
+    align-items: end;
+    margin-top: clamp(2.5rem, 5vw, 4.5rem);
   }
 
-  .row.feat {
-    background: var(--ecru-light);
+  .pel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.75rem, 2.8vw, 3rem);
+    color: var(--abismo);
+    overflow: hidden;
   }
 
-  h3 {
-    font-size: 1.55rem;
+  .pel > p {
+    position: relative;
+    font-size: 1.0625rem;
+    max-width: 32rem;
   }
 
-  .dur {
-    margin-top: var(--space-2);
-    font-size: 0.9rem;
-    color: var(--muted);
+  .pel h3 {
+    position: relative;
+    font-size: clamp(1.8rem, 2.6vw, 2.6rem);
+    margin-block: 0.5rem 1.1rem;
   }
 
-  .desc {
-    max-width: 48ch;
-    color: var(--muted);
+  .dura {
+    font-weight: 600;
   }
 
-  .price {
-    font-size: 0.92rem;
-    color: var(--muted);
-    text-align: right;
+  .pel .sale {
+    margin-top: 1rem;
+    font-weight: 600;
+  }
+
+  .pel .precio {
+    margin-top: auto;
+    padding-top: 2.5rem;
+    max-width: none;
     white-space: nowrap;
   }
 
-  .price strong {
-    font-family: var(--font-serif);
-    font-size: 1.6rem;
-    font-weight: var(--weight-semibold);
+  .precio b {
+    font: 600 clamp(2.4rem, 3.4vw, 3.4rem) / 1 var(--display);
+    letter-spacing: -0.035em;
     font-variant-numeric: tabular-nums;
-    color: var(--ink);
   }
 
-  .feat .price strong {
-    color: var(--accent);
+  .pel-a {
+    background: var(--celeste);
+    min-height: 33rem;
+    padding-left: var(--lado);
   }
 
-  .note {
-    max-width: 70ch;
-    margin-top: var(--space-5);
-    font-size: 0.92rem;
-    color: var(--muted);
+  .pel-b {
+    background: var(--petroleo);
+    color: #fff;
+    min-height: 42rem;
   }
 
-  @media (max-width: 1000px) {
-    .row {
-      grid-template-columns: minmax(0, 1fr) auto;
-    }
-
-    .desc {
-      grid-column: 1 / -1;
-      grid-row: 2;
-    }
+  .pel-b h3 {
+    font-size: clamp(2.6rem, 5vw, 5rem);
+    line-height: 0.98;
   }
 
-  @media (max-width: 640px) {
-    .row {
+  .pel-b > p {
+    font-size: 1.25rem;
+    line-height: 1.5;
+  }
+
+  .pel-b .precio b {
+    font-size: clamp(3.2rem, 6.6vw, 6.5rem);
+    color: var(--celeste);
+  }
+
+  .pel-c {
+    background: var(--ecru);
+    min-height: 28rem;
+    padding-right: var(--lado);
+  }
+
+  .pel-a .precio b,
+  .pel-c .precio b {
+    font-size: clamp(2.1rem, 2.7vw, 3.2rem);
+  }
+
+  .pel-orb {
+    position: absolute;
+    right: -9rem;
+    bottom: -9rem;
+    width: 30rem;
+  }
+
+  .pel-orb circle {
+    fill: none;
+    stroke: #a7d4e44d;
+    stroke-width: 1.5;
+  }
+
+  .legal-precio {
+    margin-top: 1.5rem;
+    color: var(--suave);
+    font-size: 1rem;
+  }
+
+  @media (max-width: 900px) {
+    .escalera {
       grid-template-columns: minmax(0, 1fr);
-      padding-inline: var(--space-4);
     }
 
-    .price {
-      text-align: left;
+    .pel {
+      min-height: 0;
+      padding: 2.25rem var(--lado);
+    }
+
+    .pel-orb {
+      opacity: 0.6;
     }
   }
 </style>

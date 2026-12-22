@@ -1,7 +1,7 @@
 /**
  * The three services, in order. Single source for prices and durations:
  * the Servicios section (and later the JSON-LD offers) read from here.
- * Prices are gross CLP ("desde"), as listed in CLAUDE.md.
+ * Prices are gross, in UF ("desde"), as listed in CLAUDE.md.
  */
 
 export interface Servicio {
@@ -10,8 +10,10 @@ export interface Servicio {
   name: string;
   duration: string;
   description: string;
-  /** Starting price in CLP, gross. */
+  /** Starting price in UF, gross. */
   priceFrom: number;
+  /** What the client walks away with (bold line under the description). */
+  outcome?: string;
   /** Set for recurring services, e.g. "mes" → "$120.000 / mes". */
   per?: 'mes';
   /** The main service: its row is highlighted in the price list. */
@@ -26,7 +28,8 @@ export const SERVICIOS: readonly Servicio[] = [
     duration: '1 semana',
     description:
       'Reviso cómo trabaja tu equipo, encuentro los procesos que más tiempo cuestan y te entrego un plan con ahorro estimado y costo.',
-    priceFrom: 250_000,
+    outcome: 'Al final sabes qué automatizar primero y cuánto ahorrarías.',
+    priceFrom: 6,
   },
   {
     id: 'sistema-a-medida',
@@ -35,7 +38,8 @@ export const SERVICIOS: readonly Servicio[] = [
     duration: '2 a 8 semanas',
     description:
       'Construyo la aplicación que reemplaza ese proceso: diseño, desarrollo, puesta en marcha, capacitación y 30 días de garantía.',
-    priceFrom: 900_000,
+    outcome: 'Si lo contratas, la auditoría se descuenta.',
+    priceFrom: 22,
     featured: true,
   },
   {
@@ -45,10 +49,9 @@ export const SERVICIOS: readonly Servicio[] = [
     duration: 'Mensual',
     description:
       'Mantengo el sistema al día con ajustes, respaldos, monitoreo y un reporte cada mes.',
-    priceFrom: 120_000,
+    priceFrom: 3,
     per: 'mes',
   },
 ];
 
-export const SERVICIOS_NOTE =
-  'Valores brutos en pesos chilenos, con boleta de honorarios. Si contratas el Sistema a Medida, la auditoría se descuenta.';
+export const SERVICIOS_NOTE = 'Valores brutos en UF, con boleta de honorarios.';

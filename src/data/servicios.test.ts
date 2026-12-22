@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatCLP } from '../lib/format';
+import { formatUF } from '../lib/format';
 import { SERVICIOS } from './servicios';
 
 describe('SERVICIOS data', () => {
@@ -14,19 +14,18 @@ describe('SERVICIOS data', () => {
 
   // Keep in sync with "Prices" in CLAUDE.md. If you change a price on purpose,
   // update CLAUDE.md and this test together.
-  it('uses the official "desde" prices (gross CLP)', () => {
+  it('uses the official "desde" prices (gross UF)', () => {
     expect(Object.fromEntries(SERVICIOS.map((s) => [s.id, s.priceFrom]))).toEqual({
-      auditoria: 250_000,
-      'sistema-a-medida': 900_000,
-      'soporte-evolutivo': 120_000,
+      auditoria: 6,
+      'sistema-a-medida': 22,
+      'soporte-evolutivo': 3,
     });
   });
 
-  it('has whole, positive peso amounts that format as CLP', () => {
+  it('has positive UF amounts that format as UF', () => {
     for (const { priceFrom } of SERVICIOS) {
-      expect(Number.isInteger(priceFrom)).toBe(true);
       expect(priceFrom).toBeGreaterThan(0);
-      expect(formatCLP(priceFrom)).toMatch(/^\$\d{1,3}(\.\d{3})+$/);
+      expect(formatUF(priceFrom)).toMatch(/^\d{1,3}(\.\d{3})*(,\d{1,2})? UF$/);
     }
   });
 
