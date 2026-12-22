@@ -1,291 +1,268 @@
 ---
-import { getPublishedCasos, kindLabel } from '../lib/casos';
-import CaseVisual from './CaseVisual.astro';
+/**
+ * Casos: one band per published case, fed by the content collection. The case's `visual`
+ * picks its illustration: "race" → circles that count the waiting time, "gauge" → a "100"
+ * that draws itself. "Leer el caso" links to the case page.
+ */
+import { casoLinkLabel, getPublishedCasos } from '../lib/casos';
 
 const casos = await getPublishedCasos();
-const hasDemos = casos.some((caso) => caso.data.kind === 'demo');
-const hasReal = casos.some((caso) => caso.data.kind === 'real');
-// A filter only makes sense when there is something to filter.
-const showFilters = hasDemos && hasReal;
-
-const tabs = [
-  { id: 'casos-tab-all', filter: 'all', label: 'Todos' },
-  { id: 'casos-tab-real', filter: 'real', label: 'Casos reales' },
-  { id: 'casos-tab-demo', filter: 'demo', label: 'Demos' },
-] as const;
 ---
 
-<section class="section casos" id="casos" aria-labelledby="casos-title" data-case-filter>
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="casos-title">Casos</h2>
-      <p>
-        Resultados de proyectos reales, contados sin nombres por confidencialidad
-        {hasDemos ? ', y demos con datos ficticios que puedes revisar.' : '.'}
-      </p>
-    </div>
-
-    {showFilters && (
-      <div class="filters" role="tablist" aria-label="Filtrar casos" hidden>
-        {tabs.map((tab, i) => (
-          <button
-            type="button"
-            role="tab"
-            id={tab.id}
-            data-filter={tab.filter}
-            aria-selected={i === 0 ? 'true' : 'false'}
-            aria-controls="casos-grid"
-            tabindex={i === 0 ? 0 : -1}
-          >
-            {tab.label}
-          </button>
-        ))}
+<section class="casos" id="casos" aria-labelledby="h-casos">
+  {casos.map((caso, i) => {
+    const { data } = caso;
+    const href = `/casos/${caso.id}/`;
+    const encabezado = i === 0 && (
+      <div class="cabeza">
+        <h2 id="h-casos">Casos</h2>
+        <p>Resultados de proyectos reales, contados sin nombres por confidencialidad.</p>
       </div>
-    )}
+    );
 
-    <div class="bento" id="casos-grid" role="tabpanel" aria-labelledby="casos-tab-all">
-      {casos.map((caso, i) => {
-        const { data } = caso;
-        const titleId = `caso-${caso.id}-title`;
-        const linkText = data.kind === 'demo' ? 'Ver la demo' : 'Leer el caso';
-        // Block link: the card is an <article> and its only link is "Leer el caso", whose
-        // ::after covers the whole card. Its name starts with its visible text (WCAG 2.5.3)
-        // and adds the title, so screen readers don't read the whole card as one link.
-        return (
-          <article
-            class:list={['case', { big: i < 2 }]}
-            data-kind={data.kind}
-            aria-labelledby={titleId}
-          >
-            <CaseVisual visual={data.visual} before={data.race?.before} after={data.race?.after} />
-            <div class="case-body">
-              <div class="case-meta">
-                <span class="case-num">{data.metric}</span>
-                <span class:list={['case-kind', `k-${data.kind}`]}>{kindLabel(data.kind)}</span>
+    if (data.visual === 'race') {
+      const [desde, hasta] = data.metric.split('→').map((part) => part.trim());
+      return (
+        <div class="caso caso-f">
+          <div class="ancho">
+            {encabezado}
+            <div class="caso-in">
+              <div class="caso-tx">
+                {hasta ? (
+                  <p class="cifra">
+                    {desde}{' '}
+                    <svg viewBox="0 0 48 24" role="img" aria-label="a">
+                      <title>a</title>
+                      <path
+                        d="M2 12h42M34 3l10 9-10 9"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="3"
+                      />
+                    </svg>{' '}
+                    {hasta}
+                  </p>
+                ) : (
+                  <p class="cifra">{data.metric}</p>
+                )}
+                <h3>{data.title}</h3>
+                <p>{data.summary}</p>
+                <a class="btn btn-sky" href={href}>
+                  {casoLinkLabel(caso)}
+                </a>
               </div>
-              <h3 id={titleId}>{data.title}</h3>
-              <p>{data.summary}</p>
-              <a
-                class="case-link"
-                href={`/casos/${caso.id}/`}
-                aria-label={`${linkText}: ${data.title}`}
-              >
-                {linkText}
-              </a>
+              <figure class="puntos">
+                <div class="pt-antes">
+                  <p>Antes, hasta 15 minutos</p>
+                  {/* 60 circles × 15 s = 15 min */}
+                  <div class="malla" data-malla aria-hidden="true">
+                    {Array.from({ length: 60 }, () => (
+                      <i />
+                    ))}
+                  </div>
+                </div>
+                <div class="pt-desp">
+                  <p>Después, hasta 15 segundos</p>
+                  <div class="malla" aria-hidden="true">
+                    <i />
+                  </div>
+                </div>
+                <figcaption>
+                  Cada círculo son 15 segundos de espera para crear una operación.
+                </figcaption>
+              </figure>
             </div>
-          </article>
-        );
-      })}
-      <p class="empty" data-empty hidden>
-        Las demos con datos ficticios están en preparación. Mientras tanto, revisa los casos reales.
-      </p>
-    </div>
-  </div>
+          </div>
+        </div>
+      );
+    }
+
+    return (
+      <div class="caso caso-c">
+        {encabezado && <div class="ancho">{encabezado}</div>}
+        <div class="ancho caso-in inv">
+          {data.visual === 'gauge' && (
+            <svg class="cien" viewBox="0 0 684 300" role="img" aria-label={`${data.metric} puntos`}>
+              <title>{`${data.metric} puntos`}</title>
+              <path d="M18 78 74 34v232" />
+              <circle cx="252" cy="150" r="116" />
+              <circle cx="540" cy="150" r="116" />
+            </svg>
+          )}
+          <div class="caso-tx">
+            <h3>{data.title}</h3>
+            <p>{data.summary}</p>
+            <a class="btn btn-dark" href={href}>
+              {casoLinkLabel(caso)}
+            </a>
+          </div>
+        </div>
+      </div>
+    );
+  })}
 </section>
 
 <script>
-  import { initCaseFilter } from '../scripts/case-filter';
+  import { gsap, reducedMotion } from '../scripts/motion';
 
-  document.querySelectorAll<HTMLElement>('[data-case-filter]').forEach(initCaseFilter);
+  if (!reducedMotion) {
+    // 15 minutes fill circle by circle; the 15 seconds, all at once.
+    const puntos = document.querySelector('.puntos');
+    if (puntos) {
+      gsap
+        .timeline({ scrollTrigger: { trigger: puntos, start: 'top 72%' } })
+        .from('[data-malla] i', { opacity: 0.12, duration: 0.25, stagger: 0.028, ease: 'none' })
+        .from(
+          '.pt-desp i',
+          { scale: 0.3, opacity: 0, duration: 0.5, ease: 'back.out(2)' },
+          '+=.15',
+        );
+    }
+
+    // The "100" draws itself.
+    document.querySelectorAll<SVGGeometryElement>('.cien path, .cien circle').forEach((shape) => {
+      const length = shape.getTotalLength() + 4;
+      gsap.fromTo(
+        shape,
+        { strokeDasharray: length, strokeDashoffset: length },
+        {
+          strokeDashoffset: 0,
+          ease: 'none',
+          scrollTrigger: { trigger: '.cien', start: 'top 88%', end: 'center 50%', scrub: 0.5 },
+        },
+      );
+    });
+  }
 </script>
 
 <style>
-  .casos {
-    background: var(--surface);
+  .caso {
+    padding-block: clamp(5rem, 9vw, 8rem);
   }
 
-  .filters {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    padding: 4px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-pill);
-    background: var(--card);
-  }
-
-  .filters[hidden] {
-    display: none;
-  }
-
-  .filters button {
-    padding: 9px 18px;
-    border: 0;
-    border-radius: var(--radius-pill);
-    background: none;
-    font-size: var(--text-sm);
-    font-weight: var(--weight-semibold);
-    color: var(--muted);
-    transition:
-      background-color 0.25s,
-      color 0.25s;
-  }
-
-  .filters button[aria-selected='true'] {
-    background: var(--petrol);
+  .caso-f {
+    background: var(--abismo);
     color: #fff;
   }
 
-  .bento {
+  .caso-f .cabeza > p {
+    color: #bfd8e2;
+  }
+
+  .caso-c .cabeza {
+    margin-bottom: clamp(3rem, 6vw, 5.5rem);
+  }
+
+  .caso-in {
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 20px;
-    margin-top: 36px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: center;
   }
 
-  .case {
-    position: relative;
-    display: flex;
-    grid-column: span 3;
-    flex-direction: column;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    background: var(--card);
-    color: inherit;
-    text-decoration: none;
-    transition:
-      transform 0.35s var(--ease),
-      box-shadow 0.35s;
+  .caso-f .caso-in {
+    margin-top: clamp(3rem, 6vw, 5.5rem);
   }
 
-  .case[hidden] {
-    display: none;
+  .caso-tx h3 {
+    font-size: clamp(1.9rem, 3.2vw, 3rem);
+    margin-bottom: 1rem;
   }
 
-  /* Focus ring on the whole card, since the link covers it. */
-  .case:has(.case-link:focus-visible) {
-    outline: 2px solid var(--focus-ring);
-    outline-offset: 3px;
+  .caso-tx > p:not(.cifra) {
+    font-size: 1.1875rem;
+    line-height: 1.5;
+    max-width: 33rem;
+    margin-bottom: 2rem;
   }
 
-  .case-link:focus-visible {
-    outline: none;
+  .caso-f .caso-tx > p:not(.cifra) {
+    color: #d3e6ee;
   }
 
-  .case:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 22px 44px -26px rgb(4 40 56 / 50%);
-  }
-
-  .case.big {
-    grid-column: span 6;
-  }
-
-  .case.big :global(.vis) {
-    height: 220px;
-  }
-
-  .case-body {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: var(--space-2);
-    padding: var(--space-5);
-  }
-
-  .case-meta {
+  .cifra {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 10px;
     align-items: center;
-    justify-content: space-between;
+    gap: 0 1.1rem;
+    font: 600 clamp(2.4rem, 4.6vw, 4.4rem) / 1.05 var(--display);
+    letter-spacing: -0.035em;
+    color: var(--celeste);
+    margin-bottom: 1.5rem;
+    white-space: nowrap;
   }
 
-  .case-num {
-    font-family: var(--font-serif);
-    font-size: 2rem;
-    font-weight: var(--weight-semibold);
-    font-variant-numeric: tabular-nums;
-    line-height: 1.1;
-    color: var(--accent);
+  .cifra svg {
+    width: 0.85em;
   }
 
-  .case:not(.big) .case-num {
-    font-size: 1.65rem;
+  .puntos p {
+    font-weight: 600;
+    font-size: 1.0625rem;
+    margin-bottom: 0.9rem;
   }
 
-  .case-kind {
-    font-size: 0.82rem;
-    font-weight: var(--weight-semibold);
-    color: var(--ecru-dark);
+  .malla {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(0.3rem, 0.7vw, 0.65rem);
   }
 
-  .k-demo {
-    color: var(--petrol);
+  .malla i {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--ecru);
   }
 
-  :global(html[data-theme='dark']) .k-demo {
-    color: var(--sky);
+  .pt-desp {
+    margin-top: 2.25rem;
   }
 
-  h3 {
-    font-family: var(--font-sans);
-    font-size: 1.08rem;
-    letter-spacing: 0;
+  .pt-desp i {
+    background: var(--celeste);
   }
 
-  .case p {
-    font-size: 0.93rem;
-    color: var(--muted);
+  .puntos figcaption {
+    margin-top: 1.5rem;
+    color: #bfd8e2;
+    font-size: 1rem;
   }
 
-  .case-link {
-    display: inline-flex;
-    gap: 6px;
-    align-items: center;
-    margin-top: auto;
-    padding-top: 10px;
-    font-size: var(--text-sm);
-    font-weight: var(--weight-semibold);
-    color: var(--accent);
-    text-decoration: none;
+  .caso-c {
+    background: var(--ecru);
+    color: var(--abismo);
   }
 
-  .case-link::after {
-    position: absolute;
-    inset: 0;
-    content: '';
+  .inv {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   }
 
-  .case:hover .case-link {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+  .cien {
+    width: 100%;
+    overflow: visible;
   }
 
-  .empty {
-    grid-column: 1 / -1;
-    padding: var(--space-6);
-    border: 1px dashed var(--line);
-    border-radius: var(--radius-lg);
-    color: var(--muted);
-    text-align: center;
+  .cien path,
+  .cien circle {
+    fill: none;
+    stroke: var(--petroleo);
+    stroke-width: 44;
   }
 
-  @media (max-width: 1000px) {
-    .bento {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .case,
-    .case.big {
-      grid-column: span 1;
-    }
+  .cien circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    rotate: -90deg;
   }
 
-  @media (max-width: 640px) {
-    .bento {
+  @media (max-width: 900px) {
+    .caso-in,
+    .inv {
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .filters {
-      display: flex;
-      width: 100%;
-    }
-
-    .filters button {
-      flex: 1;
-      padding: 9px 8px;
+    .malla {
+      grid-template-columns: repeat(10, minmax(0, 1fr));
     }
   }
 </style>

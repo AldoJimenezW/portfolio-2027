@@ -4,6 +4,7 @@ slug: plataforma-cursos
 summary: Optimicé una plataforma de cursos con carga diferida y SEO técnico, y alcanzó el puntaje máximo, 100, en rendimiento en Google Lighthouse.
 kind: real
 metric: '100'
+linkLabel: Leer el caso de cursos
 metricLabel: Puntaje de rendimiento en Google Lighthouse
 cover: ./covers/plataforma-cursos-portada.png
 coverAlt: Indicador circular de Google Lighthouse completo con el puntaje 100 en rendimiento

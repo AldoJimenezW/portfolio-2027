@@ -38,6 +38,8 @@ export function casoSchema(image: SchemaContext['image']) {
       kind: z.enum(['real', 'demo'], { error: 'kind must be "real" or "demo"' }),
       metric: text('metric'),
       metricLabel: text('metricLabel'),
+      /** Short text for links to the case, e.g. "Leer el caso fintech". */
+      linkLabel: text('linkLabel').optional(),
       cover: image(),
       coverAlt: z
         .string({ error: 'coverAlt is required: describe the cover image in Spanish' })
@@ -75,12 +77,13 @@ export function casoSchema(image: SchemaContext['image']) {
     .superRefine((data, ctx) => {
       // Anonymization (CLAUDE.md): checked on every text field of the frontmatter.
       // The Markdown body is checked by src/lib/casos-schema.test.ts.
-      const fields = { ...data, tech: data.tech.join(' ') };
+      const fields = { ...data, linkLabel: data.linkLabel ?? '', tech: data.tech.join(' ') };
       for (const key of [
         'title',
         'summary',
         'metric',
         'metricLabel',
+        'linkLabel',
         'coverAlt',
         'tech',
       ] as const) {

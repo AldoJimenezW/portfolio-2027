@@ -12,3 +12,8 @@ export async function getPublishedCasos(): Promise<CasoEntry[]> {
 export function kindLabel(kind: CasoEntry['data']['kind']): string {
   return kind === 'demo' ? 'Demo' : 'Caso real';
 }
+
+/** Text for links to a case: its own `linkLabel`, or "Leer el caso: <title>". */
+export function casoLinkLabel(caso: CasoEntry): string {
+  return caso.data.linkLabel ?? `Leer el caso: ${caso.data.title}`;
+}

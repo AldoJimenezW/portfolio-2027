@@ -140,20 +140,24 @@ test.describe('before/after scene', () => {
   });
 });
 
-test.describe('case cards', () => {
-  test('the whole card opens the case, and the link name matches its text', async ({ page }) => {
+test.describe('case links', () => {
+  test('every "Leer el caso" link opens its case page', async ({ page }) => {
     await page.goto('/');
-    const card = page.locator('#casos article.case').first();
-    const link = card.getByRole('link');
-    await expect(link).toHaveCount(1);
-    await expect(link).toHaveAccessibleName(/^Leer el caso: .+/);
+    const links = page.locator('#casos').getByRole('link', { name: /^Leer el caso/ });
+    const count = await links.count();
+    expect(count).toBeGreaterThanOrEqual(2);
 
-    // Click near the top of the card (over the visual), away from the link text. The link's
-    // ::after overlay must be what receives the click.
-    const box = await card.boundingBox();
-    const linkBox = await link.boundingBox();
-    expect(box && linkBox && linkBox.y - box.y).toBeGreaterThan(100);
-    await card.click({ position: { x: 40, y: 40 } });
-    await expect(page).toHaveURL(/\/casos\/[a-z0-9-]+\/$/);
+    for (let i = 0; i < count; i++) {
+      await page.goto('/');
+      const link = page
+        .locator('#casos')
+        .getByRole('link', { name: /^Leer el caso/ })
+        .nth(i);
+      const href = await link.getAttribute('href');
+      expect(href).toMatch(/^\/casos\/[a-z0-9-]+\/$/);
+      await link.click();
+      await expect(page).toHaveURL(new RegExp(`${href}$`));
+      await expect(page.locator('h1')).toHaveCount(1);
+    }
   });
 });

@@ -4,6 +4,7 @@ slug: integracion-fintech
 summary: Integré un SDK de transacciones en el backend de una fintech y el tiempo para crear cada operación bajó de 13–15 minutos a 10–15 segundos.
 kind: real
 metric: 15 min → 15 s
+linkLabel: Leer el caso fintech
 metricLabel: Tiempo para crear cada operación
 cover: ./covers/integracion-fintech-portada.png
 coverAlt: Dos barras comparan el tiempo para crear una operación, antes 13–15 minutos y después 10–15 segundos

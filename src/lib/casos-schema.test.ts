@@ -34,6 +34,11 @@ describe('casoSchema', () => {
     expect(result.data?.draft).toBe(false);
   });
 
+  it('accepts an optional linkLabel and rejects an empty one', () => {
+    expect(errors({ ...valid, linkLabel: 'Leer el caso fintech' })).toEqual([]);
+    expect(errors({ ...valid, linkLabel: '  ' })).toEqual(["linkLabel can't be empty"]);
+  });
+
   it('requires coverAlt with a clear message', () => {
     const withoutAlt: Partial<typeof valid> = { ...valid };
     delete withoutAlt.coverAlt;
