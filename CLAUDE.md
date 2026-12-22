@@ -118,5 +118,7 @@ for Chilean SMEs (pymes). The site must get visitors to book a
   2. If both pass, mark the step as done in `plan.md`.
   3. Give me a short summary of what changed and a commit message (Conventional Commits, in English).
 - Don't make commits or push yourself.
+- When I do ask you to commit: no `Co-Authored-By` or any other Claude attribution in commit
+  messages or PR descriptions. I'm the only author.
 - If something requires `sudo`, don't run it: give me the command and I'll run it myself.
 - Never commit or print secrets. Keys go in `.env` (already in `.gitignore`).
