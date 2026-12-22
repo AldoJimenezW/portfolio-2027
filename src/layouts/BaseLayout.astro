@@ -16,6 +16,8 @@ interface Props {
   noindex?: boolean;
   /** Open Graph type: "website" (default) or "article" for case studies. */
   ogType?: 'website' | 'article';
+  /** Dark nav background from the start (pages without the petrol hero). */
+  navSolid?: boolean;
 }
 
 const {
@@ -25,6 +27,7 @@ const {
   imageAlt = `${SITE.name}: ${SITE.tagline.toLowerCase()}`,
   noindex = false,
   ogType = 'website',
+  navSolid = true,
 } = Astro.props;
 
 const fullTitle = title ? `${title} · ${SITE.name}` : SITE.homeTitle;
@@ -33,7 +36,7 @@ const ogImage = new URL(image, Astro.site);
 ---
 
 <!doctype html>
-<html lang="es-CL" data-theme="light">
+<html lang="es-CL">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -67,14 +70,14 @@ const ogImage = new URL(image, Astro.site);
 
     <link
       rel="preload"
-      href="/fonts/inter-latin-wght-400-600.woff2"
+      href="/fonts/funnel-display-latin-wght-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
     <link
       rel="preload"
-      href="/fonts/source-serif-4-latin-wght-500-600.woff2"
+      href="/fonts/funnel-sans-latin-wght-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
@@ -85,7 +88,7 @@ const ogImage = new URL(image, Astro.site);
     <a class="skip-link" href="#contenido">
       Saltar al contenido
     </a>
-    <Nav />
+    <Nav solid={navSolid} />
     <main id="contenido">
       <slot />
     </main>

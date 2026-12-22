@@ -1,111 +1,59 @@
 /*
- * Design tokens. Palette: Sanzo Wada, combination 167.
- * Values taken from design/TestDesign.html.
- * Dark mode: <html data-theme="dark"> overrides the theme-dependent tokens.
+ * Design tokens. Palette: Sanzo Wada, combination 167, plus "abismo" (deep petrol)
+ * and "alerta" (only for what is wrong: errors and mess).
+ * Dark mode: <html data-theme="dark">, or the system preference when no theme is set
+ * (for example, without JavaScript).
  */
 
 :root {
-  /* ---- Brand palette (fixed) ---- */
-  --petrol: #064f6e;
-  --petrol-ink: #043a51;
-  --ecru: #c2ae93;
-  --ecru-dark: #6c5c45;
-  --ecru-light: #f2ece2;
-  --sky: #a7d4e4;
-  --sky-light: #e6f2f7;
-  --ink: #1b2b33;
-  --muted: #5b686d;
-
-  /* ---- Surfaces and lines ---- */
-  --bg: #ffffff;
-  --surface: #faf7f2;
-  --card: #ffffff;
-  --line: #e4ded3;
-  --on-petrol: #ffffff;
-
-  /* ---- Semantic ---- */
-  --accent: var(--petrol); /* links, numbers, icons: petrol in light, sky in dark */
-  --focus-ring: var(--petrol);
-
   color-scheme: light;
 
-  /* ---- Typography ---- */
-  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-  --font-sans:
-    'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  /* ---- Brand palette (fixed) ---- */
+  --petroleo: #064f6e;
+  --abismo: #04293a;
+  --celeste: #a7d4e4;
+  --ecru: #c2ae93;
+  --ecru-claro: #f2ece2;
+  --alerta: #ff7452;
+  --chat: #d6f5c9;
+  --hoja: #1f7a4d;
 
-  --weight-regular: 400;
-  --weight-medium: 500;
-  --weight-semibold: 600;
+  /* ---- Theme-dependent ---- */
+  --papel: #fff;
+  --tinta: #0a2b3a;
+  --suave: #47606c;
+  --linea: #cbdae0;
+  --app: #fff;
+  --app-tinta: #0a2b3a;
 
-  /* Type scale (body = 17px) */
-  --text-xs: 0.78rem; /* captions, tags */
-  --text-sm: 0.88rem; /* secondary text, nav links */
-  --text-base: 1.0625rem; /* body */
-  --text-md: 1.15rem; /* lead */
-  --text-lg: 1.25rem; /* h3 (sans) */
-  --text-xl: 1.5rem; /* h3 (serif), card titles */
-  --text-2xl: clamp(1.7rem, 3.2vw, 2.6rem); /* large quote */
-  --text-3xl: clamp(2rem, 3.6vw, 2.9rem); /* h2 */
-  --text-4xl: clamp(2.3rem, 4.4vw, 3.5rem); /* h1 */
-  --text-display: clamp(3rem, 6vw, 4.5rem); /* big stats */
-
-  --leading-tight: 1.12;
-  --leading-snug: 1.22;
-  --leading-body: 1.6;
-
-  --tracking-tight: -0.01em;
-  --tracking-wide: 0.14em;
-
-  --measure: 56ch;
-
-  /* ---- Spacing ---- */
-  --space-1: 0.25rem; /* 4px */
-  --space-2: 0.5rem; /* 8px */
-  --space-3: 0.75rem; /* 12px */
-  --space-4: 1rem; /* 16px */
-  --space-5: 1.5rem; /* 24px */
-  --space-6: 2rem; /* 32px */
-  --space-7: 2.5rem; /* 40px */
-  --space-8: 3.5rem; /* 56px */
-  --space-9: 4rem; /* 64px */
-
-  /* Layout */
-  --wrap: 1180px;
-  --pad: clamp(20px, 4vw, 40px); /* horizontal page margin */
-  --section-y: clamp(72px, 10vw, 128px); /* vertical section padding */
-  --layout-gap: clamp(40px, 6vw, 88px); /* gap between layout columns */
-
-  /* ---- Radii ---- */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 18px;
-  --radius-pill: 999px;
-  --radius-round: 50%;
+  /* ---- Type ---- */
+  --display: 'Funnel Display', system-ui, sans-serif;
+  --texto: 'Funnel Sans', system-ui, sans-serif;
 
   /* ---- Motion ---- */
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --duration-fast: 0.2s;
-  --duration-base: 0.3s;
-  --duration-slow: 0.5s;
-  --duration-reveal: 0.8s;
+  --sale: cubic-bezier(0.23, 1, 0.32, 1);
+  --mueve: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* ---- Layout: horizontal page margin ---- */
+  --lado: clamp(1.25rem, 4.5vw, 4.5rem);
 }
 
-html[data-theme='dark'] {
-  --bg: #0e171c;
-  --surface: #13212a;
-  --card: #17262f;
-  --ink: #eef3f5;
-  --muted: #a3b4bc;
-  --line: #25363f;
-  --ecru-light: #18272f;
-  --sky-light: #16303c;
-  --ecru-dark: #c9b79c;
-  --petrol-ink: #0a6a93;
-
-  --accent: var(--sky);
-  --focus-ring: var(--sky);
-
+:root[data-theme='dark'] {
   color-scheme: dark;
+
+  --papel: #031e2b;
+  --tinta: #eaf5f9;
+  --suave: #a6bfca;
+  --linea: #1c4557;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+
+    --papel: #031e2b;
+    --tinta: #eaf5f9;
+    --suave: #a6bfca;
+    --linea: #1c4557;
+  }
 }

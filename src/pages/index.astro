@@ -17,7 +17,7 @@ const site = Astro.site ?? new URL(Astro.url.origin);
 const portrait = await getImage({ src: photo, format: 'jpg', width: 800 });
 ---
 
-<BaseLayout>
+<BaseLayout navSolid={false}>
   <JsonLd slot="head" data={homeLd(site, portrait.src)} />
   <Hero />
   <QueHago />

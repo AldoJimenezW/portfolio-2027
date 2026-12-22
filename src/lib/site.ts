@@ -1,4 +1,4 @@
-import { EMAIL, GITHUB_URL, LINKEDIN_URL, whatsappUrl } from '../data/contacto';
+import { CALENDAR_URL, EMAIL, GITHUB_URL, LINKEDIN_URL, whatsappUrl } from '../data/contacto';
 
 /** Site-wide data shared by the layout, nav and footer. */
 
@@ -33,7 +33,8 @@ export const NAV_LINKS: readonly NavLink[] = [
   { label: 'Contacto', href: '/#contacto' },
 ];
 
-export const CTA = { label: 'Agenda una auditoría', href: '/#contacto' } as const;
+/** Main call to action: the 20-minute call, booked on Google Calendar (opens in a new tab). */
+export const CTA = { label: 'Agenda 20 minutos', href: CALENDAR_URL } as const;
 
 /** Contact channels. */
 export const CONTACT_LINKS: readonly NavLink[] = [

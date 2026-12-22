@@ -6,15 +6,14 @@ import Brand from './Brand.astro';
 const year = new Date().getFullYear();
 ---
 
-<footer class="footer">
-  <div class="wrap footer-inner">
-    <div class="footer-about">
-      <Brand variant="onDark" />
+<footer class="pie">
+  <div class="ancho pie-in">
+    <div class="pie-a">
+      <Brand />
       <p>Aplicaciones a medida para pymes que quieren dejar atrás los procesos manuales.</p>
     </div>
-
-    <nav aria-labelledby="footer-sitio">
-      <h2 id="footer-sitio">Sitio</h2>
+    <nav aria-label="Sitio">
+      <h2>Sitio</h2>
       <ul role="list">
         {NAV_LINKS.map((link) => (
           <li>
@@ -23,21 +22,22 @@ const year = new Date().getFullYear();
         ))}
       </ul>
     </nav>
-
     <div>
       <h2>Contacto</h2>
       <ul role="list">
-        {CONTACT_LINKS.map((link) => (
-          <li>
-            <a href={link.href} rel={linkRel(link.href)}>
-              {link.label}
-            </a>
-          </li>
-        ))}
+        {CONTACT_LINKS.map((link) => {
+          const external = linkRel(link.href);
+          return (
+            <li>
+              <a href={link.href} target={external ? '_blank' : undefined} rel={external}>
+                {link.label}
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </div>
-
-    <div class="legal">
+    <div class="pie-l">
       <span>© {year} Operación Digital, Chile</span>
       <a href="/privacidad/">Política de privacidad</a>
     </div>
@@ -45,76 +45,63 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
-  .footer {
-    --focus-ring: var(--sky);
-
-    padding: var(--space-8) 0 var(--space-7);
-    background: var(--petrol);
-    color: rgb(255 255 255 / 82%);
+  .pie {
+    background: var(--abismo);
+    color: #d3e6ee;
+    padding-block: 4.5rem 2rem;
   }
 
-  .footer-inner {
+  .pie-in {
     display: grid;
-    grid-template-columns: 1.2fr 1fr 1fr;
-    gap: var(--space-7);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 3rem;
   }
 
-  .footer-about p {
-    max-width: 34ch;
-    margin-top: 14px;
-    font-size: 0.92rem;
+  .pie :global(.brand) {
+    color: #fff;
+    font-size: 1.5rem;
   }
 
-  h2 {
-    margin-bottom: var(--space-3);
-    font-family: var(--font-sans);
-    font-size: 0.85rem;
-    font-weight: var(--weight-semibold);
+  .pie-a p {
+    margin-top: 1rem;
+    max-width: 24rem;
+  }
+
+  .pie h2 {
+    font-size: 1.125rem;
     letter-spacing: 0;
     color: #fff;
+    margin-bottom: 0.6rem;
   }
 
-  ul {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    font-size: 0.92rem;
-  }
-
-  a {
+  .pie li a {
+    display: inline-block;
+    padding: 0.45rem 0;
     text-decoration: none;
-    overflow-wrap: anywhere;
   }
 
-  a:hover {
-    color: #fff;
+  .pie a:hover {
     text-decoration: underline;
   }
 
-  .legal {
+  .pie-l {
     grid-column: 1 / -1;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 10px;
-    padding-top: var(--space-5);
-    border-top: 1px solid rgb(255 255 255 / 16%);
-    font-size: 0.82rem;
+    gap: 0.5rem 2rem;
+    padding-top: 2rem;
+    font-size: 1rem;
   }
 
-  @media (max-width: 1000px) {
-    .footer-inner {
-      grid-template-columns: 1fr 1fr;
+  @media (max-width: 700px) {
+    .pie-in {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: 2.5rem 1.5rem;
     }
 
-    .footer-about {
+    .pie-a {
       grid-column: 1 / -1;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .footer-inner {
-      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>
