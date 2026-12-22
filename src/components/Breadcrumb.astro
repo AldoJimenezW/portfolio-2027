@@ -37,6 +37,10 @@ const { items } = Astro.props;
   }
 
   a {
+    display: inline-block;
+    /* Taller tap target (WCAG 2.5.8: at least 24 px) without moving the text. */
+    padding-block: 0.25rem;
+    margin-block: -0.25rem;
     color: inherit;
     text-underline-offset: 0.22em;
   }
