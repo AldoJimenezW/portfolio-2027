@@ -268,4 +268,34 @@ const tecnologias = [
       padding: 0.45rem 0.8rem;
     }
   }
+
+  @media (max-width: 480px) {
+    .sis-tec li {
+      font-size: 0.8125rem;
+      padding: 0.35rem 0.65rem;
+    }
+
+    /* Outer ring pills move in a little so they never touch the screen edge. */
+    .tec-1,
+    .tec-3,
+    .tec-5,
+    .tec-6 {
+      --r: 37%;
+    }
+
+    .tec-4 {
+      --a: 88deg;
+    }
+
+    /* Two short stats side by side, the long one on its own row. */
+    .datos {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem 1rem;
+    }
+
+    .datos li:last-child {
+      grid-column: 1 / -1;
+    }
+  }
 </style>

@@ -87,6 +87,14 @@
   display: block;
   font: 600 clamp(1.6rem, 4.4vw, 3rem) / 1.1 var(--display);
   letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+/* Narrow phones: "Antes" and "Después" stack, so each value keeps one line. */
+@media (max-width: 400px) {
+  .versus {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .versus p {

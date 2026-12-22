@@ -556,4 +556,35 @@ const filas: Fila[] = [
       flex: none;
     }
   }
+
+  /* Narrow phones: the header wraps, and each row shows the task under the client. */
+  @media (max-width: 420px) {
+    .app-top {
+      flex-wrap: wrap;
+      row-gap: 0.15rem;
+    }
+
+    .fila {
+      height: 3.6rem;
+    }
+
+    .limpia {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: auto auto;
+      align-content: center;
+      row-gap: 0.1rem;
+    }
+
+    .limpia span {
+      grid-row: 2;
+      font-size: 0.8125rem;
+      color: #47606c;
+    }
+
+    .limpia em {
+      grid-column: 2;
+      grid-row: 1 / 3;
+      align-self: center;
+    }
+  }
 </style>
