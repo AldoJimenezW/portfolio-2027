@@ -9,7 +9,7 @@ export interface HeroStat {
 }
 
 export const HERO_STATS: readonly HeroStat[] = [
-  { value: 2, suffix: '+', label: 'años de experiencia' },
-  { value: 2, label: 'casos reales' },
-  { value: 100, label: 'en Lighthouse' },
+  { value: 2, label: 'años de experiencia' },
+  { value: 2, label: 'proyectos reales' },
+  { value: 100, label: 'de 100 en velocidad (Google Lighthouse)' },
 ];

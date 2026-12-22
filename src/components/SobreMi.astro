@@ -7,7 +7,7 @@ import { PORTFOLIO_PDF } from '../lib/site';
 
 /** Each word is its own span so it can light up on scroll (plain text without JS). */
 const frase =
-  'Cada proceso manual le quita horas a tu equipo que podrían ir a vender o atender clientes.';
+  'Busco las tareas que tu equipo repite a mano cada semana y las traspaso a un sistema.';
 
 /** Technologies around the photo. Their angle and ring live in CSS (.tec-1 … .tec-6). */
 const tecnologias = [
@@ -46,17 +46,18 @@ const tecnologias = [
             loading="lazy"
           />
         </div>
-        <ul class="sis-tec" role="list" aria-label="Tecnologías">
+        <ul class="sis-tec" role="list" aria-label="Tecnologías que uso">
           {tecnologias.map((tec, i) => (
             <li class={`tec-${i + 1}`}>{tec}</li>
           ))}
         </ul>
       </div>
       <div class="sobre-tx">
-        <h2 id="h-sobre">Trabajas directo conmigo de principio a fin, sin intermediarios.</h2>
+        <h2 id="h-sobre">Trabajas directamente conmigo de principio a fin, sin intermediarios.</h2>
         <p>
-          Me dedico a la automatización de procesos. Antes de programar, entiendo cómo trabajan hoy;
-          después construyo, pongo en marcha y acompaño.
+          Me dedico a la automatización de procesos. Antes de programar, reviso cómo trabaja hoy tu
+          equipo; después construyo el sistema, lo pongo en marcha y te acompaño. Uso tecnologías
+          estándar, así otro desarrollador también podría mantenerlo.
         </p>
         <ul class="datos" role="list">
           {HERO_STATS.map(({ value, suffix = '', label }) => (
