@@ -33,3 +33,27 @@ for (const viewport of [VIEWPORTS.desktop, VIEWPORTS.mobile]) {
     });
   }
 }
+
+/**
+ * With motion on, scroll effects dim text that is not being read yet (the "Sobre mí"
+ * sentence, inactive process steps). Those dimmed states must still meet contrast.
+ * Runs after the hero load sequence, at the top of the page, as Lighthouse sees it.
+ */
+for (const colorScheme of ['light', 'dark'] as const) {
+  test.describe(`axe with motion @ ${VIEWPORTS.desktop.width}px, ${colorScheme}`, () => {
+    test.use({ viewport: VIEWPORTS.desktop, colorScheme, reducedMotion: 'no-preference' });
+
+    test('home dimmed text keeps contrast', async ({ page }) => {
+      await page.goto('/');
+      await expect(page.locator('html')).toHaveClass(/js-mov/);
+      await page.waitForTimeout(2500); // hero load sequence
+
+      const { violations } = await new AxeBuilder({ page })
+        .withRules(['color-contrast'])
+        .exclude('.hero')
+        .analyze();
+      const targets = violations.flatMap((v) => v.nodes.map((n) => n.target.join(' ')));
+      expect(targets).toEqual([]);
+    });
+  });
+}

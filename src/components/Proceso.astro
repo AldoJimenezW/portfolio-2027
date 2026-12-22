@@ -175,11 +175,24 @@ const steps = [
     display: flex;
     flex-direction: column;
     justify-content: center;
+  }
+
+  .paso > * {
     transition: opacity 0.35s ease;
   }
 
-  :global(.js-mov) .paso:not(.on) {
-    opacity: 0.42;
+  /* Inactive steps dim, but each line keeps WCAG contrast in light and dark:
+     3:1 for the large heading, 4.5:1 for the date and the text. */
+  :global(.js-mov) .paso:not(.on) h3 {
+    opacity: 0.5;
+  }
+
+  :global(.js-mov) .paso:not(.on) .cuando {
+    opacity: 0.76;
+  }
+
+  :global(.js-mov) .paso:not(.on) > p:last-child {
+    opacity: 0.86;
   }
 
   .cuando {

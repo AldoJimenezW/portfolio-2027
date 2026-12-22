@@ -78,12 +78,13 @@ const tecnologias = [
   import { gsap, reducedMotion } from '../scripts/motion';
 
   if (!reducedMotion) {
-    // The sentence lights up word by word.
+    // The sentence lights up word by word. It starts at 0.45, the lowest opacity
+    // that keeps 3:1 contrast on petrol, so unread words stay legible.
     const frase = document.querySelector('[data-frase]');
     if (frase) {
       gsap.fromTo(
         frase.querySelectorAll('span'),
-        { opacity: 0.22 },
+        { opacity: 0.45 },
         {
           opacity: 1,
           stagger: 0.5,
