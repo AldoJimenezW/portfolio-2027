@@ -68,7 +68,7 @@ test.describe('booking link', () => {
     );
     await page.goto('/');
 
-    const link = page.locator('#contacto').getByRole('link', { name: /Elegir un horario/ });
+    const link = page.locator('#contacto').getByRole('link', { name: /Agenda 20 minutos/ });
     await expect(link).toHaveAttribute('href', CALENDAR_URL);
     await expect(link).toHaveAttribute('target', '_blank');
     const rel = (await link.getAttribute('rel'))?.split(/\s+/) ?? [];

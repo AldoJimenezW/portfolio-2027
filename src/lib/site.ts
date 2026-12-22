@@ -6,7 +6,7 @@ export const SITE = {
   name: 'Operación Digital',
   tagline: 'Aplicaciones a medida para pymes',
   description:
-    'Reemplazo procesos manuales de pymes chilenas (planillas, WhatsApp, correos) por aplicaciones simples hechas a la medida.',
+    'Reemplazo procesos manuales de pymes chilenas (planillas, WhatsApp, correos) por aplicaciones a medida. Auditoría de procesos desde 6 UF.',
   locale: 'es_CL',
   /** Home page <title> (≤ 60 characters). Other pages use "<title> · Operación Digital". */
   homeTitle: 'Aldo Jiménez · Aplicaciones a medida para pymes en Chile',
