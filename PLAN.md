@@ -118,7 +118,7 @@ Each section is one component in `src/components/`, based on `design/index.html`
  
 ### 2.7 Contacto (static part)
  
-- [x] Primary actions: "Escríbeme por WhatsApp" (`https://wa.me/56962997159` with a prefilled message) and "Agenda 20 minutos" (calendar link from `src/data/contacto.ts`).
+- [x] Primary actions: "Escríbeme por WhatsApp" (`https://wa.me/56962997159` with a prefilled message) and "Agenda una reunión" (calendar link from `src/data/contacto.ts`).
 - [x] Email link.
 - [x] Short form below ("¿Prefieres escribir?") with only: nombre, correo, proceso. UI only in this step; backend in section 4.
 - [x] Every input has a `<label>`, `autocomplete`, inline error messages linked with `aria-describedby`, and an `aria-live` status area.
@@ -292,7 +292,7 @@ Each section is one component in `src/components/`, based on `design/index.html`
  
 - [x] No `[PENDIENTE` in production. No draft cases published.
 - [x] All links work (add a link checker to CI).
-- [ ] "Agenda 20 minutos" opens the Google Calendar booking page in production.
+- [ ] "Agenda una reunión" opens the Google Calendar booking page in production.
 - [ ] Lighthouse 100/100/100/100 on home and one case (mobile and desktop).
 - [ ] Open Graph preview checked when sharing on WhatsApp and LinkedIn.
 - [ ] Privacy page reviewed.

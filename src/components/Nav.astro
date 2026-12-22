@@ -188,6 +188,7 @@ const { solid = false } = Astro.props;
   }
 
   .nav nav a {
+    white-space: nowrap;
     text-decoration: none;
     font-weight: 500;
     padding: 0.75rem 0;
@@ -207,6 +208,7 @@ const { solid = false } = Astro.props;
   }
 
   .btn-nav {
+    white-space: nowrap;
     min-height: 2.75rem;
     padding: 0.5rem 1.25rem;
     font-size: 1rem;
@@ -266,6 +268,14 @@ const { solid = false } = Astro.props;
     font: 600 2.75rem/1.35 var(--display);
     letter-spacing: -0.03em;
     text-decoration: none;
+  }
+
+  /* Just above the mobile breakpoint the links and the CTA share a tight row. */
+  @media (min-width: 1001px) and (max-width: 1180px) {
+    .nav,
+    .nav nav ul {
+      gap: 1.25rem;
+    }
   }
 
   @media (max-width: 1000px) {

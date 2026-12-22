@@ -34,7 +34,7 @@ export const NAV_LINKS: readonly NavLink[] = [
 ];
 
 /** Main call to action: the 20-minute call, booked on Google Calendar (opens in a new tab). */
-export const CTA = { label: 'Agenda 20 minutos', href: CALENDAR_URL } as const;
+export const CTA = { label: 'Agenda una reunión', href: CALENDAR_URL } as const;
 
 /** Contact channels. */
 export const CONTACT_LINKS: readonly NavLink[] = [
