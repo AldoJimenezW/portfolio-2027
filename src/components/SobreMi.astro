@@ -1,0 +1,269 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../assets/img/aldo.webp';
+import { HERO_STATS } from '../data/hero';
+import { linkRel } from '../lib/links';
+import { PORTFOLIO_PDF } from '../lib/site';
+
+/** Each word is its own span so it can light up on scroll (plain text without JS). */
+const frase =
+  'Cada proceso manual le quita horas a tu equipo que podrían ir a vender o atender clientes.';
+
+/** Technologies around the photo. Their angle and ring live in CSS (.tec-1 … .tec-6). */
+const tecnologias = [
+  'Node.js',
+  'TypeScript',
+  'PostgreSQL',
+  'React',
+  'Kubernetes',
+  'Automatización',
+];
+---
+
+<section class="petro" id="sobre-mi" aria-labelledby="h-sobre">
+  <div class="ancho">
+    <p class="frase" data-frase>
+      {frase.split(' ').map((palabra, i, todas) => (
+        <>
+          <span>{palabra}</span>
+          {i < todas.length - 1 && ' '}
+        </>
+      ))}
+    </p>
+    <div class="sobre">
+      <div class="sistema">
+        <svg class="sis-anillos" viewBox="0 0 600 600" aria-hidden="true">
+          <circle cx="300" cy="300" r="150"></circle>
+          <circle cx="300" cy="300" r="250"></circle>
+        </svg>
+        <div class="sis-foto">
+          <Image
+            src={photo}
+            alt=""
+            format="webp"
+            widths={[240, 480]}
+            sizes="(max-width: 900px) 36vw, 16rem"
+            loading="lazy"
+          />
+        </div>
+        <ul class="sis-tec" role="list" aria-label="Tecnologías">
+          {tecnologias.map((tec, i) => (
+            <li class={`tec-${i + 1}`}>{tec}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="sobre-tx">
+        <h2 id="h-sobre">Trabajas directo conmigo de principio a fin, sin intermediarios.</h2>
+        <p>
+          Me dedico a la automatización de procesos. Antes de programar, entiendo cómo trabajan hoy;
+          después construyo, pongo en marcha y acompaño.
+        </p>
+        <ul class="datos" role="list">
+          {HERO_STATS.map(({ value, suffix = '', label }) => (
+            <li>
+              <b>{`${value}${suffix}`}</b>
+              <span>{label}</span>
+            </li>
+          ))}
+        </ul>
+        <a class="btn btn-line" href={PORTFOLIO_PDF} target="_blank" rel={linkRel(PORTFOLIO_PDF)}>
+          Ver portafolio en PDF
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap, reducedMotion } from '../scripts/motion';
+
+  if (!reducedMotion) {
+    // The sentence lights up word by word.
+    const frase = document.querySelector('[data-frase]');
+    if (frase) {
+      gsap.fromTo(
+        frase.querySelectorAll('span'),
+        { opacity: 0.22 },
+        {
+          opacity: 1,
+          stagger: 0.5,
+          ease: 'none',
+          scrollTrigger: { trigger: frase, start: 'top 80%', end: 'bottom 45%', scrub: true },
+        },
+      );
+    }
+
+    // The technologies orbit with the scroll.
+    gsap.fromTo(
+      '.sis-tec',
+      { '--g': '-38deg' },
+      {
+        '--g': '24deg',
+        ease: 'none',
+        scrollTrigger: { trigger: '.sistema', start: 'top bottom', end: 'bottom top', scrub: 0.8 },
+      },
+    );
+  }
+</script>
+
+<style>
+  .petro {
+    background: var(--petroleo);
+    color: #fff;
+    padding-block: clamp(6rem, 13vw, 12rem) clamp(5rem, 9vw, 8rem);
+    overflow-x: clip;
+  }
+
+  .frase {
+    font: 600 clamp(2.4rem, 6.6vw, 6.5rem) / 1 var(--display);
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .sobre {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: clamp(3rem, 7vw, 7rem);
+    align-items: center;
+    margin-top: clamp(5rem, 11vw, 10rem);
+  }
+
+  .sobre h2 {
+    font-size: clamp(2rem, 3.7vw, 3.5rem);
+  }
+
+  .sobre-tx > p {
+    font-size: 1.1875rem;
+    color: #d9ebf2;
+    margin-block: 1.5rem 2.5rem;
+    max-width: 34rem;
+  }
+
+  .datos {
+    display: flex;
+    gap: clamp(1.5rem, 3vw, 3rem);
+    margin-bottom: 2.5rem;
+  }
+
+  .datos b {
+    display: block;
+    font: 600 clamp(2.4rem, 4vw, 3.75rem) / 1 var(--display);
+    letter-spacing: -0.03em;
+    color: var(--celeste);
+  }
+
+  .datos span {
+    font-size: 1rem;
+    color: #d9ebf2;
+    line-height: 1.3;
+    display: block;
+    margin-top: 0.4rem;
+  }
+
+  .sistema {
+    position: relative;
+    aspect-ratio: 1;
+    width: 100%;
+    max-width: 38rem;
+  }
+
+  .sis-anillos {
+    position: absolute;
+    inset: 0;
+  }
+
+  .sis-anillos circle {
+    fill: none;
+    stroke: #a7d4e480;
+    stroke-width: 1.5;
+  }
+
+  .sis-foto {
+    position: absolute;
+    inset: 35%;
+    border-radius: 50%;
+    background: var(--ecru);
+    overflow: hidden;
+  }
+
+  .sis-foto :global(img) {
+    width: 118%;
+    max-width: none;
+    height: auto;
+    margin: 4% 0 0 -8%;
+  }
+
+  .sis-tec {
+    position: absolute;
+    inset: 0;
+    --g: 0deg;
+  }
+
+  .sis-tec li {
+    position: absolute;
+    left: calc(50% + cos(var(--a) + var(--g)) * var(--r));
+    top: calc(50% + sin(var(--a) + var(--g)) * var(--r));
+    translate: -50% -50%;
+    background: #fff;
+    color: var(--abismo);
+    font-weight: 600;
+    padding: 0.6rem 1.1rem;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+
+  /* Angle and ring (outer 41.67% / inner 25%) of each technology. */
+  .tec-1 {
+    --a: -62deg;
+    --r: 41.67%;
+  }
+
+  .tec-2 {
+    --a: -8deg;
+    --r: 25%;
+  }
+
+  .tec-3 {
+    --a: 38deg;
+    --r: 41.67%;
+  }
+
+  .tec-4 {
+    --a: 112deg;
+    --r: 25%;
+  }
+
+  .tec-5 {
+    --a: 152deg;
+    --r: 41.67%;
+  }
+
+  .tec-6 {
+    --a: 218deg;
+    --r: 41.67%;
+  }
+
+  .sis-tec li:nth-child(even) {
+    background: var(--celeste);
+  }
+
+  .sis-tec li:nth-child(4) {
+    background: var(--ecru-claro);
+  }
+
+  @media (max-width: 900px) {
+    .sobre {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sistema {
+      margin-inline: auto;
+      width: calc(100% - 2.5rem);
+    }
+
+    .sis-tec li {
+      font-size: 0.9375rem;
+      padding: 0.45rem 0.8rem;
+    }
+  }
+</style>

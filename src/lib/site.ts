@@ -44,8 +44,6 @@ export const CONTACT_LINKS: readonly NavLink[] = [
   { label: 'GitHub', href: GITHUB_URL },
 ];
 
-/**
- * Portfolio PDF in public/. `null` until the file exists: the page then shows a
- * [PENDIENTE] placeholder instead of a broken download link.
- */
-export const PORTFOLIO_PDF: string | null = '/portafolio-aldo-jimenez-wiehoff.pdf';
+/** Portfolio PDF, hosted on Google Drive. Opens in a new tab (never downloaded). */
+export const PORTFOLIO_PDF =
+  'https://drive.google.com/file/d/1CUH9KBsn7ekc-e1xpad8p7qROYZlfWk2/view?usp=sharing';

@@ -1,330 +1,289 @@
 ---
-import { Picture } from 'astro:assets';
-import photo from '../assets/img/aldo-jimenez-wiehoff.webp';
-import { HERO_STATS } from '../data/hero';
+import { Image } from 'astro:assets';
+import photo from '../assets/img/aldo.webp';
+import { CALENDAR_URL } from '../data/contacto';
+import { linkRel } from '../lib/links';
 ---
 
-<section class="hero" id="inicio" aria-labelledby="hero-title">
-  <div class="wrap hero-inner">
-    <div class="hero-copy">
-      <h1 id="hero-title" class="load">
-        Convierto procesos manuales en aplicaciones simples para pymes.
-      </h1>
-      <p class="lead load">
-        Soy Aldo Jiménez, Ingeniero Civil Informático de la Universidad Adolfo Ibáñez. Hago
-        desarrollo de aplicaciones web en Chile para reemplazar el Excel, los WhatsApp y los correos
-        que hoy frenan la operación de tu equipo.
-      </p>
-      <div class="cta-row load">
-        <a class="btn btn-primary" href="#contacto">
-          Agenda una auditoría
-        </a>
-        <a class="btn btn-ghost" href="#sobre-mi">
-          Conoce mi trabajo
-        </a>
-      </div>
-      <ul class="stats load" role="list">
-        {HERO_STATS.map(({ value, suffix = '', label }) => (
-          <li>
-            <strong>
-              <span aria-hidden="true" data-count={value} data-suffix={suffix}>
-                {`${value}${suffix}`}
-              </span>
-              <span class="visually-hidden">{`${value}${suffix}`}</span>
-            </strong>
-            <span class="stat-label">{label}</span>
-          </li>
-        ))}
-      </ul>
+<section class="hero" id="inicio" aria-labelledby="h-inicio">
+  <div class="hero-copy">
+    <h1 id="h-inicio">Convierto procesos manuales en aplicaciones simples para pymes.</h1>
+    <p>
+      Soy Aldo Jiménez, Ingeniero Civil Informático de la Universidad Adolfo Ibáñez. Hago desarrollo
+      de aplicaciones web en Chile para reemplazar el Excel, los WhatsApp y los correos que hoy
+      frenan la operación de tu equipo.
+    </p>
+    <div class="ctas">
+      <a class="btn btn-sky" href={CALENDAR_URL} target="_blank" rel={linkRel(CALENDAR_URL)}>
+        Agenda 20 minutos
+      </a>
+      <a class="btn btn-line" href="#que-hago">
+        Mira cómo funciona
+      </a>
     </div>
-
-    <div class="portrait">
-      <span class="ring" aria-hidden="true"></span>
-      <span class="orb orb-sky" aria-hidden="true"></span>
-      <div class="photo">
-        <Picture
-          src={photo}
-          alt="Aldo Jiménez Wiehoff, Ingeniero Civil Informático"
-          formats={['avif', 'webp']}
-          fallbackFormat="jpg"
-          width={420}
-          height={420}
-          widths={[260, 320, 420, 520, 640, 800]}
-          sizes="(max-width: 640px) 252px, (max-width: 1000px) 320px, 420px"
-          loading="eager"
-          fetchpriority="high"
-        />
+  </div>
+  <div class="retrato">
+    <svg class="orbitas" viewBox="0 0 1000 1000" aria-hidden="true">
+      <g class="giro g1">
+        <circle cx="500" cy="500" r="430"></circle>
+        <circle class="sat ecru" cx="804" cy="196" r="30"></circle>
+      </g>
+      <g class="giro g2">
+        <circle cx="500" cy="500" r="494"></circle>
+        <circle class="sat sky" cx="58" cy="721" r="16"></circle>
+      </g>
+    </svg>
+    <div class="disco"></div>
+    <div class="persona">
+      <Image
+        src={photo}
+        alt="Aldo Jiménez Wiehoff, Ingeniero Civil Informático"
+        format="webp"
+        widths={[400, 600, 800]}
+        sizes="(max-width: 900px) min(100vw, 36rem), 50vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="frags" aria-hidden="true">
+      <div class="frag f1" data-d="26">
+        <span class="celda">
+          <i>Contrato</i>
+          <i class="mal">#REF!</i>
+          <i>pendiente</i>
+        </span>
       </div>
-      <span class="orb orb-ecru" aria-hidden="true"></span>
+      <div class="frag f2" data-d="-34">
+        <span class="burbuja">¿Cuál es la nueva?</span>
+      </div>
+      <div class="frag f3" data-d="20">
+        <span class="archivo">
+          <svg viewBox="0 0 20 24" aria-hidden="true">
+            <path d="M2 1h11l5 5v17H2z" fill="#1F7A4D"></path>
+            <path d="M6 11h8M6 15h8M10 9v9" stroke="#fff" stroke-width="1.4"></path>
+          </svg>
+          cotizaciones_FINAL_v3 (2).xlsx
+        </span>
+      </div>
+      <div class="frag f4" data-d="-22">
+        <span class="celda">
+          <i>Renovación</i>
+          <i class="duda">??</i>
+        </span>
+      </div>
     </div>
   </div>
 </section>
 
 <script>
-  // Counters: the real value is in the HTML (and in a visually hidden copy for screen
-  // readers). With motion allowed, count up from 0 once the stats have faded in.
-  const DURATION = 1400;
-  const START_DELAY = 450;
+  import { gsap, isWide, reducedMotion } from '../scripts/motion';
 
-  const counters = document.querySelectorAll<HTMLElement>('.hero [data-count]');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reducedMotion) {
+    // Load sequence: the disc grows, the photo rises, the orbits turn into place.
+    gsap
+      .timeline({ defaults: { ease: 'expo.out', duration: 1.3 } })
+      .from('.disco', { scale: 0.55 }, 0)
+      .from('.persona img', { yPercent: 14 }, 0.05)
+      .from('.g1', { rotation: -110, duration: 2 }, 0)
+      .from('.g2', { rotation: 90, duration: 2 }, 0)
+      .from('.frag', { scale: 0.4, autoAlpha: 0, duration: 0.9, stagger: 0.09 }, 0.45);
 
-  if (!reduceMotion) {
-    counters.forEach((el) => {
-      const target = Number(el.dataset.count);
-      const suffix = el.dataset.suffix ?? '';
-      el.textContent = `0${suffix}`;
+    // Scrolling away turns the orbits and scatters the fragments.
+    gsap
+      .timeline({
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.5 },
+      })
+      .to('.orbitas', { rotation: 70, ease: 'none' }, 0)
+      .to(
+        '.frag>span',
+        {
+          y: (i: number) => (isWide() ? [-160, -220, 120, 160] : [-60, 30, 20, 0])[i] ?? 0,
+          rotation: (i: number) => [-14, 18, 10, -20][i] ?? 0,
+          ease: 'none',
+        },
+        0,
+      );
 
-      window.setTimeout(() => {
-        const start = performance.now();
-        const step = (now: number) => {
-          const progress = Math.min(1, (now - start) / DURATION);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          el.textContent = `${Math.round(target * eased)}${suffix}`;
-          if (progress < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-      }, START_DELAY);
-    });
+    // Fragments follow the pointer a little, each at its own depth.
+    if (window.matchMedia('(pointer: fine)').matches) {
+      const frags = [...document.querySelectorAll<HTMLElement>('.frag')].map((frag) => ({
+        depth: Number(frag.dataset.d),
+        x: gsap.quickTo(frag, 'x', { duration: 0.9, ease: 'power3' }),
+        y: gsap.quickTo(frag, 'y', { duration: 0.9, ease: 'power3' }),
+      }));
+      document.querySelector('.hero')?.addEventListener('pointermove', (event) => {
+        const { clientX, clientY } = event as PointerEvent;
+        const px = clientX / window.innerWidth - 0.5;
+        const py = clientY / window.innerHeight - 0.5;
+        frags.forEach((frag) => {
+          frag.x(px * frag.depth);
+          frag.y(py * frag.depth);
+        });
+      });
+    }
   }
 </script>
 
 <style>
   .hero {
-    display: flex;
-    align-items: center;
-    min-height: 100svh;
-    padding: 120px 0 72px;
-    overflow: hidden;
-    background: var(--ecru-light);
-  }
-
-  .hero-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: var(--layout-gap);
-    align-items: center;
-    width: 100%;
-  }
-
-  /* ---- Copy ---- */
-
-  h1 {
-    margin-bottom: var(--space-5);
-  }
-
-  .lead {
-    max-width: var(--measure);
-    margin-bottom: 36px;
-    font-size: var(--text-md);
-    color: var(--muted);
-  }
-
-  .cta-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-    margin-bottom: 44px;
-  }
-
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    border-block: 1px solid color-mix(in srgb, var(--ecru) 55%, transparent);
-  }
-
-  .stats li {
-    padding: 22px 0;
-  }
-
-  .stats li + li {
-    padding-left: var(--space-5);
-    border-left: 1px solid color-mix(in srgb, var(--ecru) 55%, transparent);
-  }
-
-  .stats strong {
-    display: block;
-    font-family: var(--font-serif);
-    font-size: clamp(2rem, 3.4vw, 2.6rem);
-    font-weight: var(--weight-semibold);
-    font-variant-numeric: tabular-nums;
-    line-height: 1.1;
-    color: var(--accent);
-  }
-
-  .stat-label {
-    font-size: var(--text-sm);
-    color: var(--muted);
-  }
-
-  /* ---- Portrait with orbits ---- */
-
-  .portrait {
     position: relative;
-    justify-self: end;
-    width: 100%;
-    max-width: 500px;
-    aspect-ratio: 1;
+    background: var(--petroleo);
+    color: #fff;
+    min-height: 100svh;
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1rem, 3vw, 4rem);
+    padding: 6rem var(--lado) 3rem;
+    overflow: clip;
   }
 
-  .ring {
+  .hero-copy {
+    position: relative;
+    z-index: 3;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.7rem, min(5.9vw, 10.4svh), 6.5rem);
+    line-height: 0.97;
+    letter-spacing: -0.035em;
+  }
+
+  .hero p {
+    font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+    color: #d9ebf2;
+    max-width: 35rem;
+    margin-block: 1.75rem 2.25rem;
+  }
+
+  .retrato {
+    position: relative;
+    aspect-ratio: 1;
+    width: min(100%, 80svh);
+    justify-self: center;
+  }
+
+  .orbitas {
+    position: absolute;
+    inset: -9%;
+    width: 118%;
+    overflow: visible;
+  }
+
+  .orbitas circle {
+    fill: none;
+    stroke: #a7d4e466;
+    stroke-width: 1.5;
+  }
+
+  .orbitas .sat {
+    stroke: none;
+  }
+
+  .orbitas .ecru {
+    fill: var(--ecru);
+  }
+
+  .orbitas .sky {
+    fill: var(--celeste);
+  }
+
+  .giro {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+  }
+
+  .disco {
     position: absolute;
     inset: 0;
-    border: 1px solid color-mix(in srgb, var(--petrol) 35%, transparent);
-    border-radius: var(--radius-round);
-    animation: spin 40s linear infinite;
+    border-radius: 50%;
+    background: var(--celeste);
   }
 
-  .ring::after {
-    content: '';
+  .persona {
     position: absolute;
-    top: 12%;
-    left: 12%;
-    width: 18px;
-    height: 18px;
-    border-radius: var(--radius-round);
-    background: var(--ecru);
+    inset: -14% 0 0;
+    border-radius: 0 0 50vw 50vw;
+    overflow: hidden;
   }
 
-  .orb {
+  .persona :global(img) {
     position: absolute;
-    aspect-ratio: 1;
-    border-radius: var(--radius-round);
+    bottom: -1px;
+    left: 50%;
+    width: 112%;
+    max-width: none;
+    height: auto;
+    transform: translateX(-46%);
+  }
+
+  .frag {
+    position: absolute;
     will-change: transform;
   }
 
-  .orb-sky {
-    bottom: -2%;
-    left: -6%;
-    width: 42%;
-    background: var(--sky);
-    animation: drift-a 22s ease-in-out infinite;
+  .frag > span {
+    box-shadow: 0 14px 30px -10px #04293a80;
   }
 
-  .orb-ecru {
-    z-index: 2;
-    top: 4%;
-    right: 6%;
-    width: 13%;
-    background: var(--ecru);
-    animation: drift-b 14s ease-in-out infinite;
+  .f1 {
+    left: -12%;
+    top: 19%;
+    rotate: -6deg;
   }
 
-  /* The photo is the LCP element: no opacity animation on it. */
-  .photo {
-    position: absolute;
-    z-index: 1;
-    inset: 8%;
-    overflow: hidden;
-    border-radius: var(--radius-round);
-    background: #e9ecec;
-    box-shadow: 0 30px 60px -30px rgb(4 40 56 / 55%);
+  .f2 {
+    right: -6%;
+    top: 12%;
+    rotate: 4deg;
   }
 
-  .photo :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 30%;
+  .f3 {
+    left: -9%;
+    bottom: 13%;
+    rotate: 3deg;
   }
 
-  /* ---- Load sequence (pure CSS, so the copy is visible without JS too) ---- */
-
-  .load {
-    animation: rise var(--duration-reveal) var(--ease) both;
+  .f4 {
+    right: -3%;
+    bottom: 27%;
+    rotate: -9deg;
   }
 
-  h1 {
-    animation-delay: 0s;
-  }
-
-  .lead {
-    animation-delay: 0.16s;
-  }
-
-  .cta-row {
-    animation-delay: 0.24s;
-  }
-
-  .stats {
-    animation-delay: 0.32s;
-  }
-
-  .ring,
-  .orb-sky,
-  .orb-ecru {
-    scale: 1;
-    transition: scale 1s var(--ease);
-  }
-
-  @starting-style {
-    .ring,
-    .orb-sky,
-    .orb-ecru {
-      scale: 0.9;
-    }
-  }
-
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(16px);
-    }
-  }
-
-  @keyframes spin {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-
-  @keyframes drift-a {
-    50% {
-      transform: translate(-10px, 12px) scale(1.015);
-    }
-  }
-
-  @keyframes drift-b {
-    50% {
-      transform: translate(-14px, 18px);
-    }
-  }
-
-  /* ---- Responsive ---- */
-
-  @media (max-width: 1000px) {
+  @media (max-width: 900px) {
     .hero {
-      min-height: auto;
-      padding-top: 110px;
-    }
-
-    .hero-inner {
       grid-template-columns: minmax(0, 1fr);
+      padding-top: 6.25rem;
+      padding-bottom: 0;
+      gap: 3.75rem;
     }
 
-    .portrait {
-      order: -1;
-      justify-self: center;
-      max-width: 380px;
-    }
-  }
-
-  @media (max-width: 640px) {
-    .portrait {
-      max-width: 300px;
+    .hero h1 {
+      font-size: clamp(2.6rem, 11.4vw, 5rem);
     }
 
-    .cta-row .btn {
-      flex: 1 1 100%;
-      justify-content: center;
+    .retrato {
+      width: min(100%, 32rem);
+      margin-bottom: -12%;
     }
 
-    .stats li + li {
-      padding-left: var(--space-3);
+    .f1 {
+      left: -2%;
+      top: -3%;
     }
 
-    .stats strong {
-      font-size: 1.7rem;
+    .f2 {
+      right: -1%;
+      top: 69%;
+    }
+
+    .f3 {
+      left: -1%;
+      bottom: 15%;
+    }
+
+    .f4 {
+      display: none;
     }
   }
 </style>

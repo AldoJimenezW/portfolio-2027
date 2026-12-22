@@ -1,6 +1,6 @@
 /**
- * Hero stats. Update `casos` when you publish the demos
- * (e.g. { value: 5, label: 'casos y demos' }).
+ * Stats shown in "Sobre mí" (the file keeps its old name). Update `casos` when you publish
+ * the demos (e.g. { value: 5, label: 'casos y demos' }).
  */
 export interface HeroStat {
   value: number;

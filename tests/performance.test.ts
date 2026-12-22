@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { htmlFiles } from './dist';
 
-/** JavaScript budget from PLAN.md: under 30 KB gzipped on the home page. */
-const JS_BUDGET_GZIP = 30 * 1024;
+/**
+ * JavaScript budget: under 60 KB gzipped on the home page. Raised from 30 KB for the
+ * redesign (approved by Aldo on 2026-12-22): GSAP + ScrollTrigger alone are about 45 KB.
+ */
+const JS_BUDGET_GZIP = 60 * 1024;
 
 const scripts = import.meta.glob<string>('../dist/**/*.js', {
   query: '?raw',
@@ -33,7 +36,7 @@ function pageScripts(html: string): string[] {
 }
 
 describe.skipIf(htmlFiles.length === 0)('performance budget (built HTML)', () => {
-  it('ships less than 30 KB of gzipped JavaScript on the home page', async () => {
+  it('ships less than 60 KB of gzipped JavaScript on the home page', async () => {
     const home = htmlFiles.find(({ file }) => file === 'index.html')?.html ?? '';
     const srcs = pageScripts(home);
     expect(srcs.length).toBeGreaterThan(0);

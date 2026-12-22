@@ -1,112 +1,559 @@
 ---
-import { PORTFOLIO_PDF } from '../lib/site';
-import BeforeAfterDemo from './BeforeAfterDemo.astro';
+/**
+ * "Qué hago": a messy spreadsheet and chat turn into an app as you scroll.
+ * All data here is fictitious (said on screen). Without JavaScript, and with reduced motion
+ * until the visitor presses "Antes", it shows the finished app.
+ */
+interface Fila {
+  cliente: string;
+  tarea: string;
+  estado: { texto: string; clase: 'ok' | 'go' | 'nu' };
+  /** The same row as a broken spreadsheet row. */
+  sucia: { texto: string; clase?: 'mal' | 'duda' }[];
+  /** Where the dirty row starts: x and y as a share of the table / viewport, rotation in deg. */
+  desde: { x: number; y: number; r: number };
+}
 
-const tech = ['Node.js', 'TypeScript', 'PostgreSQL', 'React', 'Kubernetes', 'Automatización'];
+const filas: Fila[] = [
+  {
+    cliente: 'Constructora Andes',
+    tarea: 'Cotización de equipos',
+    estado: { texto: 'Aprobada', clase: 'ok' },
+    sucia: [
+      { texto: 'Constructora Andes' },
+      { texto: 'Cotización' },
+      { texto: 'UF 48' },
+      { texto: '¿aprobada?' },
+    ],
+    desde: { x: -0.13, y: -0.2, r: -7 },
+  },
+  {
+    cliente: 'Logística Sur',
+    tarea: 'Contrato de servicio',
+    estado: { texto: 'En revisión', clase: 'go' },
+    sucia: [
+      { texto: 'Logística Sur' },
+      { texto: 'Contrato' },
+      { texto: '#REF!', clase: 'mal' },
+      { texto: 'pendiente' },
+    ],
+    desde: { x: 0.12, y: -0.09, r: 5 },
+  },
+  {
+    cliente: 'Estudio Rojas',
+    tarea: 'Factura 1042',
+    estado: { texto: 'En revisión', clase: 'go' },
+    sucia: [
+      { texto: 'Estudio Rojas' },
+      { texto: 'Factura 1042' },
+      { texto: 'UF 12' },
+      { texto: 'ver WhatsApp' },
+    ],
+    desde: { x: -0.07, y: 0.1, r: 9 },
+  },
+  {
+    cliente: 'Clínica Central',
+    tarea: 'Renovación anual',
+    estado: { texto: 'Nueva', clase: 'nu' },
+    sucia: [
+      { texto: 'Clínica Central' },
+      { texto: 'Renovación' },
+      { texto: '??', clase: 'duda' },
+      { texto: '' },
+    ],
+    desde: { x: 0.1, y: 0.2, r: -4 },
+  },
+];
 ---
 
-<section class="section" id="sobre-mi" aria-labelledby="que-hago-title">
-  <div class="wrap what">
-    <div class="what-copy">
-      <h2 id="que-hago-title">Qué hago</h2>
-      <p class="lead">
-        Me dedico a la automatización de procesos: tomo un proceso lento y manual y lo convierto en
-        un sistema simple que el equipo realmente usa. Antes de programar, entiendo cómo trabajan
-        hoy; después construyo, pongo en marcha y acompaño.
-      </p>
-      <p class="note">
-        Trabajas directo conmigo de principio a fin, sin intermediarios. En el ejemplo puedes
-        cambiar entre Antes y Después para ver el tipo de cambio que hago.
-      </p>
-      <ul class="tech" role="list" aria-label="Tecnologías">
-        {tech.map((item) => (
-          <li>{item}</li>
-        ))}
-      </ul>
-      {PORTFOLIO_PDF ? (
-        <a class="btn btn-ghost" href={PORTFOLIO_PDF} download>
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M12 4v12M6 10l6 6 6-6M4 20h16" />
-          </svg>
-          Descargar portafolio PDF
-        </a>
-      ) : (
-        <p class="pending">[PENDIENTE: portafolio PDF]</p>
-      )}
+<section class="escena" id="que-hago" aria-labelledby="h-que">
+  <div class="escena-fija">
+    <div class="escena-color" aria-hidden="true"></div>
+    <div class="escena-in">
+      <div class="escena-copy">
+        <h2 id="h-que">
+          Tomo un proceso lento y manual y lo convierto en un sistema simple que el equipo realmente
+          usa.
+        </h2>
+        <div class="switch" role="group" aria-label="Ver antes o después">
+          <span class="switch-pill" aria-hidden="true"></span>
+          <button type="button" data-ver="antes" aria-pressed="false">
+            Antes
+          </button>
+          <button type="button" data-ver="despues" aria-pressed="true">
+            Después
+          </button>
+        </div>
+        <p class="nota">
+          Ejemplo con datos ficticios: las solicitudes de una empresa de servicios.
+        </p>
+      </div>
+      <figure class="mesa">
+        <figcaption class="vh">
+          Solicitudes de una empresa de servicios manejadas en una planilla con errores y por
+          WhatsApp, convertidas en una aplicación.
+        </figcaption>
+        <div class="app">
+          <div class="app-fondo" aria-hidden="true"></div>
+          <div class="app-top">
+            <h3>Solicitudes de hoy</h3>
+            <p>Actualizado hace 1 min</p>
+          </div>
+          <ul class="filas" role="list">
+            {filas.map((fila) => (
+              <li class="fila" data-x={fila.desde.x} data-y={fila.desde.y} data-r={fila.desde.r}>
+                <div class="limpia">
+                  <b>{fila.cliente}</b>
+                  <span>{fila.tarea}</span>
+                  <em class={fila.estado.clase}>{fila.estado.texto}</em>
+                </div>
+                <div class="sucia" aria-hidden="true">
+                  {fila.sucia.map((celda) => (
+                    <i class={celda.clase}>{celda.texto}</i>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p class="aviso">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 3 2 20h20zM12 10v4M12 17v.01"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </svg>
+            <span>La factura 1042 vence mañana. Se avisó a finanzas.</span>
+          </p>
+        </div>
+        <div class="ruido" aria-hidden="true">
+          <span class="burbuja r1">¿Quién aprobó la cotización?</span>
+          <span class="burbuja r2">Revisa la planilla nueva, no la de ayer</span>
+          <span class="burbuja r3">¿Cuál es la nueva? 😅</span>
+          <span class="celda r4">
+            <i>Constructora Andes</i>
+            <i>UF 48</i>
+            <i class="mal">duplicado</i>
+          </span>
+        </div>
+      </figure>
     </div>
-
-    <BeforeAfterDemo />
   </div>
 </section>
 
+<script>
+  import { gsap, isWide, reducedMotion, ScrollTrigger } from '../scripts/motion';
+
+  const before = document.querySelector<HTMLButtonElement>('.escena [data-ver="antes"]');
+  const after = document.querySelector<HTMLButtonElement>('.escena [data-ver="despues"]');
+  const mesa = document.querySelector<HTMLElement>('.mesa');
+
+  if (before && after && mesa) {
+    const mark = (isAfter: boolean) => {
+      before.setAttribute('aria-pressed', String(!isAfter));
+      after.setAttribute('aria-pressed', String(isAfter));
+    };
+
+    // Each dirty row travels to its place in the app and turns clean.
+    gsap.set('.ruido>*', { opacity: 1 });
+    const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.inOut' } });
+    tl.fromTo('.escena-color', { opacity: 1 }, { opacity: 0, duration: 1, ease: 'none' }, 0.25)
+      .fromTo(
+        '.app-fondo',
+        { opacity: 0, scale: 0.9 },
+        { opacity: 1, scale: 1, duration: 0.6 },
+        0.45,
+      )
+      .to('.ruido>*', { opacity: 0, scale: 0.7, duration: 0.35, stagger: 0.07 }, 0.15);
+    document.querySelectorAll<HTMLElement>('.fila').forEach((fila, i) => {
+      const at = 0.25 + i * 0.12;
+      tl.fromTo(
+        fila,
+        {
+          x: () => Number(fila.dataset.x) * mesa.offsetWidth,
+          y: () => Number(fila.dataset.y) * window.innerHeight * (isWide() ? 0.8 : 0.45),
+          rotation: Number(fila.dataset.r),
+        },
+        { x: 0, y: 0, rotation: 0, duration: 0.75 },
+        at,
+      )
+        .fromTo(
+          fila.querySelector('.limpia'),
+          { opacity: 0 },
+          { opacity: 1, duration: 0.2, ease: 'none' },
+          at + 0.5,
+        )
+        .fromTo(
+          fila.querySelector('.sucia'),
+          { opacity: 1 },
+          { opacity: 0, duration: 0.2, ease: 'none' },
+          at + 0.58,
+        );
+    });
+    tl.fromTo('.app-top', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3 }, 1.05)
+      .fromTo(
+        '.aviso',
+        { opacity: 0, y: 24, scale: 0.95 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: 'power3.out' },
+        1.5,
+      )
+      .to({}, { duration: 0.35 });
+
+    if (reducedMotion) {
+      // No movement: the buttons jump straight between the two states.
+      tl.progress(1);
+      before.addEventListener('click', () => {
+        tl.progress(0);
+        mark(false);
+      });
+      after.addEventListener('click', () => {
+        tl.progress(1);
+        mark(true);
+      });
+    } else {
+      // The scene is pinned while you scroll through it; the buttons scroll to either end.
+      const st = ScrollTrigger.create({
+        trigger: '.escena',
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: 0.6,
+        animation: tl,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => mark(self.progress > 0.5),
+      });
+      mark(false);
+      before.addEventListener('click', () =>
+        window.scrollTo({ top: st.start + 2, behavior: 'smooth' }),
+      );
+      after.addEventListener('click', () =>
+        window.scrollTo({ top: st.end - 2, behavior: 'smooth' }),
+      );
+    }
+  }
+</script>
+
 <style>
-  .what {
+  .escena {
+    position: relative;
+    background: var(--celeste);
+    color: var(--abismo);
+  }
+
+  :global(.js-mov) .escena {
+    height: 300svh;
+  }
+
+  .escena-fija {
+    position: relative;
+    min-height: 100svh;
     display: grid;
-    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-    gap: var(--layout-gap);
+    align-items: center;
+    overflow: clip;
+  }
+
+  :global(.js-mov) .escena-fija {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+
+  .escena-color {
+    position: absolute;
+    inset: 0;
+    background: var(--ecru);
+    opacity: 0;
+  }
+
+  .escena-in {
+    position: relative;
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding: 5rem var(--lado) 2rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 5vw, 6rem);
     align-items: center;
   }
 
-  .what :global(.demo-figure) {
+  .escena h2 {
+    font-size: clamp(1.9rem, min(3.5vw, 6.4svh), 3.6rem);
+    line-height: 1.04;
+  }
+
+  .switch {
+    position: relative;
+    display: inline-grid;
+    grid-template-columns: 1fr 1fr;
+    margin-block: 2rem 1rem;
+    border: 1.5px solid var(--abismo);
+    border-radius: 99px;
+    padding: 4px;
+  }
+
+  .switch button {
+    position: relative;
+    border: 0;
+    background: none;
+    min-height: 2.875rem;
+    padding: 0 1.6rem;
+    font-weight: 600;
+    color: var(--abismo);
+    border-radius: 99px;
+    transition: color 0.2s ease;
+  }
+
+  .switch button[aria-pressed='true'] {
+    color: #fff;
+  }
+
+  .switch-pill {
+    position: absolute;
+    inset: 4px 50% 4px 4px;
+    background: var(--abismo);
+    border-radius: 99px;
+    transition: transform 0.35s var(--sale);
+  }
+
+  .switch:has([data-ver='despues'][aria-pressed='true']) .switch-pill {
+    transform: translateX(100%);
+  }
+
+  .nota {
+    font-size: 1rem;
+  }
+
+  .mesa {
+    position: relative;
+  }
+
+  .app {
+    position: relative;
+    padding: clamp(1rem, 2.2vw, 1.875rem);
+    color: #0a2b3a;
+    max-width: 43rem;
+    margin-inline: auto;
+  }
+
+  .app-fondo {
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    border-radius: 1.5rem;
+    box-shadow: 0 40px 70px -30px #04293a73;
+  }
+
+  .app-top {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.25rem 0.25rem 1.25rem;
+  }
+
+  .app-top p {
+    white-space: nowrap;
+    color: #47606c;
+    font-size: 0.9375rem;
+  }
+
+  .app-top h3 {
+    font-size: clamp(1.4rem, 2.2vw, 2rem);
+  }
+
+  .filas {
+    position: relative;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .fila {
+    position: relative;
+    height: clamp(3.4rem, 8svh, 4.5rem);
+    will-change: transform;
+  }
+
+  .limpia,
+  .sucia {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    align-items: center;
+  }
+
+  .limpia {
+    grid-template-columns: 1.1fr 1fr 7rem;
+    gap: 0.75rem;
+    padding-inline: 1.1rem;
+    background: #eef6f9;
+    border-radius: 0.875rem;
+  }
+
+  .limpia em {
     justify-self: end;
   }
 
-  h2 {
-    margin-bottom: 20px;
+  .sucia {
+    grid-template-columns: 1.3fr 1.1fr 0.7fr 1.2fr;
+    background: #fff;
+    border: 1px solid #8fa3ac;
+    box-shadow: 0 16px 26px -16px #04293a99;
+    font-size: 1rem;
+    opacity: 0;
   }
 
-  .lead {
-    max-width: var(--measure);
-    font-size: var(--text-md);
-  }
-
-  .note {
-    max-width: var(--measure);
-    margin: var(--space-4) 0 28px;
-    color: var(--muted);
-  }
-
-  .tech {
+  .sucia i {
+    height: 100%;
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    margin-bottom: var(--space-6);
+    align-items: center;
+    padding-inline: 0.8rem;
+    overflow: hidden;
   }
 
-  .tech li {
-    padding: 6px 12px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-pill);
-    font-size: 0.82rem;
-    color: var(--muted);
+  .sucia i + i {
+    border-left: 1px solid #aebfc6;
   }
 
-  .btn svg {
-    width: 18px;
-    height: 18px;
+  .aviso {
+    position: relative;
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    margin-top: 0.75rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 0.875rem;
+    background: #ffe3da;
+    color: #5a1c0a;
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 1.35;
   }
 
-  .pending {
-    font-weight: var(--weight-semibold);
-    color: var(--ecru-dark);
+  .aviso svg {
+    width: 1.4rem;
+    flex: none;
   }
 
-  @media (max-width: 1000px) {
-    .what {
-      grid-template-columns: minmax(0, 1fr);
+  .ruido > * {
+    position: absolute;
+    box-shadow: 0 14px 26px -12px #04293a80;
+    opacity: 0;
+  }
+
+  .r1 {
+    left: 26%;
+    top: -19%;
+    rotate: -3deg;
+  }
+
+  .r2 {
+    right: -2%;
+    top: 36%;
+    rotate: 4deg;
+  }
+
+  .r3 {
+    left: 2%;
+    bottom: 3%;
+    rotate: -5deg;
+  }
+
+  .r4 {
+    right: 3%;
+    bottom: -6%;
+    rotate: 6deg;
+  }
+
+  @media (max-width: 900px) {
+    .r1 {
+      left: 30%;
+      top: -9%;
     }
 
-    .what :global(.demo-figure) {
-      justify-self: center;
-      max-width: 520px;
+    .r4 {
+      bottom: -12%;
+    }
+
+    .escena-in {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.75rem;
+      padding-block: 4.75rem 1.25rem;
+    }
+
+    .escena h2 {
+      font-size: clamp(1.55rem, min(6.6vw, 4.2svh), 2.75rem);
+    }
+
+    .switch {
+      margin-block: 1.1rem 0.6rem;
+    }
+
+    .nota {
+      font-size: 0.9375rem;
+    }
+
+    .app {
+      padding: 0.875rem;
+    }
+
+    .app-top {
+      padding-bottom: 0.75rem;
+    }
+
+    .fila {
+      height: 3.25rem;
+    }
+
+    .limpia {
+      grid-template-columns: 1.05fr 1fr auto;
+      gap: 0.4rem;
+      padding-inline: 0.7rem;
+      font-size: 0.9rem;
+      line-height: 1.15;
+    }
+
+    .limpia em {
+      font-size: 0.8125rem;
+      padding: 0.25rem 0.5rem;
+    }
+
+    .sucia {
+      font-size: 0.8125rem;
+      line-height: 1.15;
+    }
+
+    .sucia i {
+      padding-inline: 0.4rem;
+    }
+
+    .aviso {
+      font-size: 0.9rem;
+      padding: 0.65rem 0.8rem;
+    }
+
+    .ruido .burbuja {
+      font-size: 0.875rem;
+      padding: 0.5rem 0.75rem;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .app-top {
+      gap: 0.5rem;
+    }
+
+    .app-top h3 {
+      font-size: 1.2rem;
+      white-space: nowrap;
+    }
+
+    .app-top p {
+      font-size: 0.8125rem;
+      flex: none;
     }
   }
 </style>

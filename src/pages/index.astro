@@ -1,6 +1,6 @@
 ---
 import { getImage } from 'astro:assets';
-import photo from '../assets/img/aldo-jimenez-wiehoff.webp';
+import photo from '../assets/img/aldo.webp';
 import JsonLd from '../components/JsonLd.astro';
 import Casos from '../components/Casos.astro';
 import Contacto from '../components/Contacto.astro';
@@ -9,12 +9,13 @@ import Hero from '../components/Hero.astro';
 import Proceso from '../components/Proceso.astro';
 import QueHago from '../components/QueHago.astro';
 import Servicios from '../components/Servicios.astro';
-import StatementBand from '../components/StatementBand.astro';
+import SobreMi from '../components/SobreMi.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { homeLd } from '../lib/structured-data';
 
 const site = Astro.site ?? new URL(Astro.url.origin);
-const portrait = await getImage({ src: photo, format: 'jpg', width: 800 });
+// The photo has a transparent background: flatten it on the hero's sky disc for JSON-LD.
+const portrait = await getImage({ src: photo, format: 'jpg', width: 800, background: '#A7D4E4' });
 ---
 
 <BaseLayout navSolid={false}>
@@ -22,7 +23,7 @@ const portrait = await getImage({ src: photo, format: 'jpg', width: 800 });
   <Hero />
   <QueHago />
   <Dolores />
-  <StatementBand />
+  <SobreMi />
   <Servicios />
   <Casos />
   <Proceso />

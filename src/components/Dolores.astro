@@ -1,164 +1,389 @@
 ---
-interface Pain {
-  title: string;
-  text: string;
-  /** Which inline SVG icon to draw (24×24, decorative). */
-  icon: 'sheet' | 'chat' | 'report' | 'warning';
-}
-
-const pains: Pain[] = [
-  {
-    title: 'Planillas que nadie actualiza',
-    text: 'Tres versiones del mismo archivo y fórmulas que fallan justo antes de la reunión.',
-    icon: 'sheet',
-  },
-  {
-    title: 'Todo pasa por WhatsApp',
-    text: 'Pedidos, aprobaciones y reclamos perdidos entre audios y grupos sin historial.',
-    icon: 'chat',
-  },
-  {
-    title: 'Reportes armados a mano',
-    text: 'Horas cada semana copiando datos de varios lugares para saber cómo va el negocio.',
-    icon: 'report',
-  },
-  {
-    title: 'Errores que cuestan plata',
-    text: 'Cobros olvidados, quiebres de stock y despachos mal coordinados por depender de la memoria.',
-    icon: 'warning',
-  },
-];
+/** "¿Te suena familiar?": four pains, each piece with its own drawing (decorative). */
 ---
 
-<section class="section dolores" id="dolores" aria-labelledby="dolores-title">
-  <div class="wrap pains">
-    <div class="pains-intro">
-      <h2 id="dolores-title">¿Le suena familiar?</h2>
-      <p class="lead">
+<section class="dolores" aria-labelledby="h-dolores">
+  <div class="ancho">
+    <div class="cabeza">
+      <h2 id="h-dolores">¿Te suena familiar?</h2>
+      <p>
         Son señales de que la empresa creció más rápido que sus herramientas. Tu equipo está
         haciendo a mano lo que un sistema podría hacer por ellos.
       </p>
     </div>
-
-    <ul class="pain-list" role="list">
-      {pains.map(({ title, text, icon }) => (
-        <li class="pain">
-          <span class="pain-ic">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              {icon === 'sheet' && (
-                <>
-                  <rect x="3" y="4" width="18" height="16" rx="2" />
-                  <path d="M3 10h18M9 4v16M15 4v16" />
-                </>
-              )}
-              {icon === 'chat' && (
-                <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />
-              )}
-              {icon === 'report' && <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />}
-              {icon === 'warning' && <path d="M12 3 2 20h20L12 3zM12 10v4M12 17.5v.01" />}
-            </svg>
-          </span>
-          <div>
-            <h3>{title}</h3>
-            <p>{text}</p>
+    <div class="mosaico">
+      <article class="pz pz-hojas">
+        <div class="dib" aria-hidden="true">
+          <div class="hoja h1">
+            <b>cotizaciones_FINAL.xlsx</b>
+            <u></u>
           </div>
-        </li>
-      ))}
-    </ul>
+          <div class="hoja h2">
+            <b>cotizaciones_FINAL_v2.xlsx</b>
+            <u></u>
+          </div>
+          <div class="hoja h3">
+            <b>cotizaciones_FINAL_v3 (2).xlsx</b>
+            <u></u>
+            <s>#REF!</s>
+          </div>
+        </div>
+        <div class="tx">
+          <h3>Planillas que nadie actualiza</h3>
+          <p>Tres versiones del mismo archivo y fórmulas que fallan justo antes de la reunión.</p>
+        </div>
+      </article>
+      <article class="pz pz-chat">
+        <div class="dib" aria-hidden="true">
+          <span class="burbuja audio">
+            <svg viewBox="0 0 160 28" aria-hidden="true">
+              <path d="M2 5v18l15-9z" fill="currentColor"></path>
+              <path
+                d="M28 14v0M35 10v8M42 6v16M49 11v6M56 3v22M63 8v12M70 12v4M77 5v18M84 9v10M91 2v24M98 10v8M105 7v14M112 12v4M119 5v18M126 10v8M133 8v12M140 12v4M147 13v2"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+              ></path>
+            </svg>
+            4:12
+          </span>
+          <span class="burbuja otra">¿Esto lo aprobó alguien?</span>
+          <span class="burbuja">Está en el otro grupo</span>
+        </div>
+        <div class="tx">
+          <h3>Todo pasa por WhatsApp</h3>
+          <p>Solicitudes, aprobaciones y reclamos perdidos entre audios y grupos sin historial.</p>
+        </div>
+      </article>
+      <article class="pz pz-rep">
+        <div class="dib" aria-hidden="true">
+          <svg viewBox="0 0 360 200" aria-hidden="true">
+            <g class="copias">
+              <rect x="6" y="14" width="86" height="46" rx="4"></rect>
+              <rect x="6" y="77" width="86" height="46" rx="4"></rect>
+              <rect x="6" y="140" width="86" height="46" rx="4"></rect>
+            </g>
+            <g class="hilos">
+              <path d="M92 37C160 37 150 92 214 96"></path>
+              <path d="M92 100H214"></path>
+              <path d="M92 163C160 163 150 108 214 104"></path>
+            </g>
+            <rect class="rep" x="214" y="22" width="138" height="156" rx="6"></rect>
+            <g class="barras">
+              <path d="M238 154v-28M262 154v-52M286 154v-38M310 154v-78M330 154v-58"></path>
+            </g>
+          </svg>
+        </div>
+        <div class="tx">
+          <h3>Reportes armados a mano</h3>
+          <p>Horas cada semana copiando datos de varios lugares para saber cómo va el negocio.</p>
+        </div>
+      </article>
+      <article class="pz pz-err">
+        <div class="dib" aria-hidden="true">
+          <span class="post p1">Cobrar factura 1042</span>
+          <span class="post p2">Renovar contrato</span>
+          <span class="post p3">¿Quién le responde a la clínica?</span>
+        </div>
+        <div class="tx">
+          <h3>Errores que cuestan plata</h3>
+          <p>
+            Cobros olvidados, contratos vencidos y entregas mal coordinadas por depender de la
+            memoria.
+          </p>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 
 <style>
   .dolores {
-    background: var(--surface);
+    padding-block: clamp(5rem, 10vw, 9rem);
   }
 
-  .pains {
+  .mosaico {
     display: grid;
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    gap: clamp(40px, 7vw, 100px);
-    align-items: start;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: clamp(2.5rem, 5vw, 4.5rem);
   }
 
-  .pains-intro {
-    position: sticky;
-    top: 120px;
+  .pz {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 29rem;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    color: var(--abismo);
   }
 
-  h2 {
-    margin-bottom: 20px;
+  .pz .tx {
+    padding: 1.5rem clamp(1.5rem, 2.4vw, 2.25rem) clamp(1.5rem, 2.4vw, 2.25rem);
   }
 
-  .lead {
-    max-width: var(--measure);
-    font-size: var(--text-md);
-    color: var(--muted);
+  .pz h3 {
+    font-size: clamp(1.7rem, 2.6vw, 2.5rem);
+    margin-bottom: 0.6rem;
   }
 
-  .pain-list {
-    border-top: 1px solid var(--line);
+  .pz .tx p {
+    max-width: 31rem;
+    font-size: 1.125rem;
+    line-height: 1.45;
   }
 
-  .pain {
-    display: grid;
-    grid-template-columns: 56px minmax(0, 1fr);
-    gap: 20px;
-    padding: 28px 0;
-    border-bottom: 1px solid var(--line);
+  .dib {
+    position: relative;
+    flex: 1;
+    min-height: 14rem;
   }
 
-  .pain-ic {
+  .pz-hojas {
+    grid-column: span 7;
+    background: var(--celeste);
+  }
+
+  .pz-chat {
+    grid-column: span 5;
+    background: var(--abismo);
+    color: #fff;
+  }
+
+  .pz-rep {
+    grid-column: span 5;
+    background: var(--ecru);
+  }
+
+  .pz-err {
+    grid-column: span 7;
+    background: var(--alerta);
+  }
+
+  .hoja {
+    position: absolute;
+    width: 52%;
+    height: 13.5rem;
+    background: #fff;
+    border: 1px solid #8fa3ac;
+    box-shadow: 0 18px 30px -18px #04293a99;
+    transition: transform 0.5s var(--sale);
+  }
+
+  .hoja b {
+    display: block;
+    background: var(--hoja);
+    color: #fff;
+    font-weight: 500;
+    font-size: 0.9375rem;
+    padding: 0.4rem 0.75rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hoja u {
+    position: absolute;
+    inset: 2.3rem 0 0;
+    background:
+      linear-gradient(#c4d2d8 1px, transparent 1px) 0 0 / 100% 1.7rem,
+      linear-gradient(90deg, #c4d2d8 1px, transparent 1px) 0 0 / 25% 100%;
+  }
+
+  .hoja s {
+    position: absolute;
+    left: 50%;
+    top: 5.7rem;
+    width: 25%;
+    height: 1.7rem;
     display: grid;
     place-items: center;
-    width: 56px;
-    height: 56px;
-    border-radius: var(--radius-round);
-    background: var(--ecru-light);
-    color: var(--accent);
-    transition:
-      background-color var(--duration-base),
-      color var(--duration-base),
-      transform 0.4s var(--ease);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+    background: var(--alerta);
+    color: #2b0b02;
   }
 
-  .pain:hover .pain-ic {
-    background: var(--petrol);
-    color: #fff;
-    transform: rotate(-8deg);
+  .h1 {
+    left: 6%;
+    top: 2rem;
+    transform: rotate(-7deg);
   }
 
-  .pain-ic svg {
-    width: 24px;
-    height: 24px;
+  .h2 {
+    left: 24%;
+    top: 2.6rem;
+    transform: rotate(-1deg);
   }
 
-  h3 {
-    margin-bottom: var(--space-1);
-    font-family: var(--font-sans);
-    font-size: 1.12rem;
-    letter-spacing: 0;
+  .h3 {
+    left: 42%;
+    top: 3.4rem;
+    transform: rotate(5deg);
   }
 
-  .pain p {
-    font-size: 0.98rem;
-    color: var(--muted);
+  .pz-chat .dib {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 2rem 2rem 0;
   }
 
-  @media (max-width: 1000px) {
-    .pains {
-      grid-template-columns: minmax(0, 1fr);
+  .pz-chat .otra {
+    align-self: flex-start;
+    background: #fff;
+    color: #0a2b3a;
+    border-radius: 1rem 1rem 1rem 0.25rem;
+  }
+
+  .audio {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .audio svg {
+    width: 11rem;
+    max-width: 42vw;
+  }
+
+  .audio path {
+    fill-opacity: 1;
+  }
+
+  .pz-rep .dib {
+    display: grid;
+    place-items: center;
+    padding: 2rem 2rem 0;
+  }
+
+  .pz-rep svg {
+    width: min(100%, 26rem);
+  }
+
+  .copias rect {
+    fill: #fff;
+  }
+
+  .rep {
+    fill: var(--abismo);
+  }
+
+  .hilos path {
+    fill: none;
+    stroke: var(--abismo);
+    stroke-width: 2;
+    stroke-dasharray: 5 6;
+  }
+
+  .barras path {
+    stroke: var(--celeste);
+    stroke-width: 13;
+  }
+
+  .post {
+    position: absolute;
+    width: 11rem;
+    height: 10rem;
+    padding: 1.1rem;
+    background: #fff3b8;
+    color: #3a2a00;
+    font: 600 1.3rem/1.15 var(--display);
+    box-shadow: 0 18px 24px -16px #5a1c0acc;
+    transition: transform 0.5s var(--sale);
+  }
+
+  .p1 {
+    left: 7%;
+    top: 2.2rem;
+    transform: rotate(-6deg);
+  }
+
+  .p2 {
+    left: 36%;
+    top: 3.8rem;
+    background: #fff;
+    transform: rotate(4deg);
+  }
+
+  .p3 {
+    left: 66%;
+    top: 1.9rem;
+    background: var(--celeste);
+    transform: rotate(-3deg);
+  }
+
+  @media (hover: hover) {
+    .pz-hojas:hover .h1 {
+      transform: translate(-8%, 4%) rotate(-11deg);
     }
 
-    .pains-intro {
-      position: static;
+    .pz-hojas:hover .h3 {
+      transform: translate(8%, 2%) rotate(9deg);
+    }
+
+    .pz-err:hover .p1 {
+      transform: translateY(1.5rem) rotate(-13deg);
+    }
+
+    .pz-err:hover .p3 {
+      transform: translateY(2.2rem) rotate(8deg);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .pz {
+      grid-column: 1 / -1;
+      min-height: 25rem;
+    }
+
+    .dib {
+      min-height: 15rem;
+    }
+
+    .hoja {
+      width: 62%;
+      height: 10.5rem;
+    }
+
+    .h1 {
+      top: 1.4rem;
+    }
+
+    .h2 {
+      top: 1.8rem;
+      left: 18%;
+    }
+
+    .h3 {
+      top: 2.3rem;
+      left: 33%;
+    }
+
+    .post {
+      width: 8.5rem;
+      height: 8.5rem;
+      font-size: 1.1rem;
+      padding: 0.9rem;
+    }
+
+    .p1 {
+      left: 4%;
+    }
+
+    .p2 {
+      left: 32%;
+      top: 5rem;
+    }
+
+    .p3 {
+      left: auto;
+      right: 4%;
     }
   }
 </style>

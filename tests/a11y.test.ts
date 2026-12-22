@@ -5,7 +5,8 @@ import { htmlFiles } from './dist';
 describe.skipIf(htmlFiles.length === 0)('accessibility (built HTML)', () => {
   it.each(htmlFiles)('$file: every <img> has an alt attribute, without "imagen de"', ({ html }) => {
     for (const [img] of html.matchAll(/<img\b[^>]*>/g)) {
-      const alt = img.match(/\balt="([^"]*)"/);
+      // A bare `alt` (how Astro writes alt="") is an empty alt: a decorative image.
+      const alt = img.match(/\balt(?:="([^"]*)")?(?=[\s>/])/);
       expect(alt, img).not.toBeNull();
       expect(alt?.[1] ?? '').not.toMatch(/^(imagen|foto) de/i);
       expect((alt?.[1] ?? '').length, img).toBeLessThanOrEqual(150);

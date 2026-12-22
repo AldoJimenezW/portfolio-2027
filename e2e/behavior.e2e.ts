@@ -81,34 +81,61 @@ test.describe('booking link', () => {
   });
 });
 
-test.describe('before/after demo autoplay', () => {
-  const play = async (page: import('@playwright/test').Page) => {
-    await page.clock.install();
-    await page.goto('/');
-    const demo = page.locator('[data-demo]');
-    await demo.scrollIntoViewIfNeeded();
-    await expect(demo).toHaveAttribute('data-state', 'before');
-    await page.clock.runFor(15_000);
-    return demo;
-  };
+test.describe('before/after scene', () => {
+  const scene = (page: import('@playwright/test').Page) => ({
+    section: page.locator('#que-hago'),
+    before: page.locator('#que-hago').getByRole('button', { name: 'Antes' }),
+    after: page.locator('#que-hago').getByRole('button', { name: 'Después' }),
+    dirtyRow: page.locator('#que-hago .sucia').first(),
+  });
 
   test.describe('with reduced motion', () => {
     test.use({ reducedMotion: 'reduce' });
 
-    test('does not play on its own', async ({ page }) => {
-      const demo = await play(page);
-      await expect(demo).toHaveAttribute('data-state', 'before');
-      await expect(demo).not.toHaveClass(/\bplaying\b/);
+    test('is not pinned, never moves on scroll and the switch jumps between states', async ({
+      page,
+    }) => {
+      await page.goto('/');
+      const { section, before, after, dirtyRow } = scene(page);
+      await expect(page.locator('html')).not.toHaveClass(/\bjs-mov\b/);
+      const height = await section.evaluate((el) => el.getBoundingClientRect().height);
+      expect(height).toBeLessThan((page.viewportSize()?.height ?? 0) * 1.5);
+
+      // Starts on the finished app.
+      await expect(after).toHaveAttribute('aria-pressed', 'true');
+      await expect(dirtyRow).toHaveCSS('opacity', '0');
+
+      // Scrolling through it changes nothing.
+      await section.scrollIntoViewIfNeeded();
+      await page.mouse.wheel(0, 600);
+      await expect(after).toHaveAttribute('aria-pressed', 'true');
+
+      await before.click();
+      await expect(before).toHaveAttribute('aria-pressed', 'true');
+      await expect(after).toHaveAttribute('aria-pressed', 'false');
+      await expect(dirtyRow).toHaveCSS('opacity', '1');
+
+      await after.click();
+      await expect(after).toHaveAttribute('aria-pressed', 'true');
+      await expect(dirtyRow).toHaveCSS('opacity', '0');
     });
   });
 
   test.describe('without reduced motion', () => {
     test.use({ reducedMotion: 'no-preference' });
 
-    // Control case: proves the check above would catch autoplay.
-    test('plays on its own while on screen', async ({ page }) => {
-      const demo = await play(page);
-      await expect(demo).not.toHaveAttribute('data-state', 'before');
+    // Control case: proves the check above would catch the scroll animation.
+    test('is pinned and scrolling through it reaches "Después"', async ({ page }) => {
+      await page.goto('/');
+      const { section, before, after } = scene(page);
+      await expect(page.locator('html')).toHaveClass(/\bjs-mov\b/);
+      const height = await section.evaluate((el) => el.getBoundingClientRect().height);
+      expect(height).toBeGreaterThan((page.viewportSize()?.height ?? 0) * 2.5);
+
+      await section.scrollIntoViewIfNeeded();
+      await expect(before).toHaveAttribute('aria-pressed', 'true');
+      await after.click();
+      await expect(after).toHaveAttribute('aria-pressed', 'true', { timeout: 10_000 });
     });
   });
 });
