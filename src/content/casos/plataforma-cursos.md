@@ -32,4 +32,4 @@ El nombre del cliente se omite por acuerdo de confidencialidad.
 
 ## Qué significa para una pyme
 
-Una aplicación interna también se usa todos los días. Aplico el mismo cuidado por la velocidad en cada sistema que entrego, para que responda rápido también desde el celular.
+En una aplicación interna, la velocidad también importa. Aplico el mismo cuidado en cada sistema que entrego, para que responda rápido también desde el celular.
