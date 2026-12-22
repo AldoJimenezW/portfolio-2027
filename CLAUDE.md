@@ -19,30 +19,40 @@ for Chilean SMEs (pymes). The site must get visitors to book a
   WhatsApp, email and LinkedIn. No secrets or env vars needed.
 - Plain CSS with custom properties (design tokens in `src/styles/tokens.css`). No Tailwind.
 - No UI framework unless a step in `plan.md` says so. Small interactions use vanilla TS.
+- Motion uses GSAP + ScrollTrigger (npm), imported only through `src/scripts/motion.ts`.
+  JS budget for the home: 60 KB gzip (`tests/performance.test.ts`).
 - Don't add dependencies without asking me first. Say what it's for and its size.
 
 ## Project structure
 
 - `src/pages/` – routes (`index.astro`, `casos/[slug].astro`)
-- `src/components/` – one component per section (Hero, QueHago, Dolores, Servicios, Casos, Proceso, Contacto, Footer)
+- `src/pages/` also has `privacidad.astro` and `404.astro`
+- `src/components/` – one component per home section (Hero, QueHago, Dolores, SobreMi, Servicios,
+  Casos, Proceso, Contacto) plus Nav, Footer, Brand, Breadcrumb
 - `src/content/casos/` – case studies as Markdown (content collection)
-- `src/styles/` – tokens and global styles
-- `public/img/` – images (optimized, WebP/JPG)
-- `design/` – reference prototypes (`TestDesign.html`). Read them for design intent; don't copy code blindly.
+- `src/styles/` – tokens, global styles and `ficha.css` (panel style for case pages, privacy and 404)
+- `src/assets/img/aldo.webp` – cut-out portrait with transparency, used through `astro:assets`
+- `design/` – the first prototype (`TestDesign.html`), superseded by the December 2026 redesign.
+  The current components are the design reference now.
 - `plan.md` – the step-by-step plan. Source of truth for what to build next.
 
 ## Design system
 
-- Colors: petrol `#064F6E` (primary), ecru light `#F2ECE2` (soft backgrounds),
-  ecru `#C2AE93` (accents), sky `#A7D4E4` (secondary), ink `#1B2B33` (text),
-  muted `#5B686D`. Palette: Sanzo Wada, combination 167.
-- Type: Source Serif 4 for headings, Inter for body. Self-host the fonts.
-- Motif "Orbits": solid circles of different sizes that bleed off edges. Only in the hero,
-  around the photo, and in the contact section.
-- Left-aligned section headings. Avoid identical card grids; each section has its own layout.
-- Motion: one load sequence in the hero, subtle reveals, counters, timeline fill.
-  Always respect `prefers-reduced-motion`.
-- Dark mode via `data-theme` on `<html>`.
+- Colors (tokens in `src/styles/tokens.css`): petrol `#064F6E` (primary), abismo `#04293A`
+  (deep petrol, dark bands), sky `#A7D4E4`, ecru `#C2AE93`, ecru light `#F2ECE2`,
+  ink `#0A2B3A`, muted `#47606C`, alerta `#FF7452` (only for errors and mess).
+  Palette: Sanzo Wada, combination 167.
+- Type: Funnel Display for headings, Funnel Sans for body. Self-hosted variable woff2
+  in `public/fonts/`; the TTFs in `scripts/fonts/` are only for generated images.
+- Motif "Orbits": circles and orbit rings, in the hero, around the portrait, in "Sobre mí",
+  the featured service and the contact clock.
+- Left-aligned section headings. Each section has its own layout.
+- Motion: hero load sequence and parallax, pinned before/after scene, word-by-word sentence,
+  case visuals, process viewer, contact clock. Without JS or with `prefers-reduced-motion`,
+  everything shows in its final state (motion styles only apply under `html.js-mov`).
+- Dimmed text in scroll effects must still meet WCAG contrast (3:1 large, 4.5:1 body).
+- Dark mode via `data-theme` on `<html>` (key `od-theme`, set early by `public/theme-init.js`);
+  without a saved theme it follows the system.
 
 ## Content rules
 
@@ -54,8 +64,10 @@ for Chilean SMEs (pymes). The site must get visitors to book a
   course platform scored 100 in Lighthouse; university Kubernetes cluster of 12 nodes.
   Do not mention cost-reduction percentages.
 - Demo projects must be labeled "Demo" everywhere.
-- Prices (CLP, gross): Auditoría from $250.000, Sistema a Medida from $900.000,
-  Soporte Evolutivo from $120.000/month.
+- Prices (UF, gross, boleta de honorarios): Auditoría from 6 UF, Sistema a Medida from 22 UF,
+  Soporte Evolutivo from 3 UF/month. They live in `src/data/servicios.ts`; JSON-LD uses `CLF`.
+- The PDF portfolio is on Google Drive (`PORTFOLIO_PDF` in `src/lib/site.ts`), opened in a new tab.
+- Production domain: https://aldojimenezw.ajpchile.com (`site` in `astro.config.mjs`).
 
 ## Quality bar
 
@@ -88,8 +100,13 @@ for Chilean SMEs (pymes). The site must get visitors to book a
 - `npm run dev` – local server
 - `npm run build` – production build (pages in `dist/`)
 - `npm run preview` – serves the build with the `vercel.json` headers
-- `npm run images` – regenerates case covers and Open Graph images
+- `npm run images` – regenerates case covers, Open Graph images (`og-default.png` too) and icons
 - `npm run test` – checks (type check, lint, tests)
+- `npm run test:e2e` – Playwright + axe on the built site (light/dark, with and without motion)
+- Lighthouse: `npx --yes @lhci/cli@0.17.0 autorun` (CI runs it). In this WSL sandbox,
+  chrome-launcher tries to write to the Windows temp folder; start Playwright's
+  `chrome-headless-shell` with `--remote-debugging-port=9222` first and add
+  `--collect.settings.port=9222`.
 
 ## Workflow
 

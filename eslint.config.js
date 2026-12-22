@@ -5,7 +5,7 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig([
-  globalIgnores(['dist/', '.astro/', 'node_modules/', '.vercel/', 'design/', 'rediseno/']),
+  globalIgnores(['dist/', '.astro/', 'node_modules/', '.vercel/', 'design/']),
   js.configs.recommended,
   tseslint.configs.strict,
   astro.configs.recommended,

@@ -272,7 +272,7 @@ Each section is one component in `src/components/`, based on `design/index.html`
  
 ### 10.2 Domain (me)
  
-- [ ] Register `operaciondigital.cl` (or chosen domain) at NIC Chile.
+- [ ] Domain chosen: `aldojimenezw.ajpchile.com` (already set as `site`). Register/configure it.
 - [ ] Point DNS to Vercel; HTTPS certificate active.
 - [ ] Enable DNSSEC.
 - [ ] CAA record allowing only the certificate authority Vercel uses.
@@ -304,3 +304,22 @@ Each section is one component in `src/components/`, based on `design/index.html`
 - [ ] Monthly: review Dependabot PRs, `npm audit`, Search Console coverage and Core Web Vitals.
 - [ ] Every 6 months: renew `security.txt` `Expires`, review the privacy page, refresh cases.
 - [ ] Before 15 Oct 2027: review the privacy page against Ley 21.719 when it comes into force.
+
+---
+
+## 13. Redesign (December 2026)
+
+The approved redesign (static HTML/CSS/JS prototype) replaced the first design. Branch `rediseno`.
+
+- [x] Base: GSAP + ScrollTrigger from npm (`src/scripts/motion.ts`), Funnel Display/Sans self-hosted,
+      old fonts removed, new tokens and global styles, Nav with `<dialog>` menu, Footer, theme toggle kept.
+- [x] Hero, Qué hago (pinned before/after scene), Dolores and new Sobre mí section (PDF on Google Drive).
+- [x] Servicios in UF (6 / 22 / 3 per month), JSON-LD `priceCurrency: CLF`.
+- [x] Casos from the collection; "Leer el caso" links to `/casos/<slug>/`.
+- [x] Proceso with a sticky viewer; Contacto with the booking clock, WhatsApp and copy-email.
+- [x] Case pages, `/privacidad/` (legal text unchanged) and 404 in the panel style (`ficha.css`).
+- [x] SEO: production domain, regenerated share images, covers and icons.
+- [x] Checks: build, unit tests, e2e with axe (also with motion on), Lighthouse 100/100/100/100
+      on home, a case and privacy. Dimmed scroll text raised to WCAG contrast minimums.
+- [x] Prototype folder `rediseno/` deleted after the migration.
+
