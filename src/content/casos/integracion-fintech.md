@@ -1,7 +1,7 @@
 ---
 title: Integración para una startup fintech
 slug: integracion-fintech
-summary: Integré un SDK de transacciones en el backend de una fintech y el tiempo para crear cada operación bajó de 13–15 minutos a 10–15 segundos.
+summary: Como desarrollador backend en una fintech, integré un servicio de transacciones y crear cada operación pasó de 13–15 minutos a 10–15 segundos.
 kind: real
 metric: 15 min → 15 s
 linkLabel: Leer el caso fintech
@@ -27,7 +27,7 @@ Crear cada operación en la plataforma tomaba entre 13 y 15 minutos.
 
 ## Qué hice
 
-Como desarrollador backend, integré directamente un SDK de transacciones en el backend de la plataforma, reemplazando el flujo anterior.
+Trabajé como desarrollador backend en la empresa, antes de crear Operación Digital. Integré un SDK de transacciones (el código que entrega un proveedor para conectarse con su servicio) en el servidor de la plataforma, en reemplazo de la tecnología que se usaba antes.
 
 ## El resultado
 
@@ -37,4 +37,4 @@ El nombre de la empresa se omite por acuerdo de confidencialidad.
 
 ## Qué significa para una pyme
 
-En un proceso lento casi siempre hay pasos que se pueden quitar o automatizar. Eso es lo que busco en cada auditoría: dónde se pierde el tiempo y cómo recuperarlo.
+Cuando un paso tarda minutos, conviene revisar dónde se va el tiempo. Eso hago en cada auditoría: identifico los pasos que se pueden quitar o automatizar y estimo cuánto ahorrarías, en tiempo o en dinero.

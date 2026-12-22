@@ -1,7 +1,7 @@
 ---
 title: Plataforma de cursos online
 slug: plataforma-cursos
-summary: Optimicé una plataforma de cursos con carga diferida y SEO técnico, y alcanzó el puntaje máximo, 100, en rendimiento en Google Lighthouse.
+summary: 'Como desarrollador full stack, optimicé la carga de una plataforma de cursos: obtuvo 100 de 100 en rendimiento en Google Lighthouse, que mide su velocidad.'
 kind: real
 metric: '100'
 linkLabel: Leer el caso de cursos
@@ -9,8 +9,7 @@ metricLabel: Puntaje de rendimiento en Google Lighthouse
 cover: ./covers/plataforma-cursos-portada.png
 coverAlt: Indicador circular de Google Lighthouse completo con el puntaje 100 en rendimiento
 tech:
-  - Desarrollo full stack
-  - carga diferida
+  - Carga diferida (lazy loading)
   - SEO técnico
 order: 3
 draft: false
@@ -23,7 +22,7 @@ Una plataforma de cursos necesita cargar rápido en cualquier dispositivo y apar
 
 ## Qué hice
 
-Como desarrollador full stack, optimicé la plataforma con carga diferida (lazy loading) y SEO técnico.
+Trabajé como desarrollador full stack en la empresa que hizo el proyecto, antes de crear Operación Digital. Optimicé la plataforma con carga diferida (las imágenes y secciones se cargan recién cuando el visitante llega a ellas) y SEO técnico (ajustes para que Google entienda y muestre mejor las páginas).
 
 ## El resultado
 
@@ -33,4 +32,4 @@ El nombre del cliente se omite por acuerdo de confidencialidad.
 
 ## Qué significa para una pyme
 
-Lo mismo vale para una aplicación interna: si tarda en cargar, el equipo vuelve a la planilla. Por eso cada sistema que entrego está pensado para responder rápido, también desde el celular.
+Una aplicación interna también se usa todos los días. Aplico el mismo cuidado por la velocidad en cada sistema que entrego, para que responda rápido también desde el celular.
