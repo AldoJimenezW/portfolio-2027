@@ -140,6 +140,73 @@ test.describe('before/after scene', () => {
   });
 });
 
+test.describe('fintech ring', () => {
+  const ring = (page: import('@playwright/test').Page) => {
+    const figure = page.locator('[data-anillo]');
+    return {
+      figure,
+      graphic: figure.getByRole('img', {
+        name: 'El tiempo para crear una operación pasó de hasta 15 minutos a hasta 15 segundos',
+      }),
+      counter: figure.locator('[data-contador]'),
+      arc: figure.locator('[data-arco]'),
+      before: figure.getByText('Antes, hasta 15 minutos'),
+      after: figure.getByText('Después, hasta 15 segundos'),
+      caption: figure.getByText('El anillo completo representa 15 minutos.'),
+    };
+  };
+
+  /** The final state: 0:15, a 6-unit arc (15 s of 900 s on a 360-unit ring) and the "after" label. */
+  async function expectFinalState(page: import('@playwright/test').Page) {
+    const { graphic, counter, arc, before, after, caption } = ring(page);
+    await expect(graphic).toBeVisible();
+    await expect(counter).toHaveText('0:15');
+    await expect(arc).toHaveCSS('stroke-dasharray', '6px, 360px');
+    await expect(after).toBeVisible();
+    await expect(before).toBeHidden();
+    await expect(caption).toBeVisible();
+  }
+
+  test.describe('with reduced motion', () => {
+    test.use({ reducedMotion: 'reduce' });
+
+    test('shows the final state at once and never animates', async ({ page }) => {
+      await page.goto('/');
+      await expectFinalState(page);
+      await ring(page).figure.scrollIntoViewIfNeeded();
+      await page.waitForTimeout(500);
+      await expectFinalState(page);
+    });
+  });
+
+  test.describe('without JavaScript', () => {
+    test.use({ javaScriptEnabled: false });
+
+    test('shows the final state', async ({ page }) => {
+      await page.goto('/');
+      await expectFinalState(page);
+    });
+  });
+
+  test.describe('without reduced motion', () => {
+    test.use({ reducedMotion: 'no-preference' });
+
+    // Control case: proves the checks above would catch the animated "before" state.
+    test('starts full at 15:00 and empties once to the final state', async ({ page }) => {
+      await page.goto('/');
+      const { figure, counter, before } = ring(page);
+      await expect(counter).toHaveText('15:00');
+      await expect(before).toBeVisible();
+      await figure.scrollIntoViewIfNeeded();
+      await expectFinalState(page);
+      // Plays only once: scrolling away and back leaves it at the end.
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await figure.scrollIntoViewIfNeeded();
+      await expect(counter).toHaveText('0:15');
+    });
+  });
+});
+
 test.describe('case links', () => {
   test('every "Leer el caso" link opens its case page', async ({ page }) => {
     await page.goto('/');

@@ -1,7 +1,7 @@
 ---
 /**
  * Casos: one band per published case, fed by the content collection. The case's `visual`
- * picks its illustration: "race" → circles that count the waiting time, "gauge" → a "100"
+ * picks its illustration: "race" → a 15-minute ring that empties down to 15 seconds, "gauge" → a "100"
  * that draws itself. "Leer el caso" links to the case page.
  */
 import { casoLinkLabel, getPublishedCasos } from '../lib/casos';
@@ -54,25 +54,45 @@ const casos = await getPublishedCasos();
                   {casoLinkLabel(caso)}
                 </a>
               </div>
-              <figure class="puntos">
-                <div class="pt-antes">
-                  <p>Antes, hasta 15 minutos</p>
-                  {/* 60 circles × 15 s = 15 min */}
-                  <div class="malla" data-malla aria-hidden="true">
-                    {Array.from({ length: 60 }, () => (
-                      <i />
-                    ))}
+              {/*
+                Ring = 15 minutes (pathLength 360 → 1° = 2.5 s). The arc empties down to 15 s,
+                exactly 6°. The markup is the final state: without JS or with reduced motion
+                it shows as is; the script sets the "before" state and plays it once.
+              */}
+              <figure class="anillo" data-anillo>
+                <div
+                  class="anillo-graf"
+                  role="img"
+                  aria-label="El tiempo para crear una operación pasó de hasta 15 minutos a hasta 15 segundos"
+                >
+                  <svg viewBox="0 0 400 400" aria-hidden="true">
+                    <circle class="anillo-borde" cx="200" cy="200" r="188" />
+                    <circle class="anillo-borde" cx="200" cy="200" r="152" />
+                    <circle
+                      class="anillo-arco"
+                      data-arco
+                      cx="200"
+                      cy="200"
+                      r="170"
+                      pathLength="360"
+                      transform="rotate(-90 200 200)"
+                    />
+                  </svg>
+                  <div class="anillo-centro" aria-hidden="true">
+                    <span class="anillo-tiempo" data-contador>
+                      0:15
+                    </span>
+                    <span class="anillo-estado">
+                      <span class="antes" data-antes>
+                        Antes, hasta 15 minutos
+                      </span>
+                      <span class="despues" data-despues>
+                        Después, hasta 15 segundos
+                      </span>
+                    </span>
                   </div>
                 </div>
-                <div class="pt-desp">
-                  <p>Después, hasta 15 segundos</p>
-                  <div class="malla" aria-hidden="true">
-                    <i />
-                  </div>
-                </div>
-                <figcaption>
-                  Cada círculo representa 15 segundos de espera para crear una operación.
-                </figcaption>
+                <figcaption>El anillo completo representa 15 minutos.</figcaption>
               </figure>
             </div>
           </div>
@@ -109,17 +129,40 @@ const casos = await getPublishedCasos();
   import { gsap, reducedMotion } from '../scripts/motion';
 
   if (!reducedMotion) {
-    // 15 minutes fill circle by circle; the 15 seconds, all at once.
-    const puntos = document.querySelector('.puntos');
-    if (puntos) {
+    // The ring empties once, from 15:00 to 0:15, when it is well inside the viewport.
+    const anillo = document.querySelector<HTMLElement>('[data-anillo]');
+    const arco = anillo?.querySelector<SVGCircleElement>('[data-arco]');
+    const contador = anillo?.querySelector<HTMLElement>('[data-contador]');
+    const antes = anillo?.querySelector<HTMLElement>('[data-antes]');
+    const despues = anillo?.querySelector<HTMLElement>('[data-despues]');
+    if (anillo && arco && contador && antes && despues) {
+      const tokens = getComputedStyle(document.documentElement);
+      const ecru = tokens.getPropertyValue('--ecru').trim();
+      const celeste = tokens.getPropertyValue('--celeste').trim();
+      // 900 s on a 360-unit ring: 1 unit = 2.5 s, so 15 s is 6 units, the real share.
+      const tiempo = { s: 900 };
+      const dibujar = () => {
+        const s = Math.round(tiempo.s);
+        arco.style.strokeDasharray = `${s / 2.5} 360`;
+        contador.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+      };
+      dibujar();
+      gsap.set(arco, { stroke: ecru });
+      gsap.set(antes, { autoAlpha: 1 });
+      gsap.set(despues, { autoAlpha: 0 });
+
       gsap
-        .timeline({ scrollTrigger: { trigger: puntos, start: 'top 72%' } })
-        .from('[data-malla] i', { opacity: 0.12, duration: 0.25, stagger: 0.028, ease: 'none' })
-        .from(
-          '.pt-desp i',
-          { scale: 0.3, opacity: 0, duration: 0.5, ease: 'back.out(2)' },
-          '+=.15',
-        );
+        .timeline({
+          scrollTrigger: { trigger: anillo, start: 'center 70%', once: true },
+          // Hand the final state back to the stylesheet (same values as the static markup).
+          onComplete: () => {
+            gsap.set([arco, antes, despues], { clearProps: 'all' });
+          },
+        })
+        .to(tiempo, { s: 15, duration: 2.8, ease: 'power2.inOut', onUpdate: dibujar }, 0)
+        .to(arco, { stroke: celeste, duration: 0.6, ease: 'none' }, 2.2)
+        .to(antes, { autoAlpha: 0, duration: 0.3 }, 2.4)
+        .to(despues, { autoAlpha: 1, duration: 0.3 }, 2.5);
     }
 
     // The "100" draws itself.
@@ -199,36 +242,78 @@ const casos = await getPublishedCasos();
     width: 0.85em;
   }
 
-  .puntos p {
-    font-weight: 600;
-    font-size: 1.0625rem;
-    margin-bottom: 0.9rem;
+  .anillo {
+    justify-self: center;
+    width: min(100%, 32rem);
   }
 
-  .malla {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: clamp(0.3rem, 0.7vw, 0.65rem);
-  }
-
-  .malla i {
+  /* Square box reserved up front: the page does not jump when it loads or animates. */
+  .anillo-graf {
+    position: relative;
     aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--ecru);
+    container-type: inline-size;
   }
 
-  .pt-desp {
-    margin-top: 2.25rem;
+  .anillo-graf svg {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
 
-  .pt-desp i {
-    background: var(--celeste);
+  .anillo-borde {
+    fill: none;
+    stroke: #a7d4e466;
+    stroke-width: 1.5;
   }
 
-  .puntos figcaption {
-    margin-top: 1.5rem;
+  /* Final state: 15 s = 6 of 360 units. Butt caps keep the share exact. */
+  .anillo-arco {
+    fill: none;
+    stroke: var(--celeste);
+    stroke-width: 34;
+    stroke-linecap: butt;
+    stroke-dasharray: 6 360;
+  }
+
+  .anillo-centro {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.5rem;
+    text-align: center;
+  }
+
+  .anillo-tiempo {
+    font: 600 19cqi / 1 var(--display);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+
+  .anillo-estado {
+    display: grid;
+    max-width: 62cqi;
+    font-weight: 600;
+    font-size: max(0.875rem, 4cqi);
+    line-height: 1.3;
+    color: #d3e6ee;
+  }
+
+  /* Both labels share one cell, so swapping them never changes the layout. */
+  .anillo-estado > span {
+    grid-area: 1 / 1;
+  }
+
+  .anillo-estado .antes {
+    visibility: hidden;
+  }
+
+  .anillo figcaption {
+    margin-top: 1.25rem;
     color: #bfd8e2;
     font-size: 1rem;
+    text-align: center;
   }
 
   .caso-c {
@@ -264,8 +349,8 @@ const casos = await getPublishedCasos();
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .malla {
-      grid-template-columns: repeat(10, minmax(0, 1fr));
+    .anillo {
+      width: min(100%, 24rem);
     }
   }
 </style>
