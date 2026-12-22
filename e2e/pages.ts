@@ -12,5 +12,8 @@ export const VIEWPORTS = {
   mobile: { width: 390, height: 844 },
 } as const;
 
+/** The narrowest phones still in use (iPhone SE 1st gen): checked for layout only. */
+export const SMALL_PHONE = { width: 320, height: 568 } as const;
+
 /** Expected HTTP status: the 404 page must really answer 404. */
 export const expectedStatus = (path: string) => (path.startsWith('/esta-pagina') ? 404 : 200);

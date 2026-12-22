@@ -1,8 +1,11 @@
 import { expect, test } from '@playwright/test';
-import { expectedStatus, PAGES, VIEWPORTS } from './pages';
+import { expectedStatus, PAGES, SMALL_PHONE, VIEWPORTS } from './pages';
 
-/** No horizontal scroll at the three reference widths, after every reveal has run. */
-for (const viewport of Object.values(VIEWPORTS)) {
+/**
+ * No horizontal scroll and no button wrapping to two lines at the reference widths and on
+ * the narrowest phones, after every reveal has run.
+ */
+for (const viewport of [...Object.values(VIEWPORTS), SMALL_PHONE]) {
   test.describe(`layout @ ${viewport.width}px`, () => {
     test.use({ viewport });
 
@@ -27,6 +30,22 @@ for (const viewport of Object.values(VIEWPORTS)) {
         expect(scrollWidth, `page is ${scrollWidth}px wide in a ${clientWidth}px viewport`).toBe(
           clientWidth,
         );
+      });
+
+      test(`${name} keeps every button label on one line`, async ({ page }) => {
+        await page.goto(path);
+        const wrapped = await page.evaluate(() =>
+          [...document.querySelectorAll<HTMLElement>('.btn')]
+            .filter((btn) => btn.getClientRects().length > 0)
+            .filter((btn) => {
+              const range = document.createRange();
+              range.selectNodeContents(btn);
+              const lines = new Set([...range.getClientRects()].map((r) => Math.round(r.top)));
+              return lines.size > 1;
+            })
+            .map((btn) => btn.textContent?.trim()),
+        );
+        expect(wrapped).toEqual([]);
       });
     }
   });
