@@ -1,0 +1,116 @@
+/*
+ * "Ficha": the redesign's case panel, used as a full page by the case studies, the
+ * privacy policy and the 404. A colored header (petrol, or ecru with .ficha-e), a text
+ * column and a dark closing band.
+ */
+
+.ficha {
+  background: var(--papel);
+  color: var(--tinta);
+}
+
+.ficha-cab {
+  background: var(--petroleo);
+  color: #fff;
+  padding-block: clamp(7rem, 11vw, 9rem) clamp(2.5rem, 4vw, 3.5rem);
+}
+
+.ficha-e .ficha-cab {
+  background: var(--ecru);
+  color: var(--abismo);
+}
+
+.ficha-cab h1 {
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  max-width: 22ch;
+  margin-block: 1.25rem;
+}
+
+.ficha-cab p {
+  font-size: 1.1875rem;
+  max-width: 38rem;
+}
+
+.ficha-cu {
+  padding-block: clamp(2rem, 4vw, 3rem) 4rem;
+}
+
+.ficha-cu h2 {
+  font-size: clamp(1.5rem, 2.1vw, 2rem);
+  line-height: 1.12;
+  margin-block: 2.5rem 0.7rem;
+  scroll-margin-top: 6rem;
+}
+
+.ficha-cu p,
+.ficha-cu li {
+  max-width: 40rem;
+  font-size: 1.125rem;
+}
+
+.ficha-cu p {
+  margin-bottom: 0.8rem;
+}
+
+.ficha-cu ul {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 40rem;
+  margin-bottom: 0.8rem;
+  padding-left: 1.25em;
+  list-style: disc;
+}
+
+.ficha-cu a:not(.btn) {
+  color: inherit;
+}
+
+.versus {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 46rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  color: var(--abismo);
+}
+
+.versus div {
+  padding: 1.5rem;
+  background: var(--ecru);
+}
+
+.versus div + div {
+  background: var(--celeste);
+}
+
+.versus b {
+  display: block;
+  font: 600 clamp(1.6rem, 4.4vw, 3rem) / 1.1 var(--display);
+  letter-spacing: -0.03em;
+}
+
+.versus p {
+  grid-column: 1 / -1;
+  max-width: none;
+  margin: 0;
+  color: var(--suave);
+  padding-top: 0.9rem;
+  background: var(--papel);
+  font-size: 1.0625rem;
+}
+
+.ficha-fin {
+  background: var(--abismo);
+  color: #fff;
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+
+.ficha-fin h2 {
+  font-size: clamp(1.8rem, 3.4vw, 2.75rem);
+}
+
+.ficha-fin p {
+  margin-block: 0.9rem 1.75rem;
+  max-width: 34rem;
+  color: #d3e6ee;
+}

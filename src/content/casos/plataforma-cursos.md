@@ -10,7 +10,7 @@ cover: ./covers/plataforma-cursos-portada.png
 coverAlt: Indicador circular de Google Lighthouse completo con el puntaje 100 en rendimiento
 tech:
   - Desarrollo full stack
-  - Carga diferida
+  - carga diferida
   - SEO técnico
 order: 3
 draft: false

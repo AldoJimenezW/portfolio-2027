@@ -4,6 +4,7 @@ import { EMAIL } from '../data/contacto';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { linkRel } from '../lib/links';
 import { PERSON } from '../lib/site';
+import '../styles/ficha.css';
 
 const updated = '17 de diciembre de 2026';
 const GOOGLE_PRIVACY = 'https://policies.google.com/privacy?hl=es';
@@ -13,13 +14,17 @@ const GOOGLE_PRIVACY = 'https://policies.google.com/privacy?hl=es';
   title="Política de privacidad"
   description="Este sitio no tiene formulario ni usa cookies. Qué datos se tratan al agendar o escribirme, quién los trata y cómo pedir verlos o borrarlos."
 >
-  <article class="privacy">
-    <div class="wrap">
-      <Breadcrumb items={[{ label: 'Inicio', href: '/' }, { label: 'Privacidad' }]} />
-      <h1>Política de privacidad</h1>
-      <p class="updated">Actualizada el {updated}.</p>
+  <article class="ficha">
+    <header class="ficha-cab">
+      <div class="ancho">
+        <Breadcrumb items={[{ label: 'Inicio', href: '/' }, { label: 'Privacidad' }]} />
+        <h1>Política de privacidad</h1>
+        <p>Actualizada el {updated}.</p>
+      </div>
+    </header>
 
-      <div class="prose">
+    <div class="ancho ficha-cu">
+      <div>
         <p class="lead">
           En corto: este sitio no tiene formularios ni usa cookies, y no guarda datos tuyos. Solo
           conozco tus datos si tú agendas una reunión o me escribes, y los uso para responderte.
@@ -86,45 +91,8 @@ const GOOGLE_PRIVACY = 'https://policies.google.com/privacy?hl=es';
 </BaseLayout>
 
 <style>
-  .privacy {
-    padding: calc(var(--section-y) + 40px) 0 var(--section-y);
-  }
-
-  h1 {
-    margin-top: var(--space-5);
-  }
-
-  .updated {
-    margin-top: var(--space-3);
-    font-size: var(--text-sm);
-    color: var(--muted);
-  }
-
-  .prose {
-    max-width: 68ch;
-    margin-top: var(--space-7);
-  }
-
   .lead {
-    font-size: var(--text-md);
-  }
-
-  h2 {
-    margin: var(--space-7) 0 var(--space-3);
-    font-size: var(--text-xl);
-  }
-
-  .prose p + p {
-    margin-top: var(--space-4);
-  }
-
-  ul {
-    display: grid;
-    gap: var(--space-3);
-    padding-left: 1.25em;
-  }
-
-  .prose a {
-    color: var(--accent);
+    font-size: 1.25rem;
+    margin-top: 1rem;
   }
 </style>
