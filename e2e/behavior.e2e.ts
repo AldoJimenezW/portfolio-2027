@@ -161,3 +161,25 @@ test.describe('case links', () => {
     }
   });
 });
+
+test.describe('process viewer', () => {
+  for (const reducedMotion of ['reduce', 'no-preference'] as const) {
+    test.describe(`with reducedMotion: ${reducedMotion}`, () => {
+      test.use({ reducedMotion });
+
+      test('shows the step being read', async ({ page }) => {
+        await page.goto('/');
+        const visor = page.locator('[data-visor]');
+        const steps = page.locator('#proceso .paso');
+        await expect(visor).toHaveAttribute('data-paso', '0');
+
+        for (const i of [2, 3, 1]) {
+          await steps.nth(i).evaluate((el) => el.scrollIntoView({ block: 'center' }));
+          await expect(visor).toHaveAttribute('data-paso', String(i));
+          await expect(steps.nth(i)).toHaveClass(/\bon\b/);
+          await expect(page.locator('#proceso .paso.on')).toHaveCount(1);
+        }
+      });
+    });
+  }
+});
