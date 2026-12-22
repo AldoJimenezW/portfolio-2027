@@ -7,6 +7,7 @@ import { CALENDAR_URL } from '../../data/contacto';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { casoLinkLabel, getPublishedCasos, kindLabel, type CasoEntry } from '../../lib/casos';
 import { linkRel } from '../../lib/links';
+import { unirRangos } from '../../lib/rangos';
 import { articleLd } from '../../lib/structured-data';
 import '../../styles/ficha.css';
 
@@ -82,7 +83,7 @@ const breadcrumbLd = {
         <Breadcrumb items={crumbs} />
         {data.kind === 'demo' && <p class="demo">Demo</p>}
         <h1>{data.title}</h1>
-        <p>{data.summary}</p>
+        <p>{unirRangos(data.summary)}</p>
       </div>
     </header>
 
@@ -91,11 +92,11 @@ const breadcrumbLd = {
         <div class="versus">
           <div>
             <span>Antes</span>
-            <b>{data.race.before}</b>
+            <b>{unirRangos(data.race.before)}</b>
           </div>
           <div>
             <span>Después</span>
-            <b>{data.race.after}</b>
+            <b>{unirRangos(data.race.after)}</b>
           </div>
           <p>{data.race.caption}</p>
         </div>

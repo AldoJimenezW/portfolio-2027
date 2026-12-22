@@ -5,6 +5,7 @@
  * that draws itself. "Leer el caso" links to the case page.
  */
 import { casoLinkLabel, getPublishedCasos } from '../lib/casos';
+import { unirRangos } from '../lib/rangos';
 
 const casos = await getPublishedCasos();
 ---
@@ -49,7 +50,7 @@ const casos = await getPublishedCasos();
                   <p class="cifra">{data.metric}</p>
                 )}
                 <h3>{data.title}</h3>
-                <p>{data.summary}</p>
+                <p>{unirRangos(data.summary)}</p>
                 <a class="btn btn-sky" href={href}>
                   {casoLinkLabel(caso)}
                 </a>
@@ -114,7 +115,7 @@ const casos = await getPublishedCasos();
           )}
           <div class="caso-tx">
             <h3>{data.title}</h3>
-            <p>{data.summary}</p>
+            <p>{unirRangos(data.summary)}</p>
             <a class="btn btn-dark" href={href}>
               {casoLinkLabel(caso)}
             </a>

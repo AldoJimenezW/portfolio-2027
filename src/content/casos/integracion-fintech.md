@@ -31,7 +31,7 @@ Trabajé como desarrollador backend en la empresa, antes de crear Operación Dig
 
 ## El resultado
 
-El tiempo para crear cada operación bajó de **13–15 minutos a 10–15 segundos**.
+El tiempo para crear cada operación bajó de **13&#8288;–&#8288;15 minutos a 10&#8288;–&#8288;15 segundos**.
 
 El nombre de la empresa se omite por acuerdo de confidencialidad.
 
