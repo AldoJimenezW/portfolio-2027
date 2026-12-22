@@ -10,8 +10,8 @@ import { defineConfig, envField } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-  // TODO: replace with the real domain once it's set up on Vercel.
-  site: 'https://example.com',
+  // Production domain: canonical, og:url, og:image, sitemap and robots.txt are built from it.
+  site: 'https://aldojimenezw.ajpchile.com',
   output: 'static',
   integrations: [
     sitemap({

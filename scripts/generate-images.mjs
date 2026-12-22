@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 /**
- * Generates the case images from src/content/casos/*.md:
+ * Generates the share and case images, in the redesign's style:
  *   - covers: src/content/casos/covers/<slug>-portada.png (1200×675), for every case
  *   - Open Graph: public/og/casos/<slug>.png (1200×630), for published cases
+ *   - default Open Graph: public/og-default.png (1200×630), with the portrait
+ *   - icons: favicon-32x32, apple-touch-icon and the maskable web app icons, from the logo
  *
  * Run with `npm run images` after adding or editing a case. Uses sharp (bundled with
  * Astro) and the OFL fonts in scripts/fonts/ (TTF, because sharp can't read woff2).
@@ -16,6 +18,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const casesDir = join(root, 'src/content/casos');
 const coversDir = join(casesDir, 'covers');
 const ogDir = join(root, 'public/og/casos');
+const ogDefault = join(root, 'public/og-default.png');
+const portrait = join(root, 'src/assets/img/aldo.webp');
 
 // fontconfig must know our fonts before sharp (libvips) loads.
 const fontsConf = join(tmpdir(), 'portfolio-2027-fonts.conf');
@@ -29,20 +33,24 @@ writeFileSync(
 process.env.FONTCONFIG_FILE = fontsConf;
 const { default: sharp } = await import('sharp');
 
+// Redesign palette (src/styles/tokens.css).
 const C = {
   petrol: '#064F6E',
+  abismo: '#04293A',
   ecru: '#C2AE93',
   ecruDark: '#6C5C45',
   ecruLight: '#F2ECE2',
   sky: '#A7D4E4',
-  skyLight: '#E6F2F7',
-  ink: '#1B2B33',
-  muted: '#5B686D',
-  line: '#E4DED3',
-  surface: '#FAF7F2',
-  ok: '#DDEFE3',
-  okInk: '#1E5B33',
+  skyLight: '#EEF6F9',
+  ink: '#0A2B3A',
+  muted: '#47606C',
+  line: '#CBDAE0',
+  surface: '#EEF6F9',
+  ok: '#CDEBD8',
+  okInk: '#0F4A2C',
 };
+const DISPLAY = 'Funnel Display';
+const SANS = 'Funnel Sans';
 
 const esc = (s) =>
   String(s)
@@ -82,7 +90,7 @@ const text = (
   y,
   size,
   content,
-  { weight = 400, fill = C.ink, family = 'Inter', anchor = 'start', spacing = 0 } = {},
+  { weight = 400, fill = C.ink, family = SANS, anchor = 'start', spacing = 0 } = {},
 ) =>
   `<text x="${x}" y="${y}" font-family="${family}" font-weight="${weight}" font-size="${size}" fill="${fill}" text-anchor="${anchor}" letter-spacing="${spacing}">${esc(content)}</text>`;
 
@@ -124,7 +132,7 @@ function visual(c) {
       break;
     case 'gauge':
       body = `<circle cx="300" cy="170" r="110" fill="none" stroke="#2E9E5B" stroke-width="22"/>
-        ${text(300, 196, 76, '100', { family: 'Source Serif 4', weight: 600, fill: C.okInk, anchor: 'middle' })}`;
+        ${text(300, 196, 76, '100', { family: DISPLAY, weight: 600, fill: C.okInk, anchor: 'middle' })}`;
       break;
     case 'nodes':
       body = Array.from({ length: 12 }, (_, i) => {
@@ -196,27 +204,117 @@ function wrap(title, max) {
   return lines;
 }
 
-function ogSvg(c) {
+/** The three-circle mark plus the name, top left, on a dark background. */
+const brand = () => `<circle cx="96" cy="100" r="20" fill="#FFFFFF"/>
+    <circle cx="120" cy="76" r="8" fill="${C.sky}"/>
+    <circle cx="116" cy="118" r="12" fill="${C.ecru}"/>
+    ${text(148, 110, 28, 'Operación Digital', { family: DISPLAY, weight: 600, fill: '#FFFFFF' })}`;
+
+/** Case illustration, as on the home page: waiting-time circles or a drawn "100". */
+function ogVisual(c) {
+  if (c.visual === 'race') {
+    const dots = Array.from({ length: 60 }, (_, i) => {
+      const cx = 760 + (i % 10) * 38;
+      const cy = 200 + Math.floor(i / 10) * 38;
+      return `<circle cx="${cx}" cy="${cy}" r="15" fill="${C.ecru}"/>`;
+    }).join('');
+    return `${dots}<circle cx="760" cy="470" r="15" fill="${C.sky}"/>`;
+  }
+  if (c.visual === 'gauge') {
+    return `<g transform="translate(700 210) scale(0.62)" fill="none" stroke="${C.sky}" stroke-width="44">
+      <path d="M18 78 74 34v232"/><circle cx="252" cy="150" r="116"/><circle cx="540" cy="150" r="116"/></g>`;
+  }
+  return placed(c, 730, 190, 0.7);
+}
+
+/** Rendered width of a text run, in px (sharp has no text metrics, so render and trim). */
+async function textWidth(content, size, family, weight) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="${size * 2}">${text(10, size * 1.4, size, content, { family, weight, fill: '#000' })}</svg>`;
+  const { info } = await sharp(Buffer.from(svg)).trim().toBuffer({ resolveWithObject: true });
+  return info.width;
+}
+
+/** The metric in sky; "15 min → 15 s" gets a drawn arrow (Funnel has no arrow glyph). */
+async function metricSvg(metric, y) {
+  const style = { family: DISPLAY, weight: 600, fill: C.sky, spacing: -1.5 };
+  const [from, to] = metric.split('→').map((part) => part.trim());
+  if (!to) return text(80, y, 54, metric, style);
+  const w = await textWidth(from, 54, DISPLAY, 600);
+  const ax = 80 + w + 22;
+  return `${text(80, y, 54, from, style)}
+    <path d="M${ax} ${y - 19}h48M${ax + 34} ${y - 32}l14 13-14 13" fill="none" stroke="${C.sky}" stroke-width="5"/>
+    ${text(ax + 48 + 22, y, 54, to, style)}`;
+}
+
+async function ogSvg(c) {
   const kindLabel = c.kind === 'demo' ? 'Demo' : 'Caso real';
   const lines = wrap(c.title, 20).slice(0, 3);
   const titleSvg = lines
     .map((line, i) =>
-      text(80, 250 + i * 68, 58, line, { family: 'Source Serif 4', weight: 600, spacing: -0.5 }),
+      text(80, 262 + i * 66, 60, line, {
+        family: DISPLAY,
+        weight: 600,
+        fill: '#FFFFFF',
+        spacing: -1.5,
+      }),
     )
     .join('');
-  const metricY = 250 + lines.length * 68 + 60;
+  const metricY = 262 + lines.length * 66 + 56;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-    <rect width="1200" height="630" fill="${C.ecruLight}"/>
-    <circle cx="102" cy="104" r="22" fill="${C.petrol}"/>
-    <circle cx="124" cy="126" r="13" fill="${C.ecru}"/>
-    <circle cx="129.5" cy="87.5" r="7.7" fill="${C.sky}"/>
-    ${text(160, 116, 24, 'OPERACIÓN DIGITAL', { weight: 600, spacing: 4 })}
-    ${pill(80, 156, kindLabel, c.kind === 'demo' ? C.skyLight : '#FFFFFF', c.kind === 'demo' ? C.petrol : C.ecruDark, 16)}
+    <rect width="1200" height="630" fill="${C.abismo}"/>
+    ${brand()}
+    ${pill(80, 160, kindLabel, C.sky, C.abismo, 16)}
     ${titleSvg}
-    ${text(80, metricY, 52, c.metric ?? '', { family: 'Source Serif 4', weight: 600, fill: C.petrol })}
-    ${text(80, metricY + 40, 22, c.metricLabel ?? '', { fill: C.muted })}
-    ${placed(c, 730, 190, 0.7)}
+    ${await metricSvg(c.metric ?? '', metricY)}
+    ${text(80, metricY + 40, 22, c.metricLabel ?? '', { fill: '#BFD8E2' })}
+    ${ogVisual(c)}
   </svg>`;
+}
+
+/** Default share image: the hero, with the headline and the portrait on its sky disc. */
+async function ogDefaultImage() {
+  const disc = { cx: 920, cy: 360, r: 220 };
+  const headline = ['Convierto procesos', 'manuales en', 'aplicaciones simples', 'para pymes.'];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+    <rect width="1200" height="630" fill="${C.petrol}"/>
+    <circle cx="${disc.cx}" cy="${disc.cy}" r="${disc.r + 40}" fill="none" stroke="${C.sky}" stroke-opacity="0.4" stroke-width="1.5"/>
+    <circle cx="${disc.cx}" cy="${disc.cy}" r="${disc.r + 74}" fill="none" stroke="${C.sky}" stroke-opacity="0.4" stroke-width="1.5"/>
+    <circle cx="${disc.cx + 196}" cy="${disc.cy - 186}" r="16" fill="${C.ecru}"/>
+    <circle cx="${disc.cx}" cy="${disc.cy}" r="${disc.r}" fill="${C.sky}"/>
+    ${brand()}
+    ${headline
+      .map((line, i) =>
+        text(80, 250 + i * 70, 64, line, {
+          family: DISPLAY,
+          weight: 600,
+          fill: '#FFFFFF',
+          spacing: -2,
+        }),
+      )
+      .join('')}
+    ${text(80, 560, 24, 'Aplicaciones a medida para pymes en Chile', { fill: '#D9EBF2' })}
+  </svg>`;
+
+  // Portrait over the disc, cut like the hero: square top, round bottom.
+  const width = Math.round(disc.r * 2 * 1.12);
+  const photo = await sharp(portrait).resize({ width }).png().toBuffer();
+  const { height } = await sharp(photo).metadata();
+  const top = disc.cy + disc.r - height + 1;
+  const left = Math.round(disc.cx - width * 0.46);
+  const maskTop = disc.cy - disc.r * 1.28;
+  const mask = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
+    <path transform="translate(${-left} ${-top})" d="M${disc.cx - disc.r} ${maskTop}H${disc.cx + disc.r}V${disc.cy}A${disc.r} ${disc.r} 0 0 1 ${disc.cx - disc.r} ${disc.cy}Z" fill="#fff"/>
+  </svg>`;
+  const cut = await sharp(photo)
+    .composite([{ input: Buffer.from(mask), blend: 'dest-in' }])
+    .png()
+    .toBuffer();
+
+  await sharp(Buffer.from(svg))
+    .composite([{ input: cut, top: Math.round(top), left }])
+    .png({ compressionLevel: 9, quality: 90 })
+    .toFile(ogDefault);
+  console.log('og-default.png');
 }
 
 mkdirSync(coversDir, { recursive: true });
@@ -232,9 +330,40 @@ for (const c of cases) {
     .png({ compressionLevel: 9, palette: true })
     .toFile(join(coversDir, `${c.slug}-portada.png`));
   if (!c.draft) {
-    await sharp(Buffer.from(ogSvg(c)))
+    await sharp(Buffer.from(await ogSvg(c)))
       .png({ compressionLevel: 9, palette: true })
       .toFile(join(ogDir, `${c.slug}.png`));
   }
   console.log(`${c.slug}: cover${c.draft ? ' (draft, no OG image)' : ' + OG image'}`);
 }
+
+await ogDefaultImage();
+
+/** PNG icons from the three-circle logo (public/favicon.svg is the same mark). */
+async function icons() {
+  const mark = (size, pad, bg) => {
+    const scale = (size - pad * 2) / 28;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">
+      ${bg ? `<rect width="${size}" height="${size}" fill="${bg}"/>` : ''}
+      <g transform="translate(${pad} ${pad}) scale(${scale})">
+        <circle cx="11" cy="12" r="10" fill="${C.petrol}"/>
+        <circle cx="23" cy="6" r="4" fill="${C.sky}"/>
+        <circle cx="21" cy="21" r="6" fill="${C.ecru}"/>
+      </g></svg>`;
+  };
+  const out = [
+    ['favicon-32x32.png', 32, 1, null],
+    ['apple-touch-icon.png', 180, 30, '#FFFFFF'],
+    // Maskable: keep the mark inside the central 80% safe zone.
+    ['icon-192.png', 192, 40, '#FFFFFF'],
+    ['icon-512.png', 512, 106, '#FFFFFF'],
+  ];
+  for (const [name, size, pad, bg] of out) {
+    await sharp(Buffer.from(mark(size, pad, bg)))
+      .png({ compressionLevel: 9 })
+      .toFile(join(root, 'public', name));
+  }
+  console.log('icons');
+}
+
+await icons();
