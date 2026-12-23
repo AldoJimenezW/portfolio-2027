@@ -54,6 +54,17 @@ describe.skipIf(htmlFiles.length === 0)('SEO (built HTML)', () => {
     }
   });
 
+  // No public prices. The before/after demo shows fictional "UF 48" / "UF 12" (UF first),
+  // which these patterns leave alone.
+  it.each(htmlFiles)('$file publishes no prices (copy, meta or JSON-LD)', ({ html }) => {
+    expect(html).not.toMatch(/\d\s?UF\b|desde\s+(<[^>]+>\s*)*\d/i);
+    expect(html).not.toMatch(/Valores brutos|boleta de honorarios/i);
+    expect(html).not.toMatch(
+      /"(price|minPrice|maxPrice|priceCurrency|priceRange|priceSpecification)"/,
+    );
+    expect(html).not.toContain('CLF');
+  });
+
   it('marks only the 404 page as noindex', () => {
     const noindex = htmlFiles
       .filter(({ html }) => /<meta name="robots" content="noindex/.test(html))

@@ -42,13 +42,7 @@ export function professionalServiceLd(site: URL, imageUrl: string): Ld {
         name: servicio.name,
         description: servicio.description,
       },
-      priceSpecification: {
-        '@type': servicio.per ? 'UnitPriceSpecification' : 'PriceSpecification',
-        // CLF is the ISO 4217 code for the UF (Unidad de Fomento).
-        priceCurrency: 'CLF',
-        minPrice: servicio.priceFrom,
-        ...(servicio.per && { unitText: 'MONTH' }),
-      },
+      // No price: amounts are not published (each client gets a proposal).
     })),
   };
 }

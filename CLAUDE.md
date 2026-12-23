@@ -64,8 +64,10 @@ for Chilean SMEs (pymes). The site must get visitors to book a
   course platform scored 100 in Lighthouse; university Kubernetes cluster of 12 nodes.
   Do not mention cost-reduction percentages.
 - Demo projects must be labeled "Demo" everywhere.
-- Prices (UF, gross, boleta de honorarios): Levantamiento from 6 UF, Sistema a Medida from 22 UF,
-  Soporte Evolutivo from 3 UF/month. They live in `src/data/servicios.ts`; JSON-LD uses `CLF`.
+- No public prices: no amounts in the copy, meta tags, Open Graph or JSON-LD (no `price`,
+  `priceRange` or `priceSpecification`). Each client gets a proposal with scope, timeline and value.
+  Service copy lives in `src/data/servicios.ts`. The "UF 48" / "UF 12" amounts in the
+  before/after demo are fictional demo data, not prices.
 - The PDF portfolio is on Google Drive (`PORTFOLIO_PDF` in `src/lib/site.ts`), opened in a new tab.
 - Production domain: https://aldojimenezw.ajpchile.com (`site` in `astro.config.mjs`).
 

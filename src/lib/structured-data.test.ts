@@ -5,15 +5,15 @@ import { articleLd, homeLd, professionalServiceLd } from './structured-data';
 const site = new URL('https://example.com');
 
 describe('structured data', () => {
-  it('offers every service at its "desde" price in UF (CLF)', () => {
+  it('offers every service by name, without publishing a price', () => {
     const ld = professionalServiceLd(site, '/img.jpg');
-    const offers = ld.makesOffer as {
-      priceSpecification: { minPrice: number; priceCurrency: string };
-    }[];
-    expect(offers.map((o) => o.priceSpecification.minPrice)).toEqual(
-      SERVICIOS.map((s) => s.priceFrom),
+    const offers = ld.makesOffer as Record<string, unknown>[];
+    expect(offers.map((o) => o['@type'])).toEqual(SERVICIOS.map(() => 'Offer'));
+    expect(offers.map((o) => o.itemOffered)).toEqual(
+      SERVICIOS.map((s) => ({ '@type': 'Service', name: s.name, description: s.description })),
     );
-    expect(offers.every((o) => o.priceSpecification.priceCurrency === 'CLF')).toBe(true);
+    expect(JSON.stringify(ld)).not.toMatch(/price|CLF|\bUF\b/i);
+    expect(ld).not.toHaveProperty('priceRange');
     expect(ld.areaServed).toEqual({ '@type': 'Country', name: 'Chile' });
   });
 

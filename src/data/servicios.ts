@@ -1,7 +1,7 @@
 /**
- * The three services, in order. Single source for prices and durations:
- * the Servicios section (and later the JSON-LD offers) read from here.
- * Prices are gross, in UF ("desde"), as listed in CLAUDE.md.
+ * The three services, in order. Single source for names, durations and copy:
+ * the Servicios section and the JSON-LD offers read from here.
+ * No prices are published: each client gets a proposal with the value.
  */
 
 export interface Servicio {
@@ -10,13 +10,9 @@ export interface Servicio {
   name: string;
   duration: string;
   description: string;
-  /** Starting price in UF, gross. */
-  priceFrom: number;
   /** What the client walks away with (bold line under the description). */
   outcome?: string;
-  /** Set for recurring services, e.g. "mes" → "$120.000 / mes". */
-  per?: 'mes';
-  /** The main service: its row is highlighted in the price list. */
+  /** The main service: its card is highlighted in the list. */
   featured?: boolean;
 }
 
@@ -29,7 +25,6 @@ export const SERVICIOS: readonly Servicio[] = [
     description:
       'Reviso cómo trabaja tu equipo, diagramo y documento los procesos, e identifico cuáles conviene automatizar primero.',
     outcome: 'Recibes los diagramas, la documentación y un plan con el ahorro estimado.',
-    priceFrom: 6,
   },
   {
     id: 'sistema-a-medida',
@@ -38,8 +33,7 @@ export const SERVICIOS: readonly Servicio[] = [
     duration: '2 a 8 semanas',
     description:
       'Construyo la aplicación que reemplaza ese proceso: diseño, desarrollo, puesta en marcha, capacitación y 30 días de seguimiento para corregir errores y fallas.',
-    outcome: 'Si lo contratas, el levantamiento se descuenta.',
-    priceFrom: 22,
+    outcome: 'Si contratas el Sistema a Medida, el valor del levantamiento se descuenta.',
     featured: true,
   },
   {
@@ -49,9 +43,8 @@ export const SERVICIOS: readonly Servicio[] = [
     duration: 'Mensual',
     description:
       'Mantengo el sistema al día con respaldos, monitoreo, un reporte cada mes y hasta 4 horas de ajustes al mes.',
-    priceFrom: 3,
-    per: 'mes',
   },
 ];
 
-export const SERVICIOS_NOTE = 'Valores brutos en UF, con boleta de honorarios.';
+export const SERVICIOS_NOTE =
+  'Antes de comenzar, recibes una propuesta con el alcance, el plazo y el valor.';

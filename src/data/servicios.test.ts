@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatUF } from '../lib/format';
-import { SERVICIOS } from './servicios';
+import { SERVICIOS, SERVICIOS_NOTE } from './servicios';
 
 describe('SERVICIOS data', () => {
   it('lists the three services in step order', () => {
@@ -12,21 +11,19 @@ describe('SERVICIOS data', () => {
     expect(SERVICIOS.map((s) => s.step)).toEqual([1, 2, 3]);
   });
 
-  // Keep in sync with "Prices" in CLAUDE.md. If you change a price on purpose,
-  // update CLAUDE.md and this test together.
-  it('uses the official "desde" prices (gross UF)', () => {
-    expect(Object.fromEntries(SERVICIOS.map((s) => [s.id, s.priceFrom]))).toEqual({
-      levantamiento: 6,
-      'sistema-a-medida': 22,
-      'soporte-evolutivo': 3,
-    });
+  // Prices are not published (see "Content rules" in CLAUDE.md).
+  it('publishes no prices in the service copy or the note', () => {
+    const copy = JSON.stringify([SERVICIOS, SERVICIOS_NOTE]);
+    expect(copy).not.toMatch(/\bUF\b|\$\s?\d|desde \d|price|precio/i);
+    expect(SERVICIOS_NOTE).toBe(
+      'Antes de comenzar, recibes una propuesta con el alcance, el plazo y el valor.',
+    );
   });
 
-  it('has positive UF amounts that format as UF', () => {
-    for (const { priceFrom } of SERVICIOS) {
-      expect(priceFrom).toBeGreaterThan(0);
-      expect(formatUF(priceFrom)).toMatch(/^\d{1,3}(\.\d{3})*(,\d{1,2})? UF$/);
-    }
+  it('discounts the levantamiento when the client hires the Sistema a Medida', () => {
+    expect(SERVICIOS.find((s) => s.id === 'sistema-a-medida')?.outcome).toBe(
+      'Si contratas el Sistema a Medida, el valor del levantamiento se descuenta.',
+    );
   });
 
   it('has a duration and description for every service', () => {
@@ -46,7 +43,7 @@ describe('SERVICIOS data', () => {
   });
 
   it('marks only Soporte Evolutivo as monthly', () => {
-    expect(SERVICIOS.filter((s) => s.per === 'mes').map((s) => s.id)).toEqual([
+    expect(SERVICIOS.filter((s) => s.duration === 'Mensual').map((s) => s.id)).toEqual([
       'soporte-evolutivo',
     ]);
   });

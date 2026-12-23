@@ -1,18 +1,17 @@
 ---
 import { SERVICIOS, SERVICIOS_NOTE } from '../data/servicios';
-import { formatUF } from '../lib/format';
 
-/** Each step of the ladder has its own color and height: .pel-a, .pel-b (featured), .pel-c. */
+/** Each step of the ladder has its own color: .pel-a, .pel-b (featured), .pel-c. */
 const pieza = ['pel-a', 'pel-b', 'pel-c'];
 ---
 
 <section class="servicios" id="servicios" aria-labelledby="h-serv">
   <div class="ancho">
     <div class="cabeza">
-      <h2 id="h-serv">Servicios y precios</h2>
+      <h2 id="h-serv">Servicios</h2>
       <p>
-        Partes con un levantamiento de una semana y, con un plan y su costo estimado, decides si
-        construir un sistema a medida para tu pyme.
+        Partes con un levantamiento de una semana y, con ese plan en la mano, decides si construir
+        un sistema a medida para tu pyme.
       </p>
     </div>
   </div>
@@ -23,15 +22,6 @@ const pieza = ['pel-a', 'pel-b', 'pel-c'];
         <h3>{servicio.name}</h3>
         <p>{servicio.description}</p>
         {servicio.outcome && <p class="sale">{servicio.outcome}</p>}
-        <p class="precio">
-          <span>desde</span> <b>{formatUF(servicio.priceFrom)}</b>
-          {servicio.per && (
-            <>
-              {' '}
-              <span>/ {servicio.per}</span>
-            </>
-          )}
-        </p>
         {servicio.featured && (
           <svg class="pel-orb" viewBox="0 0 400 400" aria-hidden="true">
             <circle cx="200" cy="200" r="198" />
@@ -42,7 +32,7 @@ const pieza = ['pel-a', 'pel-b', 'pel-c'];
       </li>
     ))}
   </ol>
-  <p class="ancho legal-precio">{SERVICIOS_NOTE}</p>
+  <p class="ancho nota">{SERVICIOS_NOTE}</p>
 </section>
 
 <style>
@@ -53,7 +43,7 @@ const pieza = ['pel-a', 'pel-b', 'pel-c'];
   .escalera {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr) minmax(0, 1fr);
-    align-items: end;
+    align-items: stretch;
     margin-top: clamp(2.5rem, 5vw, 4.5rem);
   }
 
@@ -87,29 +77,14 @@ const pieza = ['pel-a', 'pel-b', 'pel-c'];
     font-weight: 600;
   }
 
-  .pel .precio {
-    margin-top: auto;
-    padding-top: 2.5rem;
-    max-width: none;
-    white-space: nowrap;
-  }
-
-  .precio b {
-    font: 600 clamp(2.4rem, 3.4vw, 3.4rem) / 1 var(--display);
-    letter-spacing: -0.035em;
-    font-variant-numeric: tabular-nums;
-  }
-
   .pel-a {
     background: var(--celeste);
-    min-height: 33rem;
     padding-left: var(--lado);
   }
 
   .pel-b {
     background: var(--petroleo);
     color: #fff;
-    min-height: 42rem;
   }
 
   .pel-b h3 {
@@ -122,20 +97,9 @@ const pieza = ['pel-a', 'pel-b', 'pel-c'];
     line-height: 1.5;
   }
 
-  .pel-b .precio b {
-    font-size: clamp(3.2rem, 6.6vw, 6.5rem);
-    color: var(--celeste);
-  }
-
   .pel-c {
     background: var(--ecru);
-    min-height: 28rem;
     padding-right: var(--lado);
-  }
-
-  .pel-a .precio b,
-  .pel-c .precio b {
-    font-size: clamp(2.1rem, 2.7vw, 3.2rem);
   }
 
   .pel-orb {
@@ -151,7 +115,7 @@ const pieza = ['pel-a', 'pel-b', 'pel-c'];
     stroke-width: 1.5;
   }
 
-  .legal-precio {
+  .nota {
     margin-top: 1.5rem;
     color: var(--suave);
     font-size: 1rem;
@@ -163,7 +127,6 @@ const pieza = ['pel-a', 'pel-b', 'pel-c'];
     }
 
     .pel {
-      min-height: 0;
       padding: 2.25rem var(--lado);
     }
 
