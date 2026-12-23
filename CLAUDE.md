@@ -3,7 +3,7 @@
 Personal portfolio and business site for "Operación Digital", my freelance practice.
 I build custom web apps that replace manual processes
 for Chilean SMEs (pymes). The site must get visitors to book a
-"Auditoría de Procesos" or contact me.
+"Levantamiento de Procesos" or contact me.
 
 ## Me and my setup
 
@@ -64,7 +64,7 @@ for Chilean SMEs (pymes). The site must get visitors to book a
   course platform scored 100 in Lighthouse; university Kubernetes cluster of 12 nodes.
   Do not mention cost-reduction percentages.
 - Demo projects must be labeled "Demo" everywhere.
-- Prices (UF, gross, boleta de honorarios): Auditoría from 6 UF, Sistema a Medida from 22 UF,
+- Prices (UF, gross, boleta de honorarios): Levantamiento from 6 UF, Sistema a Medida from 22 UF,
   Soporte Evolutivo from 3 UF/month. They live in `src/data/servicios.ts`; JSON-LD uses `CLF`.
 - The PDF portfolio is on Google Drive (`PORTFOLIO_PDF` in `src/lib/site.ts`), opened in a new tab.
 - Production domain: https://aldojimenezw.ajpchile.com (`site` in `astro.config.mjs`).

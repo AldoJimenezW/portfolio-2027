@@ -5,7 +5,7 @@
  */
 
 export interface Servicio {
-  id: 'auditoria' | 'sistema-a-medida' | 'soporte-evolutivo';
+  id: 'levantamiento' | 'sistema-a-medida' | 'soporte-evolutivo';
   step: number;
   name: string;
   duration: string;
@@ -22,9 +22,9 @@ export interface Servicio {
 
 export const SERVICIOS: readonly Servicio[] = [
   {
-    id: 'auditoria',
+    id: 'levantamiento',
     step: 1,
-    name: 'Auditoría de Procesos',
+    name: 'Levantamiento de Procesos',
     duration: '1 semana',
     description:
       'Reviso cómo trabaja tu equipo, encuentro los procesos que más tiempo cuestan y te entrego un plan con su costo y el ahorro estimado, en tiempo o en dinero.',
@@ -39,7 +39,7 @@ export const SERVICIOS: readonly Servicio[] = [
     duration: '2 a 8 semanas',
     description:
       'Construyo la aplicación que reemplaza ese proceso: diseño, desarrollo, puesta en marcha, capacitación y 30 días de seguimiento para corregir errores y fallas.',
-    outcome: 'Si lo contratas, la auditoría se descuenta.',
+    outcome: 'Si lo contratas, el levantamiento se descuenta.',
     priceFrom: 22,
     featured: true,
   },

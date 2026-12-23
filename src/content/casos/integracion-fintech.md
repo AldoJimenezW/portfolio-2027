@@ -37,4 +37,4 @@ El nombre de la empresa se omite por acuerdo de confidencialidad.
 
 ## Qué significa para una pyme
 
-Cuando un paso tarda minutos, conviene revisar dónde se va el tiempo. Eso hago en cada auditoría: identifico los pasos que se pueden quitar o automatizar y estimo cuánto ahorrarías, en tiempo o en dinero.
+Cuando un paso tarda minutos, conviene revisar dónde se va el tiempo. Eso hago en cada levantamiento: identifico los pasos que se pueden quitar o automatizar y estimo cuánto ahorrarías, en tiempo o en dinero.

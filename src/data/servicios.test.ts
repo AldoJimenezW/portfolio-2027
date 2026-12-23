@@ -5,7 +5,7 @@ import { SERVICIOS } from './servicios';
 describe('SERVICIOS data', () => {
   it('lists the three services in step order', () => {
     expect(SERVICIOS.map((s) => s.id)).toEqual([
-      'auditoria',
+      'levantamiento',
       'sistema-a-medida',
       'soporte-evolutivo',
     ]);
@@ -16,7 +16,7 @@ describe('SERVICIOS data', () => {
   // update CLAUDE.md and this test together.
   it('uses the official "desde" prices (gross UF)', () => {
     expect(Object.fromEntries(SERVICIOS.map((s) => [s.id, s.priceFrom]))).toEqual({
-      auditoria: 6,
+      levantamiento: 6,
       'sistema-a-medida': 22,
       'soporte-evolutivo': 3,
     });
