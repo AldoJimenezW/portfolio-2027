@@ -27,6 +27,7 @@
 - [x] Set the site language to `es-CL` and the `site` URL placeholder in `astro.config.mjs`.
 - [x] Add scripts in `package.json`: - `dev`, `build`, `preview` - `check`: `astro check` - `lint`: ESLint with the Astro and TypeScript plugins - `format`: Prettier with the Astro plugin - `test`: runs `check` + `lint` + Vitest
 - [x] Add one Vitest smoke test (for example, a helper that formats CLP prices) so `npm run test` has something real to run.
+      _Superseded (§14): the price helpers (`src/lib/format.ts`) were removed; other unit tests remain._
 - [x] Replace the starter page with a minimal `index.astro` that says "Operación Digital — en construcción".
 - [x] Add a short `README.md`: what the project is and how to run it.
 
@@ -100,6 +101,9 @@ Each section is one component in `src/components/`, based on `design/index.html`
 - [x] Prices and durations come from one data file (`src/data/servicios.ts`), not hard-coded in markup.
  
 **Done when:** changing a price in the data file updates the page, with a unit test for the data.
+
+_Superseded (§14): the site no longer shows prices. Names, durations and copy still come from
+`src/data/servicios.ts`; tests check that no price is published._
  
 ### 2.5 Casos (grid)
  
@@ -175,6 +179,7 @@ Each section is one component in `src/components/`, based on `design/index.html`
 ### 5.2 Structured data (JSON-LD)
  
 - [x] Home: `Person` (Aldo, jobTitle, alumniOf UAI, sameAs LinkedIn and GitHub, image) and `ProfessionalService` (name "Operación Digital", areaServed Chile, serviceType, `makesOffer` with the three services and their "desde" prices in CLP).
+      _Superseded (§14): `makesOffer` lists the three services without price fields._
 - [x] Case pages: `Article` (headline, description, image, author, datePublished, dateModified) and `BreadcrumbList`.
 - [x] Generated from data, rendered with `JSON.stringify` inside `<script type="application/ld+json">` (allowed by CSP via hash or as a non-executable script type).
 - [ ] Validate with Google's Rich Results Test and validator.schema.org **(me)**.
@@ -315,6 +320,7 @@ The approved redesign (static HTML/CSS/JS prototype) replaced the first design. 
       old fonts removed, new tokens and global styles, Nav with `<dialog>` menu, Footer, theme toggle kept.
 - [x] Hero, Qué hago (pinned before/after scene), Dolores and new Sobre mí section (PDF on Google Drive).
 - [x] Servicios in UF (6 / 22 / 3 per month), JSON-LD `priceCurrency: CLF`.
+      _Superseded (§14): prices removed._
 - [x] Casos from the collection; "Leer el caso" links to `/casos/<slug>/`.
 - [x] Proceso with a sticky viewer; Contacto with the booking clock, WhatsApp and copy-email.
 - [x] Case pages, `/privacidad/` (legal text unchanged) and 404 in the panel style (`ficha.css`).
@@ -323,3 +329,16 @@ The approved redesign (static HTML/CSS/JS prototype) replaced the first design. 
       on home, a case and privacy. Dimmed scroll text raised to WCAG contrast minimums.
 - [x] Prototype folder `rediseno/` deleted after the migration.
 
+---
+
+## 14. Copy: Levantamiento and no public prices (December 2026)
+
+Branch `mejora-textos`. These decisions replace earlier steps that mention prices or "Auditoría".
+
+- [x] The first service is called "Levantamiento de Procesos" (was "Auditoría de Procesos").
+- [x] The Levantamiento says that processes are diagrammed and documented, and that the client
+      receives the diagrams, the documentation and a plan with the estimated saving.
+- [x] No prices on the site: no amounts in copy, meta tags, Open Graph or JSON-LD. The note says
+      each client gets a proposal with scope, timeline and value. Hiring the Sistema a Medida
+      discounts the value of the Levantamiento.
+- [x] `design/TestDesign.html` marked as a historical prototype (its copy and prices are outdated).
