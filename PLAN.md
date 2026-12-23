@@ -342,3 +342,12 @@ Branch `mejora-textos`. These decisions replace earlier steps that mention price
       each client gets a proposal with scope, timeline and value. Hiring the Sistema a Medida
       discounts the value of the Levantamiento.
 - [x] `design/TestDesign.html` marked as a historical prototype (its copy and prices are outdated).
+
+## 15. Temporary npm overrides (December 2026)
+
+- [x] `package.json` has `overrides` for `svgo` (`css-select` ^7.0.0, `css-what` ^8.1.0,
+      `domutils` ^4.1.2) so `npm audit --audit-level=high` passes. They reach us through
+      astro → svgo → css-select. These versions need Node ≥ 20.19 (CI uses `.nvmrc`).
+- [ ] **Temporary:** remove these `overrides` when `svgo` updates its own dependencies to these
+      versions or newer. Check with `npm ls css-select css-what domutils` and `npm audit` after
+      removing them.
