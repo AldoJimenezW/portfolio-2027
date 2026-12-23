@@ -27,9 +27,8 @@ export const SERVICIOS: readonly Servicio[] = [
     name: 'Levantamiento de Procesos',
     duration: '1 semana',
     description:
-      'Reviso cómo trabaja tu equipo, encuentro los procesos que más tiempo cuestan y te entrego un plan con su costo y el ahorro estimado, en tiempo o en dinero.',
-    outcome:
-      'Al final sabes qué automatizar primero, cuánto costaría y una estimación de lo que ahorrarías.',
+      'Reviso cómo trabaja tu equipo, diagramo y documento los procesos, e identifico cuáles conviene automatizar primero.',
+    outcome: 'Recibes los diagramas, la documentación y un plan con el ahorro estimado.',
     priceFrom: 6,
   },
   {

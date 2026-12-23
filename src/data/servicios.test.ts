@@ -36,6 +36,15 @@ describe('SERVICIOS data', () => {
     }
   });
 
+  it('says the Levantamiento delivers diagrams, documentation and an estimated saving', () => {
+    const levantamiento = SERVICIOS.find((s) => s.id === 'levantamiento');
+    expect(levantamiento?.duration).toBe('1 semana');
+    expect(levantamiento?.description).toMatch(/diagramo y documento los procesos/);
+    expect(levantamiento?.outcome).toBe(
+      'Recibes los diagramas, la documentación y un plan con el ahorro estimado.',
+    );
+  });
+
   it('marks only Soporte Evolutivo as monthly', () => {
     expect(SERVICIOS.filter((s) => s.per === 'mes').map((s) => s.id)).toEqual([
       'soporte-evolutivo',
